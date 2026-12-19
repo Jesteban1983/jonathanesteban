@@ -1,0 +1,66 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout
+  title="Declaración de Accesibilidad | Jonathan Esteban (JEB)"
+  description="Compromiso de accesibilidad WCAG 2.2 AA en jonathanesteban.dev: medidas técnicas implantadas, compatibilidad y contacto para comunicar barreras de acceso."
+  canonical="/legal/accesibilidad/"
+>
+  <main id="main-content" tabindex="-1">
+    <section class="hero-base">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Miga de pan">
+          <a href="/">Inicio</a>
+          <span class="sep">/</span>
+          <span class="current">Declaración de Accesibilidad</span>
+        </nav>
+        <div class="legal-page">
+          <h1>Declaración de Accesibilidad</h1>
+
+          <p>
+            <strong>Jonathan Esteban Barona (JEB)</strong> se compromete a hacer accesible el sitio web
+            <a href="https://jonathanesteban.dev/">https://jonathanesteban.dev</a> conforme a las
+            <strong>Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 nivel AA</strong> y en línea con
+            la Directiva (UE) 2019/882 (Ley Europea de Accesibilidad) y la normativa española aplicable.
+          </p>
+
+          <h2>Estado de conformidad</h2>
+          <p>
+            Este sitio web es <strong>conforme con WCAG 2.2 nivel AA</strong> en las comprobaciones automatizadas
+            y manuales realizadas sobre todas las páginas principales (inicio, servicios, portafolio técnico,
+            blog, preguntas frecuentes y contacto), tanto en tema oscuro como en tema claro.
+          </p>
+
+          <h2>Medidas técnicas aplicadas</h2>
+          <ul>
+            <li><strong>Navegación por teclado:</strong> enlace <em>«Saltar al contenido principal»</em> visible al recibir foco, foco visible en todos los elementos interactivos (`:focus-visible`) y gestión de foco y tecla <code>Esc</code> en el menú móvil y pestañas.</li>
+            <li><strong>Estructura semántica:</strong> regiones HTML5 estándar (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>), un único <code>&lt;h1&gt;</code> por página y jerarquía de encabezados sin saltos.</li>
+            <li><strong>Contraste y legibilidad:</strong> relaciones de contraste verificadas ≥ 4,5:1 en textos normales y ≥ 3:1 en componentes y textos grandes en ambos temas (oscuro y claro).</li>
+            <li><strong>Diseño adaptable y tamaño táctil:</strong> maquetación responsive desde 280 px hasta 1600 px en orientación vertical y horizontal, sin desbordamiento horizontal y con áreas táctiles ≥ 24×24 px (objetivo 40–48 px en controles principales).</li>
+            <li><strong>Movimiento reducido:</strong> respeto automático de la preferencia del sistema <code>prefers-reduced-motion: reduce</code>.</li>
+            <li><strong>Medios y formularios accesibles:</strong> textos alternativos descriptivos en imágenes, etiquetas asociadas explícitamente a cada campo de formulario y avisos de estado con <code>aria-live</code>.</li>
+          </ul>
+
+          <h2>Comunicación de barreras o sugerencias</h2>
+          <p>
+            Si encuentras alguna dificultad de acceso, algún elemento que no puedas operar con teclado o lector
+            de pantalla, o necesitas información del sitio en un formato alternativo, puedes contactar directamente:
+          </p>
+          <ul>
+            <li><strong>Correo electrónico:</strong> <a href="mailto:contacto@jonathanesteban.dev">contacto@jonathanesteban.dev</a></li>
+            <li><strong>Teléfono / WhatsApp:</strong> <a href="tel:+34614739345">+34 614 739 345</a></li>
+            <li><strong>Formulario web:</strong> <a href="/contacto/">Página de contacto</a></li>
+          </ul>
+          <p>
+            Responderé en menos de 24 horas laborables para resolver la incidencia o facilitarte la información
+            solicitada de forma accesible.
+          </p>
+
+          <p class="legal-meta">
+            Fecha de elaboración y última revisión: 19 de diciembre de 2026 · Auditoría verificada con Lighthouse (accesibilidad 100/100) y comprobaciones en Chromium.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

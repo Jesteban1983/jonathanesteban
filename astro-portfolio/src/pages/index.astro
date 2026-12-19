@@ -239,15 +239,67 @@ const areaTeasers = [
             </article>
           ))}
         </div>
+
+        <div class="home-table-wrap" role="region" aria-label="Tabla resumen de servicios y tarifas orientativas">
+          <table class="home-summary-table">
+            <caption>Resumen orientativo de servicios, modalidad y garantía en L'Hospitalet y Barcelona</caption>
+            <thead>
+              <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Qué resuelve</th>
+                <th scope="col">Modalidad</th>
+                <th scope="col">Precio orientativo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/servicios/helpdesk-n1/">Soporte Helpdesk N1</a></td>
+                <td>Correo, impresoras, accesos, software y aplicaciones (apps)</td>
+                <td>Remoto y domicilio</td>
+                <td>Desde 30 €/h</td>
+              </tr>
+              <tr>
+                <td><a href="/servicios/mantenimiento-pc/">Mantenimiento y Reparación PC</a></td>
+                <td>PC lento, diagnóstico hardware, limpieza, SSD y RAM</td>
+                <td>Domicilio (BCN / L'H)</td>
+                <td>Limpieza desde 40 €</td>
+              </tr>
+              <tr>
+                <td><a href="/servicios/instalacion-sistemas/">Instalación de Sistemas</a></td>
+                <td>Formateo Windows 10/11 o Linux, drivers y apps con copia previa</td>
+                <td>Domicilio y remoto</td>
+                <td>Desde 40 €</td>
+              </tr>
+              <tr>
+                <td><a href="/servicios/redes/">Redes y Wi-Fi</a></td>
+                <td>Routers, cortes de señal, cableado Cat6 y VPN</td>
+                <td>Domicilio</td>
+                <td>Diagnóstico desde 35 €</td>
+              </tr>
+              <tr>
+                <td><a href="/servicios/ofimatica/">Ofimática y Nube</a></td>
+                <td>Microsoft 365, Google Workspace y correo con dominio propio</td>
+                <td>Remoto y domicilio</td>
+                <td>Desde 40 €</td>
+              </tr>
+              <tr>
+                <td><a href="/servicios/licencias/">Licencias Originales</a></td>
+                <td>Asesoría, instalación y activación oficial Windows y Office</td>
+                <td>Remoto y domicilio</td>
+                <td>Desde 20 € + licencia</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <!-- Teaser resumido: Áreas técnicas y perfil (páginas independientes) -->
     <section class="section section-alt">
       <div class="container-wide">
-        <p class="section-label">Portafolio técnico independiente</p>
-        <h2 class="section-title">Conoce cómo trabajo</h2>
-        <p class="section-desc">Explora cada área en su propia página dedicada: infraestructura propia, casos documentados, competencias y trayectoria.</p>
+        <p class="section-label">Casos reales y proyectos técnicos</p>
+        <h2 class="section-title">Proyectos, incidencias resueltas y trayectoria</h2>
+        <p class="section-desc">Explora cada área en su propia página dedicada: infraestructura HomeLab propia, bitácora de casos documentados, competencias y trayectoria.</p>
 
         <div class="home-areas-grid">
           {areaTeasers.map((area) => (
@@ -353,5 +405,56 @@ const areaTeasers = [
     text-underline-offset: 3px;
     margin-top: 0.25rem;
     width: fit-content;
+  }
+  .home-table-wrap {
+    margin-top: 2rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .home-summary-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+  .home-summary-table caption {
+    text-align: left;
+    padding: 1rem 1.25rem 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+  }
+  .home-summary-table th,
+  .home-summary-table td {
+    padding: 0.78rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+    vertical-align: middle;
+  }
+  .home-summary-table th {
+    background: var(--color-surface-2);
+    color: var(--color-text-main);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .home-summary-table td {
+    color: var(--color-text-secondary);
+  }
+  .home-summary-table td a {
+    color: var(--color-brand);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
   }
 </style>

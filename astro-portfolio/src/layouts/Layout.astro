@@ -72,108 +72,118 @@ const SERVICE_CATALOG = [
   { name: 'Licencias Originales Low-Cost', url: `${SITE}/servicios/licencias/`, price: '20' },
 ];
 
-const baseGraph = {
+const personLd = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${SITE}/#person`,
-      name: 'Jonathan Esteban Barona',
-      givenName: 'Jonathan',
-      familyName: 'Esteban Barona',
-      alternateName: ['Jonathan Esteban', 'Jonathan', 'JEB'],
-      description: "Jonathan Esteban Barona (JEB) es técnico de soporte informático en L'Hospitalet de Llobregat y Barcelona, especializado en reparación de PC, hardware, software, redes Wi-Fi y Helpdesk N1.",
-      slogan: 'TI · IA · Soporte Informático',
-      jobTitle: 'Técnico de Soporte Informático y Sistemas Microinformáticos',
-      url: SITE,
-      image: `${SITE}/assets/img/profile/jonathan-esteban.jpg`,
-      email: 'contacto@jonathanesteban.dev',
-      telephone: '+34614739345',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: "L'Hospitalet de Llobregat",
-        addressRegion: 'Barcelona',
-        postalCode: '08906',
-        addressCountry: 'ES',
-      },
-      hasOccupation: {
-        '@type': 'Occupation',
-        name: 'Técnico de soporte informático (Helpdesk y Microinformática)',
-        occupationLocation: { '@type': 'City', name: 'Barcelona' },
-      },
-      sameAs: SAME_AS,
-      knowsAbout: [
-        'Soporte informático y Helpdesk N1/N2',
-        'Reparación y mantenimiento de PC y ordenadores',
-        'Solución a PC lento y optimización de rendimiento',
-        'Hardware y diagnóstico de componentes',
-        'Software, aplicaciones (apps) y sistemas Windows 10/11 y Linux',
-        'Redes Wi-Fi, routers, switches y TCP/IP',
-        'Ofimática Microsoft 365 y Google Workspace',
-        'Licencias originales Windows y Office',
-        'Ubuntu Server LTS, Docker y Tailscale VPN',
-        'Cloudflare Zero Trust y Firewall UFW',
-      ],
-      knowsLanguage: ['es'],
-    },
-    {
-      '@type': ['ProfessionalService', 'ComputerRepair'],
-      '@id': `${SITE}/#business`,
-      name: 'Jonathan Esteban (JEB) — Soporte Informático',
-      alternateName: 'JEB TI · IA · Soporte',
-      url: SITE,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE}/assets/img/brand/logo-jeb-512.png`,
-        width: 512,
-        height: 512,
-      },
-      image: `${SITE}/assets/img/og/og-default.jpg`,
-      email: 'contacto@jonathanesteban.dev',
-      telephone: '+34614739345',
-      priceRange: '€€',
-      inLanguage: 'es',
-      founder: { '@id': `${SITE}/#person` },
-      sameAs: SAME_AS,
-      areaServed: [
-        { '@type': 'City', name: "L'Hospitalet de Llobregat" },
-        { '@type': 'City', name: 'Barcelona' },
-        { '@type': 'AdministrativeArea', name: 'Baix Llobregat' },
-        { '@type': 'AdministrativeArea', name: 'Cataluña' },
-        { '@type': 'Country', name: 'España' },
-      ],
-      description:
-        "Soporte informático y reparación de ordenadores a domicilio y en remoto en L'Hospitalet y Barcelona: PC lento, hardware, software y aplicaciones (apps), Helpdesk N1, instalación de sistemas, redes Wi-Fi, ofimática y licencias originales. Presupuesto sin compromiso y 15 días de garantía.",
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Servicios de Soporte Informático',
-        itemListElement: SERVICE_CATALOG.map((svc) => ({
-          '@type': 'Offer',
-          priceCurrency: 'EUR',
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            minPrice: svc.price,
-            priceCurrency: 'EUR',
-          },
-          itemOffered: {
-            '@type': 'Service',
-            name: svc.name,
-            url: svc.url,
-          },
-        })),
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE}/#website`,
-      url: SITE,
-      name: 'Jonathan Esteban (JEB) — Soporte Informático',
-      alternateName: ['Jonathan Esteban', 'JEB TI · IA · Soporte'],
-      inLanguage: 'es',
-      publisher: { '@id': `${SITE}/#person` },
-    },
+  '@type': 'Person',
+  '@id': `${SITE}/#person`,
+  name: 'Jonathan Esteban Barona',
+  givenName: 'Jonathan',
+  familyName: 'Esteban Barona',
+  alternateName: ['Jonathan Esteban', 'Jonathan', 'JEB'],
+  description: "Jonathan Esteban Barona (JEB) es técnico de soporte informático en L'Hospitalet de Llobregat y Barcelona, especializado en reparación de PC, hardware, software, redes Wi-Fi y Helpdesk N1.",
+  slogan: 'TI · IA · Soporte Informático',
+  jobTitle: 'Técnico de Soporte Informático y Sistemas Microinformáticos',
+  url: SITE,
+  image: `${SITE}/assets/img/profile/jonathan-esteban.webp`,
+  email: 'contacto@jonathanesteban.dev',
+  telephone: '+34614739345',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: "L'Hospitalet de Llobregat",
+    addressRegion: 'Barcelona',
+    postalCode: '08906',
+    addressCountry: 'ES',
+  },
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Técnico de soporte informático (Helpdesk y Microinformática)',
+    occupationLocation: { '@type': 'City', name: 'Barcelona' },
+  },
+  sameAs: SAME_AS,
+  knowsAbout: [
+    'Soporte informático y Helpdesk N1/N2',
+    'Reparación y mantenimiento de PC y ordenadores',
+    'Solución a PC lento y optimización de rendimiento',
+    'Hardware y diagnóstico de componentes',
+    'Software, aplicaciones (apps) y sistemas Windows 10/11 y Linux',
+    'Redes Wi-Fi, routers, switches y TCP/IP',
+    'Ofimática Microsoft 365 y Google Workspace',
+    'Licencias originales Windows y Office',
+    'Ubuntu Server LTS, Docker y Tailscale VPN',
+    'Cloudflare Zero Trust y Firewall UFW',
   ],
+  knowsLanguage: ['es'],
 };
+
+const businessLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ComputerRepair',
+  '@id': `${SITE}/#business`,
+  name: 'Jonathan Esteban (JEB) — Soporte Informático',
+  alternateName: 'JEB TI · IA · Soporte',
+  url: SITE,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE}/assets/img/brand/logo-jeb-512.png`,
+    width: 512,
+    height: 512,
+  },
+  image: `${SITE}/assets/img/og/og-default.jpg`,
+  email: 'contacto@jonathanesteban.dev',
+  telephone: '+34614739345',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: "L'Hospitalet de Llobregat",
+    addressRegion: 'Barcelona',
+    postalCode: '08906',
+    addressCountry: 'ES',
+  },
+  priceRange: '€€',
+  inLanguage: 'es',
+  founder: { '@id': `${SITE}/#person` },
+  sameAs: SAME_AS,
+  areaServed: [
+    { '@type': 'City', name: "L'Hospitalet de Llobregat" },
+    { '@type': 'City', name: 'Barcelona' },
+    { '@type': 'AdministrativeArea', name: 'Baix Llobregat' },
+    { '@type': 'AdministrativeArea', name: 'Cataluña' },
+    { '@type': 'Country', name: 'España' },
+  ],
+  description:
+    "Soporte informático y reparación de ordenadores a domicilio y en remoto en L'Hospitalet y Barcelona: PC lento, hardware, software y aplicaciones (apps), Helpdesk N1, instalación de sistemas, redes Wi-Fi, ofimática y licencias originales. Presupuesto sin compromiso y 15 días de garantía.",
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de Soporte Informático',
+    itemListElement: SERVICE_CATALOG.map((svc) => ({
+      '@type': 'Offer',
+      priceCurrency: 'EUR',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: svc.price,
+        priceCurrency: 'EUR',
+      },
+      itemOffered: {
+        '@type': 'Service',
+        name: svc.name,
+        url: svc.url,
+      },
+    })),
+  },
+};
+
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  url: SITE,
+  name: 'Jonathan Esteban (JEB) — Soporte Informático',
+  alternateName: ['Jonathan Esteban', 'JEB TI · IA · Soporte'],
+  inLanguage: 'es',
+  author: { '@id': `${SITE}/#person` },
+  publisher: { '@id': `${SITE}/#business` },
+};
+
+const baseSchemas = [personLd, businessLd, websiteLd];
 
 // ── BreadcrumbList automático (a partir de la URL) ──
 const BC_NAMES: Record<string, string> = {
@@ -193,6 +203,7 @@ const BC_NAMES: Record<string, string> = {
   contacto: 'Contacto',
   legal: 'Legal',
   'aviso-legal': 'Aviso Legal',
+  accesibilidad: 'Declaración de Accesibilidad',
   cookies: 'Cookies',
   'privacy-policy': 'Política de Privacidad',
   'terms-of-service': 'Términos del Servicio',
@@ -333,8 +344,8 @@ const extraLd = [
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/brand/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/brand/apple-touch-icon.png">
 
-  <!-- JSON-LD @graph unificado (Person + ProfessionalService/ComputerRepair) -->
-  <script type="application/ld+json" set:html={JSON.stringify(baseGraph)} />
+  <!-- JSON-LD principal (Person + ComputerRepair + WebSite vinculados por @id) -->
+  {baseSchemas.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
   {extraLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
 </head>
 <body>
