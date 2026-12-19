@@ -56,36 +56,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // === COOKIE CONSENT BANNER ===
-  function initCookieBanner() {
-    const hasConsent = localStorage.getItem('cookie-consent');
-    if (hasConsent) return;
+  // === COOKIE CONSENT BANNER (RGPD / Consent Mode v2) ===
+  function showCookieBanner() {
+    if (document.querySelector('.cookie-banner')) return;
 
     const banner = document.createElement('div');
     banner.className = 'cookie-banner';
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Aviso de cookies');
     banner.innerHTML = `
-      <p>Este sitio web utiliza cookies técnicas y de preferencias para mejorar tu experiencia. Consulta nuestra <a href="/legal/cookies/">Política de Cookies</a> y <a href="/privacy-policy/">Política de Privacidad</a>.</p>
+      <p>Usamos almacenamiento técnico y, solo si aceptas, <strong>Google Analytics 4</strong> para medir visitas. Consulta la <a href="/legal/cookies/">Política de Cookies</a> y <a href="/privacy-policy/">Privacidad</a>.</p>
       <div class="cookie-banner-actions">
         <button type="button" class="btn-secondary" id="cookie-decline">Rechazar</button>
         <button type="button" class="btn-primary" id="cookie-accept">Aceptar cookies</button>
       </div>
     `;
     document.body.appendChild(banner);
-    // Trigger reflow for transition
     requestAnimationFrame(() => banner.classList.add('visible'));
 
     document.getElementById('cookie-accept').addEventListener('click', () => {
       localStorage.setItem('cookie-consent', 'accepted');
+      if (typeof window.__enableGA4 === 'function') window.__enableGA4();
       banner.classList.remove('visible');
       setTimeout(() => banner.remove(), 300);
     });
 
     document.getElementById('cookie-decline').addEventListener('click', () => {
       localStorage.setItem('cookie-consent', 'declined');
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      }
       banner.classList.remove('visible');
       setTimeout(() => banner.remove(), 300);
+    });
+  }
+
+  function initCookieBanner() {
+    const hasConsent = localStorage.getItem('cookie-consent');
+    if (!hasConsent) showCookieBanner();
+
+    document.querySelectorAll('[data-reset-cookies]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        localStorage.removeItem('cookie-consent');
+        if (typeof window.gtag === 'function') {
+          window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        }
+        showCookieBanner();
+      });
     });
   }
   initCookieBanner();

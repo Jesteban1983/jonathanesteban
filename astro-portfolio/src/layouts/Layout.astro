@@ -292,6 +292,35 @@ const extraLd = [
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
     })();
+
+    // Google Consent Mode v2 (RGPD / AEPD): denegado por defecto; GA4 solo carga tras opt-in explícito
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+    window.__GA4_ID = 'G-0B2WQ48H78';
+    window.__enableGA4 = function() {
+      if (window.__ga4Loaded) return;
+      window.__ga4Loaded = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0B2WQ48H78';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'G-0B2WQ48H78', { anonymize_ip: true });
+    };
+    try {
+      if (localStorage.getItem('cookie-consent') === 'accepted') {
+        window.__enableGA4();
+      }
+    } catch (e) {}
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
