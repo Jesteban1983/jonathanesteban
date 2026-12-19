@@ -30,3 +30,11 @@
 
 # 3) Sitemap antiguo → sitemap actual
 /sitemap.xml  /sitemap-index.xml  301!
+
+# 4) Sección Recursos retirada → Servicios (301 permanente)
+/recursos/*  /servicios/  301!
+/recursos    /servicios/  301!
+
+# 5) Certificaciones → Sobre mí (301 permanente real)
+/certificaciones/  /sobre-mi/  301!
+/certificaciones   /sobre-mi/  301!

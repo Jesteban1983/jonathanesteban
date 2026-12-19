@@ -139,8 +139,8 @@ const faqJsonLd = {
 ---
 
 <Layout
-  title="Preguntas Frecuentes (FAQ) | Soporte Informático · Jonathan Esteban"
-  description="Resuelve tus dudas sobre soporte informático en Cataluña: reparación de PC, ampliación SSD/RAM, redes Wi-Fi, asistencia remota, licencias originales y garantía de 15 días."
+  title="Preguntas Frecuentes (FAQ) | Soporte IT Jonathan Esteban"
+  description="Resuelve tus dudas sobre soporte informático en Barcelona: reparación de PC, ampliación SSD/RAM, redes Wi-Fi, licencias, soporte remoto y garantía de 15 días."
   canonical="/faq/"
   jsonld={faqJsonLd}
 >
@@ -191,22 +191,23 @@ const faqJsonLd = {
     /* Barra horizontal de filtrado de categorías */
     .faq-filter-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
-      overflow-x: auto;
+      gap: 0.6rem;
       padding-block: 0.5rem 1.5rem;
       margin-bottom: 2rem;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
       border-bottom: 1px solid var(--color-border);
     }
-    .faq-filter-bar::-webkit-scrollbar {
-      display: none;
+    @media (max-width: 600px) {
+      .faq-filter-bar { gap: 0.5rem; }
+      .faq-filter-btn { min-height: 44px; padding: 0.55rem 0.85rem; font-size: 0.82rem; gap: 0.35rem; }
+      .faq-filter-count { font-size: 0.68rem; padding: 0.1rem 0.4rem; }
     }
     .faq-filter-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      min-height: 44px;
       padding: 0.65rem 1.2rem;
       border-radius: 9999px;
       background: var(--color-surface);
@@ -223,14 +224,14 @@ const faqJsonLd = {
       color: var(--color-brand);
     }
     .faq-filter-btn.active {
-      background: var(--color-brand);
-      color: #fff;
-      border-color: var(--color-brand);
-      box-shadow: 0 4px 14px color-mix(in srgb, var(--color-brand) 30%, transparent);
+      background: var(--color-primary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 30%, transparent);
     }
     .faq-filter-btn.active .faq-filter-count {
-      background: rgba(255, 255, 255, 0.25);
-      color: #fff;
+      background: rgba(7, 13, 23, 0.32);
+      color: #FFFFFF;
     }
     .faq-filter-count {
       font-size: 0.72rem;
@@ -350,10 +351,10 @@ const faqJsonLd = {
     }
   </style>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- ===== HERO / CABECERA ===== -->
     <section class="hero-base">
-      <div class="container-wide fade-in">
+      <div class="container-wide">
         <div class="faq-hero-container">
           <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2); justify-content: center;">
             <a href="/">Inicio</a>
@@ -361,7 +362,7 @@ const faqJsonLd = {
             <span class="current">Preguntas Frecuentes</span>
           </nav>
           <p class="hero-eyebrow">
-            <span class="hero-eyebrow-dot"></span>
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
             DUDAS HABITUALES
           </p>
           <h1 class="hero-title">Preguntas Frecuentes</h1>
@@ -371,12 +372,12 @@ const faqJsonLd = {
 
           <!-- Buscador en tiempo real -->
           <div class="faq-search-box">
-            <svg class="faq-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg class="faq-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input
               type="text"
               id="faqSearchInput"
               class="faq-search-input"
-              placeholder="Buscar por servicio o duda (ej. ssd, sobrecalentamiento, wifi, windows 11, garantía...)"
+              placeholder="Buscar: ssd, wifi, garantía…"
               aria-label="Buscar en preguntas frecuentes"
             />
             <p id="faqSearchCounter" class="faq-search-counter" aria-live="polite"></p>
@@ -387,30 +388,30 @@ const faqJsonLd = {
 
     <!-- ===== CUERPO DE PREGUNTAS Y RESPUESTAS ===== -->
     <section class="section" style="padding-top: 1.5rem;">
-      <div class="container-wide fade-in">
+      <div class="container-wide">
         
         <!-- Barra Horizontal de Filtros de Temas y Servicios -->
-        <div class="faq-filter-bar" role="tablist" aria-label="Filtrar preguntas por categoría">
-          <button type="button" class="faq-filter-btn active" data-filter="all" role="tab" aria-selected="true">
+        <div class="faq-filter-bar" role="group" aria-label="Filtrar preguntas por categoría">
+          <button type="button" class="faq-filter-btn active" data-filter="all" aria-pressed="true">
             <span>Todos los temas</span>
             <span class="faq-filter-count">16</span>
           </button>
-          <button type="button" class="faq-filter-btn" data-filter="servicios" role="tab" aria-selected="false">
+          <button type="button" class="faq-filter-btn" data-filter="servicios" aria-pressed="false">
             <Icon name="wrench" size={16} />
             <span>Servicios y Averías</span>
             <span class="faq-filter-count">8</span>
           </button>
-          <button type="button" class="faq-filter-btn" data-filter="presupuestos" role="tab" aria-selected="false">
+          <button type="button" class="faq-filter-btn" data-filter="presupuestos" aria-pressed="false">
             <Icon name="file" size={16} />
             <span>Presupuestos y Garantía</span>
             <span class="faq-filter-count">3</span>
           </button>
-          <button type="button" class="faq-filter-btn" data-filter="desplazamiento" role="tab" aria-selected="false">
+          <button type="button" class="faq-filter-btn" data-filter="desplazamiento" aria-pressed="false">
             <Icon name="pin" size={16} />
             <span>Zonas y Soporte Remoto</span>
             <span class="faq-filter-count">3</span>
           </button>
-          <button type="button" class="faq-filter-btn" data-filter="seguridad" role="tab" aria-selected="false">
+          <button type="button" class="faq-filter-btn" data-filter="seguridad" aria-pressed="false">
             <Icon name="shield" size={16} />
             <span>Datos y Licencias</span>
             <span class="faq-filter-count">2</span>
@@ -432,7 +433,7 @@ const faqJsonLd = {
               <details class="faq-details-item" open>
                 <summary class="faq-summary">
                   <span>¿Vale la pena sustituir el disco duro por un SSD y ampliar la memoria RAM en mi ordenador?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>En la inmensa mayoría de los casos, sí. Si tu equipo tiene un procesador decente pero tarda varios minutos en arrancar o abrir programas, cambiar el viejo disco mecánico (HDD) por una unidad de estado sólido (SSD) y ampliar la memoria RAM multiplica la velocidad por 5 o 10 veces, dejándolo prácticamente como nuevo a una fracción del coste de comprar un ordenador nuevo.</p>
@@ -442,7 +443,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Por qué mi ordenador o portátil se sobrecalienta, hace ruido excesivo o se apaga solo?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Con el tiempo, el polvo y las pelusas obstruyen los disipadores y ventiladores, y la pasta térmica original del procesador se reseca y cristaliza perdiendo su capacidad conductora. Una limpieza interna exhaustiva y la aplicación de pasta térmica de alto rendimiento reduce drásticamente las temperaturas de trabajo, elimina el ruido molesto y previene fallos graves en la placa base.</p>
@@ -452,7 +453,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Qué hacéis si mi PC no enciende, emite pitidos o la pantalla se queda en negro?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Realizo un diagnóstico paso a paso de los componentes críticos: comprobación de tensiones en la fuente de alimentación, tests a los módulos de memoria RAM, inspección de la placa base, tarjeta gráfica y estado de los discos. Te indico con exactitud qué pieza está fallando y el coste cerrado de repararla o sustituirla antes de hacer cualquier intervención.</p>
@@ -462,7 +463,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Puedo actualizar mi ordenador a Windows 11 si dice que no cumple los requisitos mínimos?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Sí. Muchos equipos con hardware potente son descartados por Microsoft debido a requisitos artificiales (como la versión del chip TPM o la generación del procesador). Analizo tu equipo y configuro una instalación limpia y optimizada de Windows 11 sin riesgos ni bloqueos, asegurando total fluidez y la recepción periódica de actualizaciones de seguridad oficiales.</p>
@@ -472,7 +473,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Cómo elimináis virus, malware o publicidad invasiva sin perder mis datos personales?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Efectúo un escaneo y desinfección profunda fuera del arranque del sistema operativo para erradicar troyanos, ransomware, malware espía, mineros y adware publicitario. Recupero archivos de sistema dañados y desactivo programas sospechosos del inicio, conservando siempre intactos tus documentos, fotos y archivos de trabajo.</p>
@@ -482,7 +483,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Instaláis y dais soporte a sistemas Linux (Ubuntu, Mint, Debian) o Dual Boot con Windows?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Sí. Domino tanto distribuciones enfocadas al usuario final (como Linux Mint o Ubuntu, perfectas para revitalizar equipos antiguos) como entornos profesionales (Debian, Fedora). Puedo instalar Linux como sistema principal o configurar un arranque dual (Dual Boot) para que elijas entre Windows o Linux al encender el equipo.</p>
@@ -492,7 +493,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>Mi conexión Wi-Fi es inestable o no llega a ciertas habitaciones u oficinas, ¿cómo lo solucionáis?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Los repetidores Wi-Fi convencionales suelen saturar la señal y recortar la velocidad a la mitad. Tras analizar la distribución física del espacio y las interferencias de canales, propongo e instalo soluciones profesionales: redes Wi-Fi Mesh con roaming continuo inteligente, cableado Ethernet estructurado de categoría superior o dispositivos PLC de alta velocidad para cobertura total y sin cortes.</p>
@@ -502,7 +503,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Me ayudáis a configurar el correo profesional de mi empresa con dominio propio en Outlook o el móvil?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Por supuesto. Configuro cuentas de correo corporativo con tu propio dominio (@tuempresa.com) en Microsoft 365, Google Workspace o servidores de hosting estándar. Sincronizo bandejas de entrada, contactos y calendarios en ordenadores, teléfonos móviles y tablets, y configuro registros DNS (SPF, DKIM, DMARC) para garantizar que tus correos no acaben en la carpeta de spam.</p>
@@ -523,7 +524,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Cobras por dar un presupuesto o por la primera consulta?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>No. Cuéntame tu problema por WhatsApp, correo o mediante el formulario y te daré una orientación inicial sin coste. Si el equipo requiere un diagnóstico técnico profundo (desmontaje o pruebas avanzadas de hardware) para localizar la avería, te informaré antes de cualquier coste de revisión. Siempre tendrás un presupuesto por escrito antes de autorizar la reparación.</p>
@@ -533,7 +534,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Qué cubre exactamente la garantía de 15 días?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Desde el momento en que te entrego el equipo o doy por resuelta la incidencia, tienes 15 días naturales de garantía sobre la mano de obra y la configuración realizada. Si el mismo fallo vuelve a aparecer durante ese periodo, lo reviso y soluciono sin cobrarte nada adicional. (En caso de piezas físicas nuevas, estas cuentan además con la garantía oficial del fabricante).</p>
@@ -543,7 +544,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Qué pasa si mi ordenador no tiene arreglo o no compensa repararlo?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Mi prioridad es la honestidad. Si tras revisar tu equipo veo que el coste de las piezas supera el valor del ordenador o que no te va a ofrecer un rendimiento duradero, te lo diré claramente para que no tires el dinero, y te asesoraré sobre cómo recuperar tus datos o qué equipo nuevo/reacondicionado te conviene.</p>
@@ -564,7 +565,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿En qué zonas ofreces soporte presencial a domicilio u oficina?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Me desplazo de forma presencial por el <strong>Área Metropolitana de Barcelona (Cataluña)</strong>, incluyendo Barcelona capital, L'Hospitalet, Cornellà, Esplugues, El Prat, Sant Boi, Sant Just, Sant Joan Despí, Badalona, Santa Coloma y municipios cercanos.</p>
@@ -574,7 +575,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Cómo funciona el soporte informático remoto y es seguro?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Para problemas de software (configuración de correo, impresoras, lentitud, instalación de programas o activación de licencias) no necesitas esperar a una visita presencial. Utilizo herramientas seguras de asistencia remota donde tú mismo me das acceso temporal con un código de un solo uso, ves en todo momento en tu pantalla lo que estoy haciendo y, al terminar, la conexión se cierra por completo sin que nadie pueda volver a entrar sin tu permiso.</p>
@@ -584,7 +585,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Cuánto tardas en responder y en acudir a una urgencia?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Respondo a todas las solicitudes en <strong>menos de 24 horas</strong> (habitualmente en el mismo día si me escribes por WhatsApp en horario laboral). Las asistencias remotas suelen resolverse en el mismo día, y las visitas presenciales se agendan en el hueco más cercano que te venga bien.</p>
@@ -605,7 +606,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Mis archivos y fotos están seguros si tienes que formatear o reparar mi PC?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Totalmente. Antes de realizar cualquier formateo o reinstalación de sistema (Windows o Linux), te consulto qué carpetas, documentos o fotografías necesitas conservar para hacer una copia de seguridad previa (backup) y devolverte el ordenador con tu información intacta. Además, cumplo estrictamente con el secreto profesional y la normativa de protección de datos.</p>
@@ -615,7 +616,7 @@ const faqJsonLd = {
               <details class="faq-details-item">
                 <summary class="faq-summary">
                   <span>¿Las licencias Low-Cost de Windows y Office son 100% legales y originales?</span>
-                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </summary>
                 <div class="faq-content">
                   <p>Sí. No utilizo <em>cracks</em>, activadores piratas ni programas ilegales que ponen en riesgo tu ordenador con virus o dejan de funcionar al cabo de un mes. Te asesoro para adquirir licencias originales verificadas (OEM/Retail o canal de reutilización legal europea) a una fracción del precio habitual, dejándolas activadas oficialmente en los servidores de Microsoft.</p>
@@ -625,7 +626,7 @@ const faqJsonLd = {
           </div>
 
           <!-- Mensaje cuando la búsqueda no coincide -->
-          <div id="faqNoResults" class="faq-empty-state" style="display: none;">
+          <div id="faqNoResults" class="faq-empty-state" role="status" aria-live="polite" style="display: none;">
             <h3>No se encontraron preguntas coincidentes</h3>
             <p>¿Tienes una duda específica? Escríbeme directamente por WhatsApp o formulario y te responderé en breve.</p>
             <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
@@ -641,12 +642,13 @@ const faqJsonLd = {
     <!-- ===== CTA FINAL ===== -->
     <section class="section section-alt">
       <div class="container-wide">
-        <div class="home-cta fade-in">
+        <div class="home-cta">
           <h2>¿Tienes otra duda que no aparece aquí?</h2>
-          <p>Pregúntame directamente sin ningún tipo de compromiso. Responderé lo antes posible con una solución clara.</p>
+          <p>Pregúntame directamente sin ningún tipo de compromiso. Responderé en menos de 24 horas laborables con una solución clara.</p>
           <div class="home-cta-contact">
             <a href="/contacto/" class="btn-primary">Contactar ahora</a>
-            <a href="https://wa.me/34614739345" target="_blank" rel="noopener noreferrer" class="btn-secondary">WhatsApp directo</a>
+            <a href="https://wa.me/34614739345" target="_blank" rel="noopener noreferrer" class="btn-contact whatsapp-btn">WhatsApp directo</a>
+            <a href="/servicios/" class="btn-secondary">Ver los 6 servicios</a>
           </div>
         </div>
       </div>
@@ -664,8 +666,20 @@ const faqJsonLd = {
 
       let activeCategory = 'all';
 
+      // Búsqueda tolerante: sin distinguir mayúsculas, tildes ni guiones
+      // (así "wifi" encuentra "Wi-Fi" y "garantia" encuentra "garantía").
+      const normalize = (value) => String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[-_/]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const compact = (value) => normalize(value).replace(/[^a-z0-9]/g, '');
+
       function applyFilters() {
-        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        const rawQuery = searchInput ? searchInput.value.trim() : '';
+        const terms = normalize(rawQuery).split(' ').filter(Boolean);
         let totalVisible = 0;
 
         categoryBlocks.forEach(block => {
@@ -681,13 +695,18 @@ const faqJsonLd = {
           let blockHasMatches = false;
 
           itemsInBlock.forEach(item => {
-            const summaryText = item.querySelector('summary')?.textContent.toLowerCase() || '';
-            const contentText = item.querySelector('.faq-content')?.textContent.toLowerCase() || '';
-            const matchesQuery = !query || summaryText.includes(query) || contentText.includes(query);
+            const summaryText = item.querySelector('summary')?.textContent || '';
+            const contentText = item.querySelector('.faq-content')?.textContent || '';
+            const haystack = summaryText + ' ' + contentText;
+            const normHaystack = normalize(haystack);
+            const compactHaystack = compact(haystack);
+            const matchesQuery = terms.length === 0 || terms.every(term =>
+              normHaystack.includes(term) || compactHaystack.includes(term.replace(/[^a-z0-9]/g, ''))
+            );
 
             if (matchesQuery) {
               item.style.display = '';
-              if (query) item.open = true;
+              if (terms.length > 0) item.open = true;
               blockHasMatches = true;
               totalVisible++;
             } else {
@@ -703,7 +722,7 @@ const faqJsonLd = {
           noResultsEl.style.display = totalVisible === 0 ? 'block' : 'none';
         }
         if (counterEl) {
-          if (query) {
+          if (terms.length > 0 || activeCategory !== 'all') {
             counterEl.textContent = totalVisible === 1 ? '1 pregunta encontrada' : `${totalVisible} preguntas encontradas`;
           } else {
             counterEl.textContent = '';
@@ -716,10 +735,10 @@ const faqJsonLd = {
         btn.addEventListener('click', () => {
           filterBtns.forEach(b => {
             b.classList.remove('active');
-            b.setAttribute('aria-selected', 'false');
+            b.setAttribute('aria-pressed', 'false');
           });
           btn.classList.add('active');
-          btn.setAttribute('aria-selected', 'true');
+          btn.setAttribute('aria-pressed', 'true');
           activeCategory = btn.getAttribute('data-filter') || 'all';
           applyFilters();
         });

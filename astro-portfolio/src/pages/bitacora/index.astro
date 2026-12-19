@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import IncidentLogSection from '../../components/portfolio/IncidentLogSection.astro';
+
+const SITE = 'https://jonathanesteban.dev';
+const bitacoraLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Bitácora de Incidencias y Casos Resueltos',
+  description: 'Casos reales de soporte informático N1/N2 resueltos por Jonathan Esteban: diagnóstico hardware BSOD/RAM, redes Wi-Fi y Cat6, e inventario y ticketing IT.',
+  url: `${SITE}/bitacora/`,
+  inLanguage: 'es',
+  author: { '@id': `${SITE}/#person` },
+  mainEntityOfPage: `${SITE}/bitacora/`,
+};
+---
+
+<Layout
+  title="Bitácora de Incidencias y Casos IT | Jonathan Esteban"
+  description="Casos reales de soporte informático N1/N2 resueltos por Jonathan Esteban: diagnóstico hardware BSOD/RAM, redes Wi-Fi y Cat6, e inventario y ticketing IT."
+  canonical="/bitacora/"
+  jsonld={bitacoraLd}
+>
+  <main id="main-content" tabindex="-1">
+    <section class="hero-base">
+      <div class="container-wide">
+        <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2);">
+          <a href="/">Inicio</a>
+          <span class="sep">/</span>
+          <span class="current">Bitácora IT</span>
+        </nav>
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>Soporte N1/N2 · Diagnóstico Documentado</span>
+        </p>
+        <h1 class="hero-title">Bitácora de Incidencias y Casos Resueltos</h1>
+        <p class="hero-lead">
+          Metodología estructurada de soporte técnico: aislamiento del síntoma, diagnóstico con pruebas reales, resolución verificada y documentación clara para evitar que el fallo se repita.
+        </p>
+        <div class="hero-actions">
+          <a href="/contacto/" class="btn-primary">Reportar una incidencia →</a>
+          <a href="/servicios/" class="btn-secondary">Ver los 6 servicios</a>
+          <a href="/homelab/" class="btn-secondary">Ver HomeLab</a>
+        </div>
+      </div>
+    </section>
+
+    <IncidentLogSection />
+
+    <section class="section">
+      <div class="container-wide">
+        <div class="home-cta">
+          <h2>¿Tu equipo presenta un fallo parecido?</h2>
+          <p>Te doy un diagnóstico honesto y presupuesto cerrado antes de empezar, con 15 días de garantía en cada reparación.</p>
+          <div class="home-cta-contact">
+            <a href="/contacto/" class="btn-primary">Solicitar presupuesto →</a>
+            <a href="/stack/" class="btn-secondary">Ver Stack Técnico</a>
+            <a href="/blog/" class="btn-secondary">Leer guías del Blog</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

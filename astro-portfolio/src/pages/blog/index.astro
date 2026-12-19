@@ -1,30 +1,87 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import BrandLockup from '../../components/BrandLockup.astro';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const getResponsiveBase = (heroImage?: string) => {
+  if (!heroImage) return null;
+  const m = heroImage.match(/^(\/assets\/img\/blog\/[^/]+?)(?:-\d+)?\.(?:webp|png|jpg|avif)$/);
+  return m ? m[1] : null;
+};
+
+const firstBase = posts[0] ? getResponsiveBase(posts[0].data.heroImage) : null;
 ---
 
 <Layout
   canonical="/blog/"
-  title="Blog de Soporte Informático: Guías Prácticas | Barcelona"
-  description="Guías claras sobre PC lento, Wi-Fi, discos duros, redes y ofimática para particulares y pymes de Barcelona, escritas por un técnico informático en activo."
+  title="Blog de Soporte Informático y PC | Jonathan Esteban JEB"
+  description="Guías claras sobre PC lento, hardware, discos duros, redes Wi-Fi y software escritas por Jonathan Esteban, técnico informático en Barcelona y L'Hospitalet."
+  preloadImage={
+    firstBase
+      ? {
+          href: `${firstBase}-480.avif`,
+          imagesrcset: `${firstBase}-480.avif 480w, ${firstBase}-960.avif 960w`,
+          imagesizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px',
+          type: 'image/avif',
+        }
+      : undefined
+  }
 >
-  <main id="main-content" class="container-wide" style="padding-block: 6rem 4rem;">
+  <main id="main-content" tabindex="-1" class="container-wide blog-index-main">
     <header class="blog-index-header">
-      <img src="/assets/img/brand/logo-horizontal-descriptor.svg" alt="Jonathan Esteban — Soporte Informático en Barcelona" class="blog-index-logo" height="48" width="280">
-      <h1 class="blog-index-title">Blog</h1>
-      <p class="blog-index-desc">Consejos prácticos sobre soporte informático, mantenimiento de equipos, redes, ofimática y tecnología aplicada a pymes y particulares.</p>
+      <div class="blog-index-brand">
+        <BrandLockup size="compact" asLink={false} />
+      </div>
+      <h1 class="blog-index-title">Blog de Soporte Informático</h1>
+      <p class="blog-index-desc">Consejos prácticos sobre ordenadores, hardware, redes Wi-Fi, ofimática y mantenimiento para particulares y pymes de Barcelona y L'Hospitalet.</p>
     </header>
 
     <div class="blog-grid">
-      {
-        posts.map((post) => (
+      {posts.map((post, idx) => {
+        const base = getResponsiveBase(post.data.heroImage);
+        const isLcp = idx === 0;
+        return (
           <article class="blog-card">
             <a href={`/blog/${post.id}/`} class="blog-card-link">
               {post.data.heroImage && (
-                <img src={post.data.heroImage} alt={post.data.title} class="blog-card-img" loading="lazy" width="600" height="315" />
+                base ? (
+                  <picture>
+                    <source
+                      type="image/avif"
+                      srcset={`${base}-480.avif 480w, ${base}-960.avif 960w`}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                    />
+                    <source
+                      type="image/webp"
+                      srcset={`${base}-480.webp 480w, ${base}-960.webp 960w`}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                    />
+                    <img
+                      src={`${base}-480.webp`}
+                      alt={post.data.title}
+                      class="blog-card-img"
+                      width="960"
+                      height="512"
+                      loading={isLcp ? 'eager' : 'lazy'}
+                      fetchpriority={isLcp ? 'high' : undefined}
+                      decoding="async"
+                    />
+                  </picture>
+                ) : (
+                  <img
+                    src={post.data.heroImage}
+                    alt={post.data.title}
+                    class="blog-card-img"
+                    width="960"
+                    height="512"
+                    loading={isLcp ? 'eager' : 'lazy'}
+                    fetchpriority={isLcp ? 'high' : undefined}
+                    decoding="async"
+                  />
+                )
               )}
               <div class="blog-card-body">
                 <time datetime={post.data.pubDate.toISOString()} class="blog-card-date">
@@ -32,26 +89,38 @@ posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
                 </time>
                 <h2 class="blog-card-title">{post.data.title}</h2>
                 <p class="blog-card-desc">{post.data.description}</p>
-                <div class="blog-card-tags">
-                  {post.data.tags.map((tag) => <span class="blog-tag">{tag}</span>)}
-                </div>
+                {post.data.tags.length > 0 && (
+                  <div class="blog-card-tags">
+                    {post.data.tags.map((tag) => <span class="blog-tag">{tag}</span>)}
+                  </div>
+                )}
                 <span class="blog-card-read">Leer artículo →</span>
               </div>
             </a>
           </article>
-        ))
-      }
+        );
+      })}
     </div>
+
+    <section class="home-cta" style="margin-top: 3.5rem;">
+      <h2>¿Tu equipo tiene alguno de estos síntomas?</h2>
+      <p>Si prefieres que lo revise directamente a domicilio en L'Hospitalet y Barcelona o en remoto, pídeme presupuesto sin compromiso.</p>
+      <div class="home-cta-contact">
+        <a href="/servicios/" class="btn-primary">Ver los 6 servicios →</a>
+        <a href="/contacto/" class="btn-secondary">Solicitar presupuesto</a>
+      </div>
+    </section>
   </main>
 </Layout>
 
 <style>
-  .blog-index-header { margin-bottom: 4rem; text-align: center; }
-  .blog-index-logo { display: block; margin: 0 auto 2rem; max-width: 280px; height: auto; }
+  .blog-index-main { padding-top: calc(var(--nav-height) + 2.75rem); padding-bottom: 4rem; }
+  .blog-index-header { margin-bottom: 2.75rem; text-align: center; }
+  .blog-index-brand { display: flex; justify-content: center; margin-bottom: 1.5rem; }
   .blog-index-title {
     font-size: var(--fs-h1);
-    font-weight: 700;
-    margin-bottom: 1rem;
+    font-weight: 800;
+    margin-bottom: 0.85rem;
     text-align: center;
   }
   .blog-index-desc {
@@ -59,65 +128,70 @@ posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
     color: var(--color-text-secondary);
     max-width: 640px;
     margin-inline: auto;
-    margin-bottom: 4rem;
     font-size: var(--fs-lg);
+    line-height: 1.65;
   }
   .blog-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.5rem;
   }
   .blog-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
-    transition: border-color 0.2s;
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   }
-  .blog-card:hover { border-color: var(--color-primary-hover); }
-  .blog-card-link { display: block; text-decoration: none; color: inherit; }
+  .blog-card:hover { border-color: var(--color-brand); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .blog-card-link { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; }
   .blog-card-img {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: auto;
+    aspect-ratio: 960 / 512;
     object-fit: cover;
+    background: var(--color-surface-2);
+    display: block;
   }
-  .blog-card-body { padding: 1.5rem; }
+  .blog-card-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
   .blog-card-date {
     display: block;
     font-size: var(--fs-sm);
     color: var(--color-text-muted);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
   }
   .blog-card-title {
-    font-size: var(--fs-h3);
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 700;
     margin-bottom: 0.5rem;
     line-height: 1.3;
     text-align: left;
   }
   .blog-card-desc {
-    font-size: var(--fs-sm);
+    font-size: 0.92rem;
     color: var(--color-text-secondary);
     line-height: 1.6;
     margin-bottom: 1rem;
-    text-align: justify;
-    text-justify: inter-word;
+    flex: 1;
   }
-  .blog-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .blog-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
   .blog-tag {
     display: inline-block;
-    font-size: 0.7rem;
-    padding: 0.2rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.22rem 0.6rem;
     border-radius: 999px;
-    background: var(--color-surface-offset);
-    color: var(--color-text-muted);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
   .blog-card-read {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-brand);
+    margin-top: auto;
   }
   @media (max-width: 480px) {
     .blog-grid { grid-template-columns: 1fr; }

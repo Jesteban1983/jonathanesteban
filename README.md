@@ -38,7 +38,7 @@ Sitio estático con **Astro 7**, **Tailwind 4** (Vite), **MDX** y funciones serv
 
 ## 🚀 Comandos
 
-Requiere **Node ≥ 22.12** (`export PATH=/home/taisu/.nvm/versions/node/v24.20.0/bin:$PATH`).
+Requiere **Node ≥ 22.12** (recomendado Node 24 vía `nvm use 24`).
 
 ```bash
 cd astro-portfolio
@@ -57,14 +57,14 @@ Más en [`TOOLS.md`](TOOLS.md).
 
 | Elemento | Estado |
 |---|---|
-| `robots.txt` | ✅ Permite buscadores y bots de IA (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended…); bloquea `/gracias/`, `/auth/`, `/certificaciones/` |
-| Sitemap | ✅ `@astrojs/sitemap` → `/sitemap-index.xml` |
-| Canonical / OG | ✅ URLs absolutas desde `Layout.astro`; imagen OG de marca 1200×630 |
-| Rendimiento | ✅ Inter autoalojada, caché inmutable, CSP ajustada |
-| `noindex` | ✅ gracias, auth, certificaciones |
-| JSON-LD | ✅ `Person`, `ProfessionalService`, `BreadcrumbList`, `Service` (por servicio), `Article` (blog), `FAQPage` (/faq/) |
-| Accesibilidad | ✅ skip-link, foco visible, ARIA en FAQ/formulario/mapa, contraste AA en tokens · ⏳ Lighthouse |
-| `llms.txt` | ✅ `public/llms.txt` |
+| `robots.txt` | ✅ Permite buscadores y bots de IA (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended…); bloquea `/gracias/` y `/auth/` (`/certificaciones/` redirige por 301 a `/sobre-mi/`) |
+| Sitemap | ✅ `@astrojs/sitemap` → `/sitemap-index.xml` con `lastmod` real por post y prioridades por ruta |
+| Canonical / OG | ✅ URLs absolutas desde `Layout.astro` (sin canonical en `noindex`/`404`); imágenes OG reales 1200×630 |
+| Rendimiento | ✅ Inter autoalojada, imágenes AVIF/WebP responsive, caché inmutable, CSP ajustada |
+| `noindex` | ✅ `/gracias/`, `/auth/*`, `/404.html` |
+| JSON-LD | ✅ `Person`, `ProfessionalService`/`ComputerRepair`, `WebSite`, `BreadcrumbList`, `Service`, `BlogPosting`, `FAQPage` |
+| Accesibilidad | ✅ WCAG 2.2 AA: skip-link, foco visible, contraste AA, target-size ≥24px, responsive portrait/landscape |
+| `llms.txt` | ✅ `public/llms.txt` y `public/llms-full.txt` |
 | Google Business Profile | ⏳ Acción de Jonathan |
 
 Hoja de ruta completa: [`PLAN-SEO-GEO-v1.md`](PLAN-SEO-GEO-v1.md).

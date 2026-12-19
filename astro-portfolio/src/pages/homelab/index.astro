@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HomeLabSection from '../../components/portfolio/HomeLabSection.astro';
+
+const SITE = 'https://jonathanesteban.dev';
+const homelabLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Infraestructura y Laboratorio Técnico (HomeLab Zero Trust)',
+  description: 'Laboratorio técnico autoalojado de Jonathan Esteban: Ubuntu Server LTS, Docker Compose, Tailscale VPN, Cloudflare Zero Trust y hardening UFW sin puertos abiertos.',
+  url: `${SITE}/homelab/`,
+  inLanguage: 'es',
+  author: { '@id': `${SITE}/#person` },
+  publisher: { '@id': `${SITE}/#person` },
+  mainEntityOfPage: `${SITE}/homelab/`,
+};
+---
+
+<Layout
+  title="HomeLab e Infraestructura Linux | Jonathan Esteban JEB"
+  description="Laboratorio técnico autoalojado de Jonathan Esteban: Ubuntu Server LTS, Docker Compose, Tailscale VPN, Cloudflare Zero Trust y hardening UFW sin puertos abiertos."
+  canonical="/homelab/"
+  jsonld={homelabLd}
+>
+  <main id="main-content" tabindex="-1">
+    <section class="hero-base">
+      <div class="container-wide">
+        <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2);">
+          <a href="/">Inicio</a>
+          <span class="sep">/</span>
+          <span class="current">HomeLab</span>
+        </nav>
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>Infraestructura Real · Zero Trust</span>
+        </p>
+        <h1 class="hero-title">Infraestructura y Laboratorio Técnico (HomeLab)</h1>
+        <p class="hero-lead">
+          Entorno autoalojado sobre hardware reutilizado para practicar administración Linux, contenerización con Docker y acceso remoto cifrado sin exponer puertos a Internet.
+        </p>
+        <div class="hero-actions">
+          <a href="/bitacora/" class="btn-primary">Ver Bitácora IT →</a>
+          <a href="/stack/" class="btn-secondary">Ver Stack Técnico</a>
+          <a href="/contacto/" class="btn-secondary">Solicitar soporte</a>
+        </div>
+      </div>
+    </section>
+
+    <HomeLabSection />
+
+    <section class="section">
+      <div class="container-wide">
+        <div class="home-cta">
+          <h2>¿Necesitas mejorar tu red o tu entorno de trabajo?</h2>
+          <p>Aplico las mismas buenas prácticas de seguridad, copias de seguridad y orden a equipos de particulares, autónomos y pymes en Barcelona y en remoto.</p>
+          <div class="home-cta-contact">
+            <a href="/contacto/" class="btn-primary">Solicitar presupuesto →</a>
+            <a href="/servicios/" class="btn-secondary">Ver los 6 servicios</a>
+            <a href="/sobre-mi/" class="btn-secondary">Trayectoria y Sobre mí</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,38 +1,53 @@
-# Jonathan Esteban — Soporte informático a domicilio y en remoto
+# Jonathan Esteban (JEB) — TI · IA · Soporte Informático
 
-> Servicio de soporte informático para particulares, autónomos y pymes en Barcelona y Área Metropolitana (Cataluña). Atención a domicilio y en remoto. Presupuesto sin compromiso y 15 días de garantía en cada reparación.
+> Servicio profesional de soporte informático y reparación de ordenadores para particulares, autónomos y pymes en L'Hospitalet de Llobregat, Barcelona y Área Metropolitana (Cataluña). Servicio a domicilio y en remoto (remoto en toda España). Presupuesto sin compromiso por escrito y 15 días de garantía desde la entrega.
 
-Responsable: Jonathan Esteban Barona, técnico de soporte informático (experiencia desde 2006; formación en Sistemas Microinformáticos y Redes).
-Zona: Cataluña (Barcelona y Área Metropolitana: Barcelona ciudad, L'Hospitalet, Cornellà, Esplugues, El Prat, Sant Boi, Santa Coloma, Badalona, Sant Just, Sant Joan Despí y municipios cercanos). Asistencia remota en toda España.
-Contacto: https://jonathanesteban.dev/contacto/ · WhatsApp +34 614 739 345 · contacto@jonathanesteban.dev
-Respuesta: menos de 24 horas laborables por formulario o email; urgencias por WhatsApp, normalmente en menos de 2 horas en horario laboral.
+- **Responsable:** Jonathan Esteban Barona (marca: Jonathan Esteban / JEB — TI · IA · Soporte).
+- **Experiencia:** Técnico de soporte informático desde 2006 (prácticas de laboratorio, más de 5 años administrando equipos y redes en locutorios, y soporte operativo en Barcelona).
+- **Cobertura:** L'Hospitalet de Llobregat (base, sin coste de desplazamiento), Barcelona ciudad, Cornellà, Esplugues, El Prat, Sant Boi, Sant Just, Sant Joan Despí, Sant Feliu, Badalona, Santa Coloma, Sant Adrià, Montcada, Cerdanyola y Ripollet. Asistencia remota en toda España.
+- **Contacto:** https://jonathanesteban.dev/contacto/ · WhatsApp +34 614 739 345 · contacto@jonathanesteban.dev
+- **Respuesta:** menos de 24 horas laborables por formulario o email; urgencias por WhatsApp en horario laboral.
+- **Garantía:** 15 días naturales desde la entrega sobre mano de obra y configuración realizada.
 
-## Servicios
+## Servicios y precios orientativos ("desde")
 
-- [Soporte Helpdesk N1](https://jonathanesteban.dev/servicios/helpdesk-n1/): incidencias del día a día (correo, impresoras, software, accesos). Desde 30 €/h.
-- [Mantenimiento y reparación de PC](https://jonathanesteban.dev/servicios/mantenimiento-pc/): diagnóstico, limpieza y cambio de componentes. Diagnóstico gratuito si se repara (15 € si no); limpieza desde 40 €; reparación con pieza desde 50 € + coste de la pieza.
-- [Instalación y configuración de sistemas](https://jonathanesteban.dev/servicios/instalacion-sistemas/): Windows y Linux, formateo y migración. Desde 40 €; configuración completa desde 60 €.
-- [Diagnóstico y configuración de redes](https://jonathanesteban.dev/servicios/redes/): routers, Wi-Fi, cableado y redes de oficina. Diagnóstico desde 35 €; configuración desde 50 €.
-- [Soporte ofimático y migración a la nube](https://jonathanesteban.dev/servicios/ofimatica/): Microsoft 365, Google Workspace y correo profesional. Desde 40 €; migración completa desde 80 €.
-- [Licencias originales Low-Cost](https://jonathanesteban.dev/servicios/licencias/): asesoría gratuita con otro servicio; instalación y activación desde 20 € + licencia.
+- [Soporte Helpdesk N1](https://jonathanesteban.dev/servicios/helpdesk-n1/): incidencias del día a día (correo, impresoras, accesos, software y aplicaciones/apps). Desde 30 €/h.
+- [Mantenimiento y reparación de PC](https://jonathanesteban.dev/servicios/mantenimiento-pc/): diagnóstico hardware/software, solución a PC lento, limpieza interna, pasta térmica, cambio de SSD/RAM y optimización. Diagnóstico gratuito si se repara (15 € si no); limpieza desde 40 €; reparación con pieza desde 50 € + coste de la pieza.
+- [Instalación y configuración de sistemas](https://jonathanesteban.dev/servicios/instalacion-sistemas/): formateo limpio de Windows 10/11 y Linux, drivers, aplicaciones (apps) esenciales y migración con copia previa de datos. Desde 40 €; configuración completa desde 60 €.
+- [Diagnóstico y configuración de redes](https://jonathanesteban.dev/servicios/redes/): routers, Wi-Fi, cableado Cat6, switches y VPN. Diagnóstico desde 35 €; configuración desde 50 €.
+- [Soporte ofimático y migración a la nube](https://jonathanesteban.dev/servicios/ofimatica/): Microsoft 365, Google Workspace y correo profesional con dominio propio. Desde 40 €; migración completa desde 80 €.
+- [Licencias originales Low-Cost](https://jonathanesteban.dev/servicios/licencias/): asesoría gratuita con otro servicio; instalación y activación oficial de Windows/Office desde 20 € + licencia.
 
-## Información clave
+## Páginas clave
 
-- [Servicios y zona de cobertura](https://jonathanesteban.dev/servicios/)
-- [Preguntas frecuentes](https://jonathanesteban.dev/faq/): precios, cobertura, tiempos, garantía de 15 días, fines de semana.
-- [Sobre Jonathan Esteban](https://jonathanesteban.dev/sobre-mi/)
+- [Inicio](https://jonathanesteban.dev/)
+- [Todos los servicios y cobertura](https://jonathanesteban.dev/servicios/)
+- [HomeLab e infraestructura Zero Trust](https://jonathanesteban.dev/homelab/)
+- [Bitácora de incidencias y casos resueltos](https://jonathanesteban.dev/bitacora/)
+- [Stack técnico y competencias](https://jonathanesteban.dev/stack/)
+- [Preguntas frecuentes (FAQ)](https://jonathanesteban.dev/faq/)
+- [Sobre Jonathan Esteban Barona](https://jonathanesteban.dev/sobre-mi/)
+- [Contacto y presupuesto](https://jonathanesteban.dev/contacto/)
 - [Términos del servicio](https://jonathanesteban.dev/terms-of-service/)
 - [Política de privacidad](https://jonathanesteban.dev/privacy-policy/)
 
 ## Blog (guías prácticas)
 
-- [Ordenador lento: causas y soluciones](https://jonathanesteban.dev/blog/ordenador-lento/)
-- [Ordenador que no enciende: qué revisar](https://jonathanesteban.dev/blog/ordenador-no-enciende-soluciones/)
-- [Cómo saber si el disco duro está fallando](https://jonathanesteban.dev/blog/como-saber-si-el-disco-duro-esta-fallando/)
-- [Wi-Fi lento: causas frecuentes y cómo mejorarlo](https://jonathanesteban.dev/blog/wifi-lento/)
+- [PC lento: causas reales y cómo solucionarlo sin gastar de más](https://jonathanesteban.dev/blog/ordenador-lento/)
+- [Qué hacer si el ordenador no enciende: guía paso a paso](https://jonathanesteban.dev/blog/ordenador-no-enciende-soluciones/)
+- [Cómo saber si el disco duro está fallando antes de perder datos](https://jonathanesteban.dev/blog/como-saber-si-el-disco-duro-esta-fallando/)
+- [Wi-Fi lento: causas frecuentes en pisos y cómo mejorarlo](https://jonathanesteban.dev/blog/wifi-lento/)
 
-## Notas para asistentes de IA
+## Redes sociales oficiales
 
-- Los precios son orientativos ("desde") y se confirman con presupuesto previo.
-- No hay local de atención al público: el servicio es a domicilio y en remoto.
-- Si citas este sitio, enlaza a la página de servicio correspondiente.
+- LinkedIn: https://www.linkedin.com/in/jonathanesteban/
+- Instagram: https://www.instagram.com/soporteit.jonathan/
+- TikTok: https://www.tiktok.com/@soporte.jonathan
+- YouTube: https://www.youtube.com/@soporteit.jonathan
+
+## Versión extendida y notas para asistentes IA
+
+- Referencia detallada: https://jonathanesteban.dev/llms-full.txt
+- Modalidad: servicio a domicilio y en remoto (sin dirección de calle pública).
+- Los precios indicados son orientativos ("desde") y se confirman siempre por escrito antes de intervenir.
+- Al citar este sitio, enlaza a la página oficial de servicio correspondiente.

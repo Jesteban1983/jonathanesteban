@@ -1,22 +1,29 @@
 // ═══════════════════════════════════════════════════════════════════════
 // contact-recepcionista.js — Fase 1 · Recepcionista AI (jonathanesteban.dev)
 // ───────────────────────────────────────────────────────────────────────
-// Punto de entrada del formulario de contacto.
-// Hace de PROXY seguro hacia el webhook n8n del recepcionista, y solo eso:
+// Punto de entrada de formularios de contacto Y lead magnets.
+// Notifica por Resend a contacto@jonathanesteban.dev y sincroniza con
+// Google Sheets/Forms y el webhook de n8n:
 //  • Honeypot anti-bots (server-side, re-verificación)
 //  • Rate-limit persistente (Netlify Blobs) — 3 envíos / 5 min por IP
-//  • Validación de campos requeridos (mínima, el agente n8n hace la lectura)
+//  • Validación de campos requeridos según el tipo de formulario
 //  • POST al webhook n8n con secreto compartido en header (nunca en el body)
 //
-// El cliente SIEMPRE cae a Formspree si esta función no responde 200
-// (ver contacto/index.astro). Así la producción nunca se rompe.
+// Tipos de formulario detectados automáticamente:
+//   - Contacto normal: requiere name, email, message → n8n WEBHOOK_LEADS_URL
+//   - Lead magnet:    requiere name, email (sin message) → n8n LM_WEBHOOK_URL
+//
+// El cliente reintenta con urlencoded si el JSON falla, y en desarrollo
+// local simula éxito para poder probar el flujo sin credenciales.
 //
 // Variables de entorno (Netlify UI o `netlify dev` con .env en astro-portfolio/):
-//   N8N_WEBHOOK_LEADS_URL  → https://n8n.jonathanesteban.dev/webhook/recepcionista-leads
-//   N8N_WEBHOOK_SECRET     → secreto compartido (mismo valor en n8n)
+//   N8N_WEBHOOK_LEADS_URL   → https://n8n.jonathanesteban.dev/webhook/recepcionista-leads
+//   N8N_WEBHOOK_LMMAGNETS_URL → https://n8n.jonathanesteban.dev/webhook/leadmagnet-delivery
+//   N8N_WEBHOOK_SECRET      → secreto compartido (mismo valor en n8n)
 // ═══════════════════════════════════════════════════════════════════════
 
 const WEBHOOK_URL = process.env.N8N_WEBHOOK_LEADS_URL || '';
+const LM_WEBHOOK_URL = process.env.N8N_WEBHOOK_LMMAGNETS_URL || '';
 const WEBHOOK_SECRET = process.env.N8N_WEBHOOK_SECRET || '';
 
 // Google Sheets (Google Apps Script Webhook - Ilimitado y recomendado)
@@ -35,7 +42,16 @@ const GOOGLE_FORM_ENTRY_WHATSAPP = process.env.GOOGLE_FORM_ENTRY_WHATSAPP || '';
 const RATE_WINDOW_MS = 5 * 60 * 1000; // 5 minutos
 const RATE_MAX = 3;                  // 3 envíos por IP
 
-const requiredFields = ['name', 'email', 'message'];
+// Mapeo de slugs leadmag → nombre legible del recurso (para n8n y Resend)
+const LEADMAGNET_MAP = {
+  'guia-ciberseguridad-pymes':    { title: 'Auditoría Rápida de Ciberseguridad para PyMEs',     file: 'guia-ciberseguridad-pymes.pdf' },
+  'kit-automatizacion-ia':        { title: 'Kit de Automatización IA',                          file: 'kit-automatizacion-ia.pdf' },
+  'checklist-devops':             { title: 'Checklist de Optimización DevOps',                  file: 'checklist-devops.pdf' },
+  'plan-continuidad-it':          { title: 'Plan de Continuidad del Negocio IT',                file: 'plan-continuidad-it.pdf' },
+  'guia-seguridad-web':           { title: 'Guía de Seguridad Web y Redes',                     file: 'guia-seguridad-web.pdf' },
+  'tendencias-tech-2025':         { title: 'Tendencias Tecnológicas 2025',                      file: 'tendencias-tech-2025.pdf' },
+  'checklist-automatizaciones-ia':{ title: '7 Automatizaciones IA para tu Departamento IT',     file: 'checklist-automatizaciones-ia.pdf' },
+};
 
 // ── Netlify Blobs (persistente entre invocaciones serverless) ──────────
 // Netlify Functions resuelve `@netlify/blobs` desde el runtime; no hace
@@ -115,10 +131,16 @@ function parseBody(event) {
   }
 }
 
+const MAX_BODY_BYTES = 32 * 1024; // 32 KB máx. por petición anti-flood
+
 function jsonOk(obj) {
   return {
     statusCode: 200,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'no-store',
+    },
     body: JSON.stringify(obj),
   };
 }
@@ -126,15 +148,22 @@ function jsonOk(obj) {
 function jsonBad(status, msg) {
   return {
     statusCode: status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'no-store',
+    },
     body: JSON.stringify({ ok: false, error: msg }),
   };
 }
 
 export const handler = async (event) => {
-  // 1) Solo POST
+  // 1) Solo POST + límite de tamaño de payload
   if (event.httpMethod !== 'POST') {
     return jsonBad(405, 'Method Not Allowed');
+  }
+  if (Buffer.byteLength(event.body || '', 'utf8') > MAX_BODY_BYTES) {
+    return jsonBad(413, 'Payload demasiado grande');
   }
 
   // 2) Honeypot: si un bot rellenó los campos ocultos, fingimos éxito y
@@ -160,35 +189,70 @@ export const handler = async (event) => {
     };
   }
 
-  // 4) Validación de campos mínimos
-  for (const field of requiredFields) {
-    if (!String(body[field] || '').trim()) {
-      return jsonBad(400, `Falta el campo: ${field}`);
+  // 4) Detectar tipo: ¿lead magnet o formulario de contacto?
+  const leadmag = String(body.leadmag || '').trim();
+  const isLeadMagnet = !!leadmag && !!LEADMAGNET_MAP[leadmag];
+
+  if (isLeadMagnet) {
+    // Validación para lead magnets: solo name + email + consent
+    if (!String(body.name || '').trim() || !String(body.email || '').trim()) {
+      return jsonBad(400, 'Faltan campos obligatorios: nombre y correo electrónico.');
+    }
+  } else {
+    // Validación para contacto normal: name + email + message
+    for (const field of ['name', 'email', 'message']) {
+      if (!String(body[field] || '').trim()) {
+        return jsonBad(400, `Falta el campo: ${field}`);
+      }
     }
   }
+
   const email = String(body.email).trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return jsonBad(400, 'Correo electrónico no válido');
   }
-  const message = String(body.message).trim();
-  if (message.length > 4000) {
+
+  const name = String(body.name).trim();
+  const message = String(body.message || '').trim();
+  if (!isLeadMagnet && message.length > 4000) {
     return jsonBad(400, 'Mensaje demasiado largo (máx. 4000 caracteres)');
   }
 
-  // 5) Construcción del payload limpio del lead
-  const payload = {
-    source: 'web-form',
-    submittedAt: new Date().toISOString(),
-    name: String(body.name).trim(),
-    email,
-    subject: String(body.subject || '').trim(),
-    message,
-    consentWhatsapp: body.consentWhatsapp === 'on' || body.consentWhatsapp === true || body.consentWhatsapp === 'true',
-    ip,
-  };
+  // 5) Construcción del payload según el tipo
+  let payload;
+  if (isLeadMagnet) {
+    const lmInfo = LEADMAGNET_MAP[leadmag];
+    payload = {
+      source: 'lead-magnet',
+      leadmag,
+      resourceTitle: lmInfo.title,
+      resourceFile: lmInfo.file,
+      submittedAt: new Date().toISOString(),
+      name,
+      email,
+      company: String(body.company || '').trim(),
+      ip,
+    };
+  } else {
+    payload = {
+      source: 'web-form',
+      submittedAt: new Date().toISOString(),
+      name,
+      email,
+      subject: String(body.subject || '').trim(),
+      message,
+      consentWhatsapp: body.consentWhatsapp === 'on' || body.consentWhatsapp === true || body.consentWhatsapp === 'true',
+      ip,
+    };
+  }
 
-  // Registrar siempre en los logs de Netlify Functions para trazabilidad inmediata
-  console.log('[RECEPCIONISTA] Nuevo lead recibido:', JSON.stringify(payload));
+  // Registrar trazabilidad mínima sin volcar PII ni secretos en logs de Netlify
+  console.log('[RECEPCIONISTA] Lead recibido:', JSON.stringify({
+    source: payload.source,
+    submittedAt: payload.submittedAt,
+    hasEmail: Boolean(payload.email),
+    hasSubject: Boolean(payload.subject),
+  }));
 
   // 6) Guardar en Netlify Blobs si está disponible (persistencia serverless)
   try {
@@ -204,7 +268,15 @@ export const handler = async (event) => {
   // 7) Notificación por email si hay RESEND_API_KEY configurada
   if (process.env.RESEND_API_KEY) {
     try {
-      const ownerEmail = process.env.OWNER_EMAIL || 'contacto@jonathanesteban.dev';
+      const envOwnerEmail = String(process.env.OWNER_EMAIL || '').trim();
+      const ownerEmail = /@jonathanesteban\.dev$/i.test(envOwnerEmail)
+        ? envOwnerEmail
+        : 'contacto@jonathanesteban.dev';
+      const fromEmail = String(process.env.RESEND_FROM_EMAIL || '').trim()
+        || 'Jonathan Esteban · jonathanesteban.dev <contacto@jonathanesteban.dev>';
+      const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -212,33 +284,37 @@ export const handler = async (event) => {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'Jonathan Esteban Portfolio <onboarding@resend.dev>',
+          from: fromEmail,
           to: [ownerEmail],
           reply_to: email,
-          subject: `[Nuevo Contacto Web] ${payload.subject || 'Incidencia'} - ${payload.name}`,
+          subject: `[Nuevo Contacto Web] ${String(payload.subject || 'Incidencia').replace(/[\r\n]+/g, ' ')} - ${payload.name}`,
           html: `
             <h2>Nuevo mensaje desde jonathanesteban.dev</h2>
-            <p><strong>Nombre:</strong> ${payload.name}</p>
-            <p><strong>Email:</strong> ${payload.email}</p>
-            <p><strong>Asunto:</strong> ${payload.subject || 'Sin especificar'}</p>
+            <p><strong>Nombre:</strong> ${escHtml(payload.name)}</p>
+            <p><strong>Email:</strong> ${escHtml(payload.email)}</p>
+            <p><strong>Asunto:</strong> ${escHtml(payload.subject || 'Sin especificar')}</p>
             <p><strong>WhatsApp consent:</strong> ${payload.consentWhatsapp ? 'Sí' : 'No'}</p>
             <p><strong>Mensaje:</strong></p>
             <blockquote style="background:#f4f4f4;padding:12px;border-left:4px solid #0052cc;">
-              ${payload.message.replace(/\n/g, '<br>')}
+              ${escHtml(payload.message).replace(/\n/g, '<br>')}
             </blockquote>
-            <p><small>Fecha: ${payload.submittedAt} · IP: ${payload.ip}</small></p>
+            <p><small>Fecha: ${escHtml(payload.submittedAt)} · IP: ${escHtml(payload.ip)}</small></p>
           `
         })
       });
     } catch (mailErr) {
-      console.error('[recepcionista] Error enviando email con Resend:', mailErr);
+      console.error('[recepcionista] Error enviando email con Resend:', mailErr?.message || 'unknown');
     }
   }
 
-  // 8) Reenvío al webhook n8n (si está configurada la URL)
-  if (WEBHOOK_URL) {
+  // 8) Reenvío al webhook n8n correspondiente
+  //    - Lead magnets → LM_WEBHOOK_URL (workflow simple de auto-delivery)
+  //    - Contacto normal → WEBHOOK_URL (workflow del recepcionista IA)
+  const n8nTarget = isLeadMagnet ? LM_WEBHOOK_URL : WEBHOOK_URL;
+
+  if (n8nTarget) {
     try {
-      const n8nRes = await fetch(WEBHOOK_URL, {
+      const n8nRes = await fetch(n8nTarget, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -248,10 +324,10 @@ export const handler = async (event) => {
       });
 
       if (!n8nRes.ok) {
-        console.warn('[recepcionista] n8n respondió status', n8nRes.status);
+        console.warn(`[recepcionista] n8n (${isLeadMagnet ? 'leadmagnet' : 'contacto'}) respondió status`, n8nRes.status);
       }
     } catch (err) {
-      console.error('[recepcionista] error llamando a n8n:', err.message);
+      console.error(`[recepcionista] error llamando a n8n (${isLeadMagnet ? 'leadmagnet' : 'contacto'}):`, err.message);
     }
   }
 
@@ -268,7 +344,7 @@ export const handler = async (event) => {
         redirect: 'follow',
       });
       const gText = await gRes.text().catch(() => '');
-      console.log('[recepcionista] Google Sheets status:', gRes.status, 'respuesta:', gText);
+      console.log('[recepcionista] Google Sheets status:', gRes.status, 'ok:', gRes.ok);
     } catch (gErr) {
       console.error('[recepcionista] Error enviando a Google Sheets:', gErr.message);
     }

@@ -1,0 +1,117 @@
+---
+import LucideIcon from './LucideIcon.astro';
+
+const tickets = [
+  {
+    ticket_id: 'INC-2026-014',
+    categoria: 'Hardware & Diagnóstico Crítico',
+    entorno: 'Estación de Trabajo Windows 11 Pro',
+    estado: 'RESUELTO',
+    sintoma: 'Reinicios aleatorios bajo carga de trabajo y errores críticos BSOD (Memory Management).',
+    diagnostico:
+      'Aislamiento de componentes mediante pruebas de estrés con MemTest86, lectura de sensores térmicos con HWiNFO y verificación S.M.A.R.T. de unidades NVMe.',
+    resolucion:
+      'Detección de módulo DDR4 defectuoso y pasta térmica degradada. Sustitución de memoria, limpieza interna, mantenimiento preventivo y validación de estabilidad durante 4 horas.',
+    herramientas: ['MemTest86', 'HWiNFO', 'WinDbg básico', 'Mantenimiento Preventivo'],
+  },
+  {
+    ticket_id: 'INC-2026-021',
+    categoria: 'Redes & Conectividad Local',
+    entorno: 'Red SOHO / Oficina Pequeña',
+    estado: 'RESUELTO',
+    sintoma: 'Microcortes frecuentes en videollamadas y zonas sin cobertura inalámbrica estable.',
+    diagnostico:
+      'Escaneo de espectro Wi-Fi (solapamiento de canales en 2.4GHz), testeo de continuidad física de latiguillos y revisión de tabla DHCP del router principal.',
+    resolucion:
+      'Tendido y crimpado de cableado estructurado Cat6 (norma T568B), reubicación estratégica de punto de acceso y separación de bandas 2.4/5GHz.',
+    herramientas: ['TCP/IP', 'Cableado Cat6 RJ45', 'Wi-Fi Analyzer', 'DHCP/DNS'],
+  },
+  {
+    ticket_id: 'INC-2025-089',
+    categoria: 'Gestión IT & Continuidad Operativa',
+    entorno: 'Entidad Social (Voluntariado Barcelona)',
+    estado: 'IMPLEMENTADO',
+    sintoma: 'Falta de control sobre el estado de equipos informáticos y duplicidad en reportes de averías.',
+    diagnostico:
+      'Auditoría física de parque microinformático y estandarización de criterios de prioridad de incidencias.',
+    resolucion:
+      'Creación de inventario digitalizado estructurado por activo, protocolo de registro de incidencias y mantenimiento preventivo periódico.',
+    herramientas: ['Gestión de Activos', 'Ticketing', 'Google Workspace', 'Soporte N1'],
+  },
+];
+---
+
+<section id="casos" class="section border-t border-[var(--color-border)]">
+  <div class="container-wide">
+    <div class="mb-8">
+      <p class="section-label font-mono-tech">02 // BITÁCORA DE INCIDENCIAS</p>
+      <h2 class="section-title">Bitácora de Incidencias y Casos Resueltos</h2>
+      <p class="section-desc">
+        Metodología estructurada de soporte N1/N2: aislamiento de síntoma, diagnóstico con evidencia y resolución documentada.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      {tickets.map((t) => (
+        <article class="tech-card flex flex-col overflow-hidden">
+          <!-- Barra superior estilo consola ServiceNow / JSM -->
+          <div class="px-5 py-3.5 bg-[var(--color-surface-2)] border-b border-[var(--color-border)] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[var(--color-brand)] shrink-0">
+                <LucideIcon name="terminal" size={16} />
+              </span>
+              <span class="font-mono-tech text-xs font-bold text-[var(--color-text-main)] truncate">
+                {t.ticket_id}
+              </span>
+            </div>
+            <span
+              class:list={[
+                'font-mono-tech text-[0.7rem] font-bold px-2.5 py-0.5 rounded-full shrink-0',
+                t.estado === 'RESUELTO' ? 'ticket-badge-resolved' : 'ticket-badge-implemented',
+              ]}
+            >
+              {t.estado}
+            </span>
+          </div>
+
+          <!-- Metadatos del ticket -->
+          <div class="px-5 pt-4 pb-3 border-b border-dashed border-[var(--color-border)]">
+            <h3 class="text-base font-semibold text-[var(--color-text-main)]">{t.categoria}</h3>
+            <p class="font-mono-tech text-xs text-[var(--color-text-muted)] mt-1">{t.entorno}</p>
+          </div>
+
+          <!-- Flujo: Síntoma -> Diagnóstico -> Resolución -->
+          <div class="p-5 space-y-4 flex-1 text-sm">
+            <div>
+              <p class="font-mono-tech text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--color-warning)] mb-1">
+                Síntoma
+              </p>
+              <p class="text-[var(--color-text-secondary)] leading-relaxed">{t.sintoma}</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--color-brand)] mb-1">
+                Diagnóstico
+              </p>
+              <p class="text-[var(--color-text-secondary)] leading-relaxed">{t.diagnostico}</p>
+            </div>
+            <div>
+              <p class="font-mono-tech text-[0.7rem] font-semibold uppercase tracking-wider text-[var(--color-success)] mb-1">
+                Resolución
+              </p>
+              <p class="text-[var(--color-text-main)] leading-relaxed">{t.resolucion}</p>
+            </div>
+          </div>
+
+          <!-- Herramientas -->
+          <div class="px-5 py-3.5 bg-[var(--color-surface-2)] border-t border-[var(--color-border)] flex flex-wrap gap-1.5">
+            {t.herramientas.map((tool) => (
+              <span class="font-mono-tech text-[0.7rem] px-2.5 py-0.5 rounded-md bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+                {tool}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

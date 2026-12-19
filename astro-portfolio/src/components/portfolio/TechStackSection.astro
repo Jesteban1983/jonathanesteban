@@ -1,0 +1,85 @@
+---
+import LucideIcon from './LucideIcon.astro';
+
+const categories = [
+  {
+    icon: 'server' as const,
+    title: 'Sistemas Operativos & Administración',
+    items: [
+      'Windows 10 / 11 Pro',
+      'Ubuntu Server / Desktop',
+      'Linux Mint / Fedora',
+      'macOS (Soporte Usuario)',
+      'Active Directory (Fundamentos)',
+      'Gestión de Permisos y Usuarios',
+    ],
+  },
+  {
+    icon: 'network' as const,
+    title: 'Redes & Seguridad Base',
+    items: [
+      'TCP/IP & Subnetting',
+      'DNS / DHCP / NAT',
+      'Cableado Estructurado RJ45',
+      'Tailscale VPN',
+      'Cloudflare Zero Trust',
+      'Firewall UFW & Hardening Linux',
+    ],
+  },
+  {
+    icon: 'wrench' as const,
+    title: 'Hardware, Taller & Despliegue',
+    items: [
+      'Diagnóstico de Placa/RAM/Disco',
+      'Montaje y Repurposing PC',
+      'Clonación (Clonezilla / Macrium)',
+      'Bootable Media (Ventoy)',
+      'Mantenimiento Preventivo',
+    ],
+  },
+  {
+    icon: 'cloud' as const,
+    title: 'Soporte, Cloud & Automatización',
+    items: [
+      'Helpdesk N1 / N2',
+      'Asistencia Remota (AnyDesk / RustDesk)',
+      'Microsoft 365 Admin',
+      'Google Workspace',
+      'Docker / Docker Compose',
+      'Bash & Python (Scripting básico)',
+    ],
+  },
+];
+---
+
+<section id="stack" class="section border-t border-[var(--color-border)]">
+  <div class="container-wide">
+    <div class="mb-8">
+      <p class="section-label font-mono-tech">03 // CAPACIDADES OPERATIVAS</p>
+      <h2 class="section-title">Matriz de Competencias Técnicas</h2>
+      <p class="section-desc">
+        Stack orientado a soporte microinformático, administración de sistemas híbridos, redes locales y automatización básica.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {categories.map((cat) => (
+        <article class="tech-card p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-[color-mix(in_srgb,var(--color-accent)_14%,transparent)] text-[var(--color-brand)] border border-[color-mix(in_srgb,var(--color-accent)_30%,transparent)]">
+              <LucideIcon name={cat.icon} size={20} />
+            </div>
+            <h3 class="text-base font-semibold text-[var(--color-text-main)]">{cat.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {cat.items.map((badge) => (
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-md bg-[var(--color-surface-2)] border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-main)] transition-all duration-200">
+                {badge}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

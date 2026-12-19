@@ -1,13 +1,23 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 ---
-<Layout title="Soporte Helpdesk N1 a Domicilio y en Remoto | Barcelona" description="Helpdesk nivel 1 en L'Hospitalet y Barcelona: incidencias, correo, impresoras y software, en remoto o a domicilio. Desde 30 €/h y respuesta en menos de 24 h." canonical="/servicios/helpdesk-n1/">
+<Layout
+  title="Helpdesk N1 en Barcelona y Remoto | Jonathan Esteban JEB"
+  description="Soporte Helpdesk N1 a domicilio y en remoto en L'Hospitalet y Barcelona: correo, impresoras, software, apps y accesos. Desde 30 €/h y respuesta < 24 h."
+  canonical="/servicios/helpdesk-n1/"
+  preloadImage={{
+    href: '/assets/img/servicios/helpdesk-n1-800.avif',
+    imagesrcset: '/assets/img/servicios/helpdesk-n1-480.avif 480w, /assets/img/servicios/helpdesk-n1-800.avif 800w',
+    imagesizes: '(max-width: 899px) 100vw, 480px',
+    type: 'image/avif',
+  }}
+>
   <style is:global>
     .service-detail ul { list-style: none; padding: 0; }
-    .service-detail li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 0.75rem; }
+    .service-detail li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 0.75rem; }
   </style>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero-base">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2);">
@@ -17,22 +27,26 @@ import Layout from '../../../layouts/Layout.astro';
           <span class="sep">/</span>
           <span class="current">Helpdesk N1</span>
         </nav>
-        <p class="hero-eyebrow">Servicio</p>
+        <p class="hero-eyebrow">Servicio · Desde 30 €/h</p>
         <div class="service-hero">
-        <div>
-        <h1 class="hero-title">Soporte Helpdesk N1</h1>
-        <p class="hero-lead" style="margin-bottom: 0;">Atención a usuarios, resolución de incidencias informáticas del día a día, asistencia remota y presencial en Barcelona.</p>
-        </div>
-        <figure class="service-hero-img">
-          <img src="/assets/img/servicios/helpdesk-n1.jpg" alt="Auricular de soporte técnico sobre un portátil" width="1000" height="750" fetchpriority="high" />
-        </figure>
+          <div>
+            <h1 class="hero-title">Soporte Helpdesk N1</h1>
+            <p class="hero-lead" style="margin-bottom: 1.25rem;">Atención a usuarios, resolución de incidencias informáticas del día a día, asistencia remota y presencial en Barcelona.</p>
+            <a href="/servicios/" class="service-back-link">← Volver a Servicios</a>
+          </div>
+          <figure class="service-hero-img">
+            <picture>
+              <source type="image/avif" srcset="/assets/img/servicios/helpdesk-n1-480.avif 480w, /assets/img/servicios/helpdesk-n1-800.avif 800w" sizes="(max-width: 899px) 100vw, 480px" />
+              <source type="image/webp" srcset="/assets/img/servicios/helpdesk-n1-480.webp 480w, /assets/img/servicios/helpdesk-n1-800.webp 800w" sizes="(max-width: 899px) 100vw, 480px" />
+              <img src="/assets/img/servicios/helpdesk-n1.jpg" alt="Auricular de soporte técnico sobre un portátil" width="800" height="600" fetchpriority="high" decoding="async" />
+            </picture>
+          </figure>
         </div>
       </div>
     </section>
     <div class="container">
-
       <section class="service-summary" style="margin-block: 2rem 0;" aria-label="Resumen del servicio">
-        <p style="font-size: 1.05rem; line-height: 1.7; padding: 1.25rem 1.5rem; border-left: 4px solid var(--color-brand); background: var(--color-surface); border-radius: 0 0.5rem 0.5rem 0;"><strong>En resumen:</strong> El soporte helpdesk N1 resuelve las incidencias informáticas del día a día: correo, impresoras, software y accesos. Lo presto en remoto o a domicilio en L'Hospitalet y Barcelona, desde 30 €/h, con respuesta en menos de 24 horas laborables y presupuesto cerrado para proyectos concretos.</p>
+        <p style="font-size: 1.05rem; line-height: 1.7; padding: 1.25rem 1.5rem; border-left: 4px solid var(--color-brand); background: var(--color-surface); border-radius: 0 0.5rem 0.5rem 0;"><strong>En resumen:</strong> El soporte helpdesk N1 resuelve las incidencias informáticas del día a día: correo, impresoras, software, aplicaciones (apps) y accesos. Lo presto en remoto o a domicilio en L'Hospitalet y Barcelona, desde 30 €/h, con respuesta en menos de 24 horas laborables, presupuesto cerrado para proyectos concretos y 15 días de garantía.</p>
       </section>
 
       <section class="service-detail" style="margin-block: 2.5rem;">
@@ -42,32 +56,34 @@ import Layout from '../../../layouts/Layout.astro';
           <li>Gestión y seguimiento de incidencias (tickets)</li>
           <li>Configuración de cuentas de correo y accesos</li>
           <li>Problemas con impresoras, periféricos y dispositivos</li>
-          <li>Instalación y actualización de software básico</li>
+          <li>Instalación, actualización y resolución de errores en software y aplicaciones (apps)</li>
           <li>Soporte en Microsoft 365 y Google Workspace</li>
-          <li>Asistencia presencial en Barcelona</li>
+          <li>Asistencia presencial en Barcelona y L'Hospitalet</li>
         </ul>
       </section>
 
       <section class="service-detail" style="margin-block: 2.5rem;">
         <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 1rem;">Precios orientativos</h2>
-        <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.7;">Desde 30 €/h para soporte puntual. Presupuesto cerrado para proyectos concretos.</p>
+        <p style="color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.7;">Desde 30 €/h para soporte puntual. Presupuesto cerrado por escrito para proyectos concretos. Garantía de 15 días desde la resolución.</p>
       </section>
 
       <nav class="service-related" style="margin-block: 2.5rem;" aria-label="Artículos y servicios relacionados">
         <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 1rem;">Te puede interesar</h2>
         <ul style="list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.5rem;">
-          <li><a href="/blog/ordenador-lento/">Mi ordenador va lento: causas y soluciones</a></li>
-          <li><a href="/blog/ordenador-no-enciende-soluciones/">Mi ordenador no enciende: qué revisar</a></li>
-          <li><a href="/servicios/ofimatica/">Servicio de ofimática y nube</a></li>
+          <li><a href="/blog/ordenador-lento/" style="color: var(--color-brand); text-decoration: underline;">Mi ordenador va lento: causas y soluciones</a></li>
+          <li><a href="/blog/ordenador-no-enciende-soluciones/" style="color: var(--color-brand); text-decoration: underline;">Mi ordenador no enciende: qué revisar</a></li>
+          <li><a href="/servicios/ofimatica/" style="color: var(--color-brand); text-decoration: underline;">Servicio de ofimática y nube</a></li>
+          <li><a href="/faq/" style="color: var(--color-brand); text-decoration: underline;">Preguntas frecuentes (FAQ)</a></li>
         </ul>
       </nav>
 
       <section class="cta-card">
-        <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.75rem;">¿Necesitas este servicio?</h2>
-        <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Contáctame sin compromiso y te preparo un presupuesto.</p>
+        <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.75rem;">¿Necesitas ayuda técnica ahora?</h2>
+        <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Contáctame sin compromiso y te preparo un presupuesto claro en menos de 24 h laborables.</p>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
           <a href="/contacto/" class="btn-primary">Solicitar presupuesto</a>
-          <a href="https://wa.me/34614739345" class="btn-contact whatsapp-btn" target="_blank">WhatsApp</a>
+          <a href="https://wa.me/34614739345" class="btn-contact whatsapp-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="/servicios/" class="btn-secondary">← Volver a Servicios</a>
         </div>
       </section>
     </div>

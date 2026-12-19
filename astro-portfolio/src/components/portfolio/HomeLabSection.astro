@@ -1,0 +1,207 @@
+---
+import LucideIcon from './LucideIcon.astro';
+
+const decisions = [
+  {
+    icon: 'cpu' as const,
+    title: 'Sistema Base & Optimización',
+    description:
+      'Despliegue de Ubuntu Server LTS sobre hardware recuperado, ajustando consumo de memoria y servicios activos para garantizar estabilidad 24/7.',
+  },
+  {
+    icon: 'shield' as const,
+    title: 'Seguridad Perimetral (Zero Trust)',
+    description:
+      'Eliminación total de exposición directa a Internet (port forwarding deshabilitado). Acceso administrativo exclusivamente mediante Tailscale SSH y Cloudflare Tunnels.',
+  },
+  {
+    icon: 'layers' as const,
+    title: 'Aislamiento con Contenedores',
+    description:
+      'Uso de Docker y Docker Compose para desplegar aplicaciones de prueba sin comprometer las dependencias del sistema anfitrión.',
+  },
+  {
+    icon: 'lock' as const,
+    title: 'Hardening y Continuidad',
+    description:
+      'Configuración de cortafuegos UFW, principio de mínimo privilegio (sudo), monitorización de recursos (htop, journalctl) y copias de seguridad periódicas.',
+  },
+];
+---
+
+<section id="homelab" class="section border-t border-[var(--color-border)]">
+  <div class="container-wide">
+    <div class="mb-8">
+      <p class="section-label font-mono-tech">01 // INFRAESTRUCTURA REAL</p>
+      <h2 class="section-title">Infraestructura &amp; Laboratorio Técnico (HomeLab)</h2>
+      <p class="section-desc">
+        Entorno autoalojado para pruebas de administración Linux, contenerización y acceso remoto seguro sin exposición pública.
+      </p>
+    </div>
+
+    <!-- Diagrama Técnico SVG Zero Trust (adaptable Dark/Light via tokens CSS) -->
+    <div class="tech-card p-4 sm:p-6 mb-8" style="background: var(--color-surface-2);">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[var(--color-border)]">
+        <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--color-brand)]">
+          topología_red_zerotrust.svg
+        </span>
+        <span class="inline-flex items-center gap-2 font-mono-tech text-xs px-2.5 py-1 rounded-full ticket-badge-resolved">
+          <span class="w-2 h-2 rounded-full bg-[var(--color-success)]" aria-hidden="true"></span>
+          PORT FORWARDING: OFF
+        </span>
+      </div>
+
+      <!-- Vista móvil/tablet: pasos apilados legibles, sin scroll horizontal -->
+      <ol class="homelab-mobile-steps lg:hidden" aria-label="Arquitectura Zero Trust del HomeLab">
+        <li>
+          <strong>Dispositivo Remoto (Portátil / Móvil)</strong>
+          <span>Cliente autorizado · Autenticación por identidad.</span>
+        </li>
+        <li>
+          <strong>Túnel cifrado WireGuard / Tailscale Mesh</strong>
+          <span>Conexión cifrada de extremo a extremo entre el dispositivo y la VPN.</span>
+        </li>
+        <li>
+          <strong>Cloudflare Zero Trust / Tailscale VPN</strong>
+          <span>Acceso cifrado sin exposición pública. Puertos 22 / 80 / 443 cerrados y sin Port Forwarding en el router.</span>
+        </li>
+        <li>
+          <strong>Servidor Host: Ubuntu Server LTS (Hardware Reutilizado)</strong>
+          <span><span class="homelab-mobile-chip">● Uptime 24/7</span> · Firewall UFW (política Deny Incoming por defecto) · SSH Hardening (autenticación por clave, sin acceso root).</span>
+        </li>
+        <li>
+          <strong>Docker Engine &amp; Docker Compose</strong>
+          <span>Contenedor 1: Web / Portafolio · Contenedor 2: Monitorización · Script Cron: backups locales e incrementales.</span>
+        </li>
+      </ol>
+
+      <div class="hidden lg:block">
+      <svg
+        viewBox="0 0 920 420"
+        class="w-full h-auto"
+        role="img"
+        aria-label="Diagrama de arquitectura Zero Trust del HomeLab: Dispositivo Remoto conectado por túnel WireGuard y Tailscale VPN hacia servidor Ubuntu Server LTS con UFW, SSH Hardening y Docker"
+      >
+        <defs>
+          <marker id="arrowSky" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="var(--color-accent)" />
+          </marker>
+          <marker id="arrowBlocked" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="var(--color-error)" />
+          </marker>
+        </defs>
+
+        <!-- Nodo 1: Dispositivo Remoto -->
+        <rect x="240" y="14" width="320" height="52" rx="10" fill="var(--color-surface)" stroke="var(--color-border)" stroke-width="1.5" />
+        <text x="400" y="37" text-anchor="middle" fill="var(--color-text-main)" font-family="var(--font-body)" font-size="14" font-weight="700">
+          Dispositivo Remoto (Portátil / Móvil)
+        </text>
+        <text x="400" y="55" text-anchor="middle" fill="var(--color-text-secondary)" font-family="var(--font-mono)" font-size="11">
+          Cliente autorizado • Autenticación por identidad
+        </text>
+
+        <!-- Flecha Túnel Cifrado -->
+        <line x1="400" y1="66" x2="400" y2="112" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arrowSky)" />
+        <rect x="414" y="75" width="278" height="24" rx="6" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-opacity="0.45" />
+        <text x="553" y="91" text-anchor="middle" fill="var(--color-brand)" font-family="var(--font-mono)" font-size="11" font-weight="600">
+          Túnel Cifrado WireGuard / Tailscale Mesh
+        </text>
+
+        <!-- Nodo 2: Capa Zero Trust -->
+        <rect x="210" y="116" width="380" height="54" rx="10" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="1.5" />
+        <text x="400" y="140" text-anchor="middle" fill="var(--color-text-main)" font-family="var(--font-body)" font-size="14" font-weight="700">
+          Cloudflare Zero Trust / Tailscale VPN
+        </text>
+        <text x="400" y="158" text-anchor="middle" fill="var(--color-success)" font-family="var(--font-mono)" font-size="11" font-weight="600">
+          Acceso cifrado sin exposición pública
+        </text>
+
+        <!-- Bloqueo Puertos Públicos -->
+        <line x1="590" y1="143" x2="650" y2="143" stroke="var(--color-error)" stroke-width="1.75" stroke-dasharray="4 4" marker-end="url(#arrowBlocked)" />
+        <rect x="654" y="118" width="244" height="50" rx="8" fill="color-mix(in srgb, var(--color-error) 10%, var(--color-surface))" stroke="var(--color-error)" stroke-opacity="0.6" />
+        <text x="776" y="139" text-anchor="middle" fill="var(--color-error)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">
+          ✕ Puertos 22 / 80 / 443 Cerrados
+        </text>
+        <text x="776" y="156" text-anchor="middle" fill="var(--color-text-secondary)" font-family="var(--font-mono)" font-size="10.5">
+          Sin Port Forwarding en Router
+        </text>
+
+        <!-- Flecha hacia Host -->
+        <line x1="400" y1="170" x2="400" y2="206" stroke="var(--color-accent)" stroke-width="2" marker-end="url(#arrowSky)" />
+
+        <!-- Nodo 3: Servidor Host Ubuntu Server LTS -->
+        <rect x="30" y="210" width="860" height="196" rx="12" fill="var(--color-surface)" stroke="var(--color-border-hover)" stroke-opacity="0.6" stroke-width="1.5" />
+        <rect x="30" y="210" width="860" height="36" rx="12" fill="color-mix(in srgb, var(--color-accent) 12%, var(--color-surface))" />
+        <text x="52" y="233" fill="var(--color-text-main)" font-family="var(--font-mono)" font-size="12.5" font-weight="700">
+          SERVIDOR HOST: Ubuntu Server LTS (Hardware Reutilizado)
+        </text>
+        <text x="870" y="233" text-anchor="end" fill="var(--color-success)" font-family="var(--font-mono)" font-size="11" font-weight="600">
+          ● UPTIME 24/7
+        </text>
+
+        <!-- Sub-capas de seguridad del Host -->
+        <rect x="52" y="260" width="390" height="44" rx="8" fill="var(--color-surface-2)" stroke="var(--color-border)" />
+        <text x="68" y="280" fill="var(--color-text-main)" font-family="var(--font-body)" font-size="12.5" font-weight="600">
+          Firewall UFW
+        </text>
+        <text x="68" y="296" fill="var(--color-text-secondary)" font-family="var(--font-mono)" font-size="11">
+          Política Deny Incoming por defecto
+        </text>
+
+        <rect x="460" y="260" width="408" height="44" rx="8" fill="var(--color-surface-2)" stroke="var(--color-border)" />
+        <text x="476" y="280" fill="var(--color-text-main)" font-family="var(--font-body)" font-size="12.5" font-weight="600">
+          SSH Hardening
+        </text>
+        <text x="476" y="296" fill="var(--color-text-secondary)" font-family="var(--font-mono)" font-size="11">
+          Autenticación por clave / Sin acceso root
+        </text>
+
+        <!-- Docker Engine & Docker Compose -->
+        <rect x="52" y="316" width="816" height="76" rx="8" fill="var(--color-surface-2)" stroke="var(--color-accent)" stroke-opacity="0.45" />
+        <text x="68" y="335" fill="var(--color-brand)" font-family="var(--font-mono)" font-size="11.5" font-weight="700">
+          Docker Engine &amp; Docker Compose
+        </text>
+
+        <rect x="68" y="344" width="248" height="38" rx="6" fill="var(--color-surface)" stroke="var(--color-border)" />
+        <text x="192" y="361" text-anchor="middle" fill="var(--color-text-main)" font-family="var(--font-mono)" font-size="11" font-weight="600">
+          Contenedor 1: Web / Portafolio
+        </text>
+        <text x="192" y="375" text-anchor="middle" fill="var(--color-text-secondary)" font-family="var(--font-mono)" font-size="10">
+          Servicios aislados
+        </text>
+
+        <rect x="336" y="344" width="248" height="38" rx="6" fill="var(--color-surface)" stroke="var(--color-border)" />
+        <text x="460" y="361" text-anchor="middle" fill="var(--color-text-main)" font-family="var(--font-mono)" font-size="11" font-weight="600">
+          Contenedor 2: Monitorización
+        </text>
+        <text x="460" y="375" text-anchor="middle" fill="var(--color-text-secondary)" font-family="var(--font-mono)" font-size="10">
+          Logs y métricas de recursos
+        </text>
+
+        <rect x="604" y="344" width="248" height="38" rx="6" fill="var(--color-surface)" stroke="var(--color-border)" />
+        <text x="728" y="361" text-anchor="middle" fill="var(--color-text-main)" font-family="var(--font-mono)" font-size="11" font-weight="600">
+          Script Cron: Backups locales
+        </text>
+        <text x="728" y="375" text-anchor="middle" fill="var(--color-text-secondary)" font-family="var(--font-mono)" font-size="10">
+          Copias incrementales
+        </text>
+      </svg>
+      </div>
+    </div>
+
+    <!-- 4 Tarjetas de Decisiones Técnicas -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {decisions.map((item) => (
+        <article class="tech-card p-6 flex items-start gap-4">
+          <div class="shrink-0 w-11 h-11 rounded-lg flex items-center justify-center bg-[color-mix(in_srgb,var(--color-accent)_14%,transparent)] text-[var(--color-brand)] border border-[color-mix(in_srgb,var(--color-accent)_30%,transparent)]">
+            <LucideIcon name={item.icon} size={22} />
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-[var(--color-text-main)] mb-2">{item.title}</h3>
+            <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

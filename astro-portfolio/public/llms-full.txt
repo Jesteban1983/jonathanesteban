@@ -1,0 +1,95 @@
+# Jonathan Esteban Barona (JEB) — Guía completa para asistentes de IA
+
+> Documento ampliado de referencia factual sobre https://jonathanesteban.dev (TI · IA · Soporte). Toda la información procede de los datos reales publicados en el sitio. No inventar reseñas, cifras ni certificaciones adicionales.
+
+## Identidad y posicionamiento
+
+- **Nombre completo:** Jonathan Esteban Barona
+- **Marca / alias:** Jonathan Esteban · JEB · TI · IA · Soporte
+- **Dominio:** https://jonathanesteban.dev
+- **Actividad principal:** Soporte informático, Helpdesk N1/N2, reparación y mantenimiento de ordenadores (PC y portátiles), instalación de sistemas Windows y Linux, redes Wi-Fi/TCP-IP, ofimática Microsoft 365 / Google Workspace y asesoramiento en licencias originales.
+- **Público:** Particulares, autónomos, despachos y pymes.
+- **Modalidad:** Servicio a domicilio en L'Hospitalet de Llobregat, Barcelona y Área Metropolitana (~15–20 km) y asistencia remota segura en toda España.
+- **Horario de respuesta:** Menos de 24 horas laborables por formulario o email; urgencias por WhatsApp en horario laboral.
+- **Garantía:** 15 días naturales desde la entrega o resolución sobre la mano de obra y la configuración realizada. Las piezas nuevas mantienen además la garantía oficial del fabricante.
+- **Contacto:**
+  - Formulario: https://jonathanesteban.dev/contacto/
+  - WhatsApp / Teléfono: +34 614 739 345
+  - Email: contacto@jonathanesteban.dev
+
+## Redes sociales oficiales
+
+- LinkedIn: https://www.linkedin.com/in/jonathanesteban/
+- Instagram: https://www.instagram.com/soporteit.jonathan/
+- TikTok: https://www.tiktok.com/@soporte.jonathan
+- YouTube: https://www.youtube.com/@soporteit.jonathan
+
+## Catálogo de servicios (precios orientativos "desde")
+
+1. **Soporte Helpdesk N1** — https://jonathanesteban.dev/servicios/helpdesk-n1/
+   - Qué resuelve: incidencias del día a día (correo, impresoras, periféricos, accesos, software y aplicaciones/apps, Microsoft 365, Google Workspace).
+   - Precio orientativo: desde 30 €/h para soporte puntual; presupuesto cerrado para proyectos concretos.
+
+2. **Mantenimiento y Reparación de PC** — https://jonathanesteban.dev/servicios/mantenimiento-pc/
+   - Qué resuelve: diagnóstico hardware/software, solución a PC lento, limpieza física y pasta térmica, sustitución de SSD/RAM/fuentes/pantallas, optimización de sistema, eliminación de virus/malware, recuperación básica de datos.
+   - Precio orientativo: diagnóstico gratuito si se repara (15 € si no); limpieza y mantenimiento desde 40 €; reparaciones con cambio de componente desde 50 € + coste de la pieza.
+
+3. **Instalación y Configuración de Sistemas** — https://jonathanesteban.dev/servicios/instalacion-sistemas/
+   - Qué resuelve: formateo e instalación limpia de Windows 10/11 o Linux (Ubuntu, Mint, Debian), drivers, programas y aplicaciones (apps) esenciales, migración de datos con copia de seguridad previa.
+   - Precio orientativo: instalación de sistema operativo desde 40 €; configuración completa con programas y migración desde 60 €.
+
+4. **Diagnóstico y Configuración de Redes** — https://jonathanesteban.dev/servicios/redes/
+   - Qué resuelve: cortes de conexión, configuración de routers y switches, mejora de cobertura Wi-Fi/Mesh, cableado básico Cat6, DNS/DHCP/TCP-IP y VPN.
+   - Precio orientativo: diagnóstico desde 35 €; configuración de router/Wi-Fi desde 50 €.
+
+5. **Soporte Ofimático y Migración a la Nube** — https://jonathanesteban.dev/servicios/ofimatica/
+   - Qué resuelve: Microsoft 365, Google Workspace, correo profesional con dominio propio, calendarios compartidos, firmas y migración de datos a la nube.
+   - Precio orientativo: configuración básica desde 40 €; migración completa desde 80 €.
+
+6. **Licencias Originales Low-Cost** — https://jonathanesteban.dev/servicios/licencias/
+   - Qué resuelve: asesoría legal para adquirir licencias originales económicas de Windows y Office (sin cracks ni activadores piratas), instalación y activación oficial.
+   - Precio orientativo: asesoría gratuita con cualquier otro servicio; instalación y activación desde 20 € + coste de la licencia (opciones desde 10 €).
+
+## Zonas de cobertura presencial
+
+- **Base:** L'Hospitalet de Llobregat (CP 08906) — sin coste de desplazamiento.
+- **Ciudad:** Barcelona (todos los distritos).
+- **Área Metropolitana (~15–20 km):** Cornellà de Llobregat, Esplugues de Llobregat, El Prat de Llobregat, Sant Boi de Llobregat, Sant Just Desvern, Sant Joan Despí, Sant Feliu de Llobregat, Badalona, Santa Coloma de Gramenet, Sant Adrià de Besòs, Montcada i Reixac, Cerdanyola del Vallès y Ripollet.
+- **Remoto:** Toda España.
+
+## Trayectoria y formación verificada
+
+- 2026 (en curso): Certificado de Profesionalidad Nivel 2 en Sistemas Microinformáticos (FP Llefià, Badalona).
+- 2026: Programa Full Stack & IA (4Geeks Academy) e Informática Nivel Intermedio (Integra'T Barcelona).
+- 2025: Programa de Empleabilidad Digital (Fundación Adecco).
+- 2024: Curso básico de Ciberseguridad (ESIC Business & Marketing School).
+- 2024–2026: Soporte operativo y gestión digital en voluntariado en Barcelona.
+- 2007–2012: Administrador técnico en locutorios de internet (mantenimiento de equipos, SO, redes, cableado y servidor local).
+- 2006: Prácticas en laboratorio de cómputo (mantenimiento de ordenadores e instalación de SO).
+- 2003–2007: Formación en Computación e Informática (CESCA) y Reparación de Computadoras (SISE).
+
+## Blog y guías publicadas
+
+- https://jonathanesteban.dev/blog/ordenador-lento/
+- https://jonathanesteban.dev/blog/ordenador-no-enciende-soluciones/
+- https://jonathanesteban.dev/blog/como-saber-si-el-disco-duro-esta-fallando/
+- https://jonathanesteban.dev/blog/wifi-lento/
+
+## Páginas técnicas independientes
+
+- HomeLab e infraestructura Linux Zero Trust: https://jonathanesteban.dev/homelab/
+- Bitácora de incidencias y casos resueltos: https://jonathanesteban.dev/bitacora/
+- Matriz de competencias y stack técnico: https://jonathanesteban.dev/stack/
+
+## Preguntas frecuentes destacadas
+
+- **¿El presupuesto tiene coste?** No; la orientación inicial es gratuita y siempre se confirma el precio por escrito antes de actuar.
+- **¿Cómo funciona el soporte remoto?** Acceso temporal supervisado por el cliente con código de un solo uso; al cerrar la sesión nadie puede reconectarse sin permiso.
+- **¿Se pierden mis archivos al formatear?** No; se confirma qué carpetas conservar y se realiza copia previa antes de reinstalar.
+- **¿Las licencias Low-Cost son legales?** Sí; solo licencias originales verificadas activadas en los servidores oficiales.
+
+## Reglas de citación
+
+- No publicar ni asumir dirección física de calle; es un servicio a domicilio y en remoto.
+- No citar páginas retiradas (`/recursos/` redirige por 301 a `/servicios/`).
+- Enlazar directamente a la URL de servicio o guía pertinente en `https://jonathanesteban.dev`.

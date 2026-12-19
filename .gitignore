@@ -8,8 +8,32 @@
 .env.*
 *.env
 !.env.example
+!.env.*.example
+!.env.example.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+.npmrc
+.yarnrc
+.yarnrc.yml
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+*service-account*.json
+credentials.json
+credentials*.json
+secrets/**
+**/secrets/**
 .netlify/
 .netlify
+*.pdf
+!astro-portfolio/public/
+!astro-portfolio/public/CV_Jonathan_Esteban_Soporte_IT.pdf
 
 # ── 2. Memoria, prompts y configuraciones de agentes IA ───────────
 MEMORY.md
@@ -81,3 +105,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# CV público descargable desde la web (necesario para builds desde Git)
+!astro-portfolio/public/CV_Jonathan_Esteban_Soporte_IT.pdf

@@ -1,229 +1,357 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Icon from '../components/Icon.astro';
+import LucideIcon from '../components/portfolio/LucideIcon.astro';
 
-const computerRepairSchema = {
-  "@context": "https://schema.org",
-  "@type": "ComputerRepair",
-  "name": "Jonathan Esteban — Soporte Técnico Informático",
-  "url": "https://jonathanesteban.dev",
-  "email": "contacto@jonathanesteban.dev",
-  "telephone": "+34614739345",
-  "areaServed": "Cataluña, España",
-  "priceRange": "€€",
-  "image": "https://jonathanesteban.dev/assets/img/profile/jonathan-esteban.jpg",
-  "description": "Soporte informático y reparación de ordenadores a domicilio y en remoto en Cataluña (Área de Barcelona). Helpdesk N1, mantenimiento de PC, instalación de sistemas, redes, ofimática y licencias originales.",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Servicios de Soporte Informático",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Soporte Helpdesk N1",
-          "url": "https://jonathanesteban.dev/servicios/helpdesk-n1/"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Mantenimiento y Reparación de PC",
-          "url": "https://jonathanesteban.dev/servicios/mantenimiento-pc/"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Instalación y Configuración de Sistemas",
-          "url": "https://jonathanesteban.dev/servicios/instalacion-sistemas/"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Diagnóstico y Configuración de Redes",
-          "url": "https://jonathanesteban.dev/servicios/redes/"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Soporte Ofimático y Migración a la Nube",
-          "url": "https://jonathanesteban.dev/servicios/ofimatica/"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Licencias Originales Low-Cost",
-          "url": "https://jonathanesteban.dev/servicios/licencias/"
-        }
-      }
-    ]
-  }
-};
+const supportedBrands = [
+  { name: 'Windows', icon: '/assets/img/marcas/windows.svg' },
+  { name: 'Linux', icon: '/assets/img/marcas/linux.svg' },
+  { name: 'Microsoft 365', icon: '/assets/img/marcas/microsoftoffice.svg' },
+  { name: 'Google Workspace', icon: '/assets/img/marcas/google.svg' },
+  { name: 'Dell', icon: '/assets/img/marcas/dell.svg' },
+  { name: 'HP', icon: '/assets/img/marcas/hp.svg' },
+  { name: 'Lenovo', icon: '/assets/img/marcas/lenovo.svg' },
+  { name: 'TP-Link', icon: '/assets/img/marcas/tplink.svg' },
+];
+
+const trustPoints = [
+  { icon: 'shield' as const, label: '15 días de garantía' },
+  { icon: 'check-circle' as const, label: 'Presupuesto sin compromiso' },
+  { icon: 'map-pin' as const, label: 'A domicilio y en remoto' },
+  { icon: 'activity' as const, label: 'Respuesta < 24 h laborables' },
+];
+
+const serviceTeasers = [
+  {
+    slug: 'helpdesk-n1',
+    icon: 'headphones' as const,
+    title: 'Soporte Helpdesk N1',
+    desc: 'Correo, impresoras, accesos, software y aplicaciones del día a día en remoto o presencial.',
+    price: 'Desde 30 €/h',
+  },
+  {
+    slug: 'mantenimiento-pc',
+    icon: 'wrench' as const,
+    title: 'Mantenimiento y Reparación PC',
+    desc: 'Diagnóstico hardware, solución a PC lento, limpieza interna, pasta térmica y ampliación SSD/RAM.',
+    price: 'Limpieza desde 40 €',
+  },
+  {
+    slug: 'instalacion-sistemas',
+    icon: 'monitor' as const,
+    title: 'Instalación de Sistemas',
+    desc: 'Formateo limpio de Windows 10/11 o Linux con copia previa de tus archivos.',
+    price: 'Desde 40 €',
+  },
+  {
+    slug: 'redes',
+    icon: 'network' as const,
+    title: 'Redes y Wi-Fi',
+    desc: 'Routers, cobertura Wi-Fi sin cortes, cableado Cat6 y configuración VPN.',
+    price: 'Diagnóstico desde 35 €',
+  },
+  {
+    slug: 'ofimatica',
+    icon: 'cloud' as const,
+    title: 'Ofimática y Nube',
+    desc: 'Microsoft 365, Google Workspace y correo profesional con dominio propio.',
+    price: 'Desde 40 €',
+  },
+  {
+    slug: 'licencias',
+    icon: 'lock' as const,
+    title: 'Licencias Originales',
+    desc: 'Asesoría legal para Windows y Office con instalación y activación oficial.',
+    price: 'Desde 20 € + licencia',
+  },
+];
+
+const areaTeasers = [
+  {
+    href: '/homelab/',
+    icon: 'server' as const,
+    tag: 'Infraestructura',
+    title: 'HomeLab Zero Trust',
+    desc: 'Servidor Ubuntu LTS autoalojado con Docker, Tailscale VPN, Cloudflare Tunnels y cortafuegos UFW.',
+    cta: 'Explorar HomeLab →',
+  },
+  {
+    href: '/bitacora/',
+    icon: 'terminal' as const,
+    tag: 'Casos reales',
+    title: 'Bitácora de Incidencias',
+    desc: 'Diagnósticos N1/N2 documentados paso a paso: hardware BSOD/RAM, redes Wi-Fi/Cat6 y gestión IT.',
+    cta: 'Ver Bitácora IT →',
+  },
+  {
+    href: '/stack/',
+    icon: 'cpu' as const,
+    tag: 'Capacidades',
+    title: 'Stack y Competencias',
+    desc: 'Matriz técnica completa: Windows/Linux, TCP/IP, diagnóstico hardware, Microsoft 365 y contenedores.',
+    cta: 'Ver Stack Técnico →',
+  },
+  {
+    href: '/sobre-mi/',
+    icon: 'award' as const,
+    tag: 'Experiencia',
+    title: 'Trayectoria y Sobre mí',
+    desc: 'Técnico informático desde 2006, formación oficial, valores de trato directo y compromisos de servicio.',
+    cta: 'Conocer trayectoria →',
+  },
+];
 ---
 
 <Layout
   canonical="/"
-  title="Técnico Informático a Domicilio en L'Hospitalet y Barcelona"
-  description="Técnico informático a domicilio y en remoto en L'Hospitalet y Barcelona. Reparación de PC, redes y Windows. Presupuesto sin compromiso y 15 días de garantía."
-  jsonld={computerRepairSchema}
+  title="Soporte Informático en Barcelona | Jonathan Esteban JEB"
+  description="Soporte informático y reparación de PC a domicilio y en remoto en L'Hospitalet y Barcelona: PC lento, hardware, software, apps y Wi-Fi. 15 días de garantía."
+  preloadImage={{
+    href: '/assets/img/brand/banner-hero-1000.avif',
+    imagesrcset: '/assets/img/brand/banner-hero-640.avif 640w, /assets/img/brand/banner-hero-1000.avif 1000w, /assets/img/brand/banner-hero-2000.avif 2000w',
+    imagesizes: '(max-width: 767px) 100vw, 560px',
+    type: 'image/avif',
+  }}
 >
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container-wide hero-content">
-      <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="hero-eyebrow">
-          <span class="hero-eyebrow-dot"></span>
-          Disponible para soporte · Barcelona
-        </p>
-        <h1 class="hero-title">Soporte informático para personas y negocios</h1>
-        <p class="hero-lead">Reparación, mantenimiento, diagnóstico y configuración. Sin llamadas a 900, sin esperas, sin tecnicismos innecesarios.</p>
-        <div class="hero-actions">
-          <a href="/contacto/" class="btn-urgency">Tengo un problema ahora →</a>
-          <a href="/contacto/" class="btn-primary">Solicitar presupuesto</a>
-          <a href="/servicios/" class="btn-secondary">Ver servicios</a>
-          <a href="https://wa.me/34614739345" class="btn-secondary" target="_blank" rel="noopener">WhatsApp</a>
+  <main id="main-content" tabindex="-1">
+    <!-- Hero principal multipágina: propuesta comercial + banner JEB + CTAs -->
+    <section class="home-hero">
+      <div class="container-wide">
+        <div class="home-hero-grid">
+          <div>
+            <p class="hero-eyebrow">
+              <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+              <span>L'Hospitalet y Barcelona · Domicilio y remoto</span>
+            </p>
+
+            <h1 class="hero-title">
+              Soporte informático y reparación de PC en Barcelona sin complicaciones
+            </h1>
+
+            <p class="hero-lead">
+              Soy <strong>Jonathan Esteban Barona (JEB)</strong>, técnico informático desde 2006. Resuelvo averías de hardware y software, problemas de PC lento, instalación de programas y apps, redes Wi-Fi, ofimática y licencias originales para particulares, autónomos y pymes. Presupuesto claro por escrito antes de empezar.
+            </p>
+
+            <div class="hero-actions">
+              <a href="/contacto/" class="btn-primary">
+                <LucideIcon name="mail" size={18} />
+                <span>Solicitar presupuesto</span>
+              </a>
+              <a
+                href="https://wa.me/34614739345?text=Hola%20Jonathan%2C%20necesito%20soporte%20inform%C3%A1tico."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-contact whatsapp-btn"
+              >
+                <LucideIcon name="phone" size={18} />
+                <span>WhatsApp directo</span>
+              </a>
+            </div>
+
+            <nav class="home-hero-links" aria-label="Accesos rápidos">
+              <a href="/servicios/">Ver los 6 servicios →</a>
+              <a href="/blog/">Guías del Blog →</a>
+              <a href="/homelab/">HomeLab Zero Trust →</a>
+              <a href="/contacto/#reclutadores">¿Reclutador IT? →</a>
+            </nav>
+          </div>
+
+          <div>
+            <figure class="home-hero-banner">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="/assets/img/brand/banner-hero-640.avif 640w, /assets/img/brand/banner-hero-1000.avif 1000w, /assets/img/brand/banner-hero-2000.avif 2000w"
+                  sizes="(max-width: 767px) 100vw, 560px"
+                />
+                <source
+                  type="image/webp"
+                  srcset="/assets/img/brand/banner-hero-640.webp 640w, /assets/img/brand/banner-hero-1000.webp 1000w, /assets/img/brand/banner-hero-2000.webp 2000w"
+                  sizes="(max-width: 767px) 100vw, 560px"
+                />
+                <img
+                  src="/assets/img/brand/banner-hero-1000.webp"
+                  alt="Soporte IT | Jonathan Esteban — TI · IA · Soporte en jonathanesteban.dev"
+                  width="2000"
+                  height="857"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="home-hero-banner-img"
+                />
+              </picture>
+            </figure>
+          </div>
+        </div>
+
+        <ul class="trust-strip" aria-label="Compromisos del servicio">
+          {trustPoints.map((tp) => (
+            <li class="trust-item">
+              <span class="trust-item-icon" aria-hidden="true">
+                <LucideIcon name={tp.icon} size={18} />
+              </span>
+              <span>{tp.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Franja de entornos y fabricantes soportados -->
+    <div class="brand-strip" aria-label="Entornos, sistemas y fabricantes soportados">
+      <div class="container-wide">
+        <p class="brand-strip-label font-mono-tech">Entornos, Sistemas y Fabricantes Soportados</p>
+        <ul class="brand-strip-list">
+          {supportedBrands.map((b) => (
+            <li>
+              <span class="brand-ico" style={`--ico: url('${b.icon}')`} aria-hidden="true"></span>
+              <span>{b.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Teaser resumido: Servicios principales -->
+    <section class="section">
+      <div class="container-wide">
+        <div class="home-section-head">
+          <div>
+            <p class="section-label">Soporte técnico local y remoto</p>
+            <h2 class="section-title">Servicios principales</h2>
+            <p class="section-desc" style="margin-bottom: 0;">Soluciones claras para particulares, autónomos y pymes con presupuesto previo y 15 días de garantía.</p>
+          </div>
+          <a href="/servicios/" class="btn-secondary">Ver todos los servicios →</a>
+        </div>
+
+        <div class="home-teaser-grid">
+          {serviceTeasers.map((svc) => (
+            <article class="tech-card home-teaser-card">
+              <div class="home-teaser-top">
+                <span class="icon-box icon-box-sm" aria-hidden="true">
+                  <LucideIcon name={svc.icon} size={18} />
+                </span>
+                <span class="home-price-pill">{svc.price}</span>
+              </div>
+              <h3>{svc.title}</h3>
+              <p>{svc.desc}</p>
+              <a href={`/servicios/${svc.slug}/`} class="home-teaser-link" aria-label={`Ver detalles de ${svc.title}`}>
+                Ver servicio →
+              </a>
+            </article>
+          ))}
         </div>
       </div>
-      <div class="hero-visual">
-        <figure class="hero-photo">
-          <img src="/assets/img/hero-taller.jpg" alt="Manos conectando un cable de alimentación dentro de un PC abierto" width="900" height="1000" fetchpriority="high" />
-        </figure>
-        <p class="hero-chip hero-chip-1"><span class="hero-chip-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>Garantía de 15 días</strong>Desde la entrega</span></p>
-        <p class="hero-chip hero-chip-2"><span class="hero-chip-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><strong>Presencial en Barcelona</strong>Remoto en toda España</span></p>
-        <p class="hero-chip hero-chip-3"><span class="hero-chip-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><strong>Respuesta en menos de 24 h</strong>Presupuesto por escrito</span></p>
-      </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Tecnologías -->
-  <section class="brand-strip" aria-label="Tecnologías y marcas con las que trabajo">
-    <div class="container-wide">
-      <p class="brand-strip-label">Trabajo con equipos y entornos</p>
-      <ul class="brand-strip-list">
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/windows.svg)" aria-hidden="true"></span>Windows</li>
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/linux.svg)" aria-hidden="true"></span>Linux</li>
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/microsoftoffice.svg)" aria-hidden="true"></span>Microsoft 365</li>
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/google.svg)" aria-hidden="true"></span>Google Workspace</li>
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/tplink.svg)" aria-hidden="true"></span>TP-Link</li>
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/dell.svg)" aria-hidden="true"></span>Dell</li>
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/hp.svg)" aria-hidden="true"></span>HP</li>
-        <li><span class="brand-ico" style="--ico: url(/assets/img/marcas/lenovo.svg)" aria-hidden="true"></span>Lenovo</li>
-      </ul>
-    </div>
-  </section>
+    <!-- Teaser resumido: Áreas técnicas y perfil (páginas independientes) -->
+    <section class="section section-alt">
+      <div class="container-wide">
+        <p class="section-label">Portafolio técnico independiente</p>
+        <h2 class="section-title">Conoce cómo trabajo</h2>
+        <p class="section-desc">Explora cada área en su propia página dedicada: infraestructura propia, casos documentados, competencias y trayectoria.</p>
 
-  <!-- Servicios -->
-  <section class="section-full" id="servicios">
-    <div class="container">
-      <div>
-        <p class="section-label">Servicios</p>
-        <h2 class="section-title">¿Qué necesitas <em>resolver?</em></h2>
-        <p class="section-desc">Cada servicio tiene un alcance claro. Reviso primero tu caso y te digo qué opción encaja, sin complicaciones innecesarias.</p>
-      </div>
-      <div class="home-services-grid">
-        <a href="/servicios/helpdesk-n1/" class="home-service-card">
-          <span class="icon-box"><Icon name="headphones" /></span>
-          <h3>Soporte Helpdesk N1</h3>
-          <p>Atención a usuarios, gestión de incidencias, asistencia remota y presencial. Resolución de problemas informáticos del día a día.</p>
-          <span class="home-service-link">Ver servicio</span>
-        </a>
-        <a href="/servicios/mantenimiento-pc/" class="home-service-card">
-          <span class="icon-box"><Icon name="wrench" /></span>
-          <h3>Mantenimiento y Reparación de PC</h3>
-          <p>Montaje, mantenimiento preventivo y correctivo, diagnóstico hardware y software. Deja tu equipo a punto.</p>
-          <span class="home-service-link">Ver servicio</span>
-        </a>
-        <a href="/servicios/instalacion-sistemas/" class="home-service-card">
-          <span class="icon-box"><Icon name="monitor" /></span>
-          <h3>Instalación y Configuración de Sistemas</h3>
-          <p>Windows, Linux, periféricos, software y licencias. Configuración completa de tu equipo nuevo o reformateado.</p>
-          <span class="home-service-link">Ver servicio</span>
-        </a>
-        <a href="/servicios/redes/" class="home-service-card">
-          <span class="icon-box"><Icon name="globe" /></span>
-          <h3>Diagnóstico y Configuración de Redes</h3>
-          <p>Routers, switches, cableado, protocolos TCP/IP. Configura tu red doméstica o de oficina para que funcione correctamente.</p>
-          <span class="home-service-link">Ver servicio</span>
-        </a>
-        <a href="/servicios/ofimatica/" class="home-service-card">
-          <span class="icon-box"><Icon name="file" /></span>
-          <h3>Soporte Ofimático y Migración a la Nube</h3>
-          <p>Microsoft 365, Google Workspace, configuración de correo, calendarios y almacenamiento en la nube.</p>
-          <span class="home-service-link">Ver servicio</span>
-        </a>
-        <a href="/servicios/licencias/" class="home-service-card" style="border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);">
-          <span class="home-service-badge">NUEVO</span>
-          <span class="icon-box"><Icon name="key" /></span>
-          <h3>Licencias Originales Low-Cost</h3>
-          <p>Asesoría para encontrar la licencia más económica, instalación y configuración. Sin claves falsas, sin riesgo.</p>
-          <span class="home-service-link">Ver servicio</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mini-sección humana -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="home-about-mini" style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
-        <div style="flex: 0 0 auto;">
-          <img src="/assets/img/profile/jonathan-esteban.jpg" alt="Jonathan Esteban, técnico de soporte informático" width="120" height="120" loading="lazy" style="border-radius: 999px; border: 3px solid var(--color-border); object-fit: cover; aspect-ratio: 1/1;" />
-        </div>
-        <div style="flex: 1;">
-          <p class="section-label" style="margin-bottom: 0.25rem;">Detrás del servicio</p>
-          <h2 style="font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; margin-bottom: 0.5rem;">Hola, soy <em style="color: var(--color-brand); font-style: italic;">Jonathan</em></h2>
-          <p style="color: var(--color-text-muted); max-width: 65ch; line-height: 1.6;">Llevo años trabajando con ordenadores, redes y personas. Mi forma de trabajar es directa, sin tecnicismos y con precios claros. Si tu equipo tiene un problema, te ayudo a diagnosticarlo y resolverlo, sin compromiso.</p>
+        <div class="home-areas-grid">
+          {areaTeasers.map((area) => (
+            <article class="tech-card home-teaser-card">
+              <div class="home-teaser-top">
+                <span class="icon-box icon-box-sm" aria-hidden="true">
+                  <LucideIcon name={area.icon} size={18} />
+                </span>
+                <span class="home-area-tag">{area.tag}</span>
+              </div>
+              <h3>{area.title}</h3>
+              <p>{area.desc}</p>
+              <a href={area.href} class="home-teaser-link">{area.cta}</a>
+            </article>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Proceso -->
-  <section class="section">
-    <div class="container">
-      <div>
-        <p class="section-label">Proceso</p>
-        <h2 class="section-title">Cómo trabajo: <em>cuatro pasos</em></h2>
-        <p class="section-desc">Antes de empezar acordamos el problema, las soluciones posibles y el presupuesto.</p>
-      </div>
-      <div class="home-process-grid">
-        <article class="home-process-step"><span>01</span><h3>Diagnóstico</h3><p>Reviso el equipo, la incidencia o la necesidad antes de recomendarte nada.</p></article>
-        <article class="home-process-step"><span>02</span><h3>Propuesta</h3><p>Recibes presupuesto, alcance, plazo y garantía por escrito. Sin sorpresas.</p></article>
-        <article class="home-process-step"><span>03</span><h3>Ejecución</h3><p>Trabajo en la solución y te mantengo informado de cada paso.</p></article>
-        <article class="home-process-step"><span>04</span><h3>Entrega</h3><p>Equipo listo, te explico qué se hizo y cómo evitar que vuelva a pasar. 15 días de garantía.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="home-cta">
-        <h2>¿Tienes una incidencia técnica?</h2>
-        <p>Cuéntame qué problema tienes, y revisaré si puedo ayudarte antes de preparar un presupuesto. Sin compromiso.</p>
-        <a href="/contacto/" class="btn-primary">Solicitar presupuesto</a>
-        <div class="home-cta-contact">
-          <a href="mailto:contacto@jonathanesteban.dev" class="btn-contact email-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            Enviar email
-          </a>
-          <a href="https://wa.me/34614739345" target="_blank" rel="noopener noreferrer" class="btn-contact whatsapp-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.507 14.107l-3.112-1.328a.63.63 0 0 0-.69.11l-.82.82a.63.63 0 0 1-.78.07l-1.8-1.2a2.54 2.54 0 0 1-.9-1.2.63.63 0 0 1 .08-.8l.82-.82a.63.63 0 0 0 .11-.69l-1.33-3.11a.63.63 0 0 0-.96-.1L7.45 7.35a4.41 4.41 0 0 0 1.04 4.88l2.75 2.75a4.41 4.41 0 0 0 4.88 1.04l1.59-1.59a.63.63 0 0 0-.1-.96l.005.007z"/><path d="M21 12a9 9 0 1 1-5.21-8.22"/></svg>
-            Escribir por WhatsApp
-          </a>
+    <!-- CTA final hacia presupuesto y contacto unificado -->
+    <section class="section">
+      <div class="container-wide">
+        <div class="home-cta">
+          <h2>¿Necesitas presupuesto o resolver una avería hoy?</h2>
+          <p>Cuéntame qué le pasa a tu ordenador o red y te responderé en menos de 24 horas laborables con una propuesta clara y sin compromiso.</p>
+          <div class="home-cta-contact">
+            <a href="/contacto/" class="btn-primary">Solicitar presupuesto →</a>
+            <a href="https://wa.me/34614739345?text=Hola%20Jonathan%2C%20necesito%20presupuesto%20de%20soporte%20inform%C3%A1tico." target="_blank" rel="noopener noreferrer" class="btn-contact whatsapp-btn">WhatsApp directo</a>
+            <a href="/faq/" class="btn-secondary">Preguntas frecuentes</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 </Layout>
+
+<style>
+  .home-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .home-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.15rem;
+  }
+  .home-areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.15rem;
+  }
+  .home-teaser-card {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .home-teaser-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+  .home-price-pill,
+  .home-area-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.24rem 0.65rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-brand) 14%, var(--color-surface));
+    color: var(--color-brand);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 36%, transparent);
+    overflow-wrap: anywhere;
+  }
+  .home-teaser-card h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .home-teaser-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+    margin: 0;
+    flex: 1;
+  }
+  .home-teaser-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-top: 0.25rem;
+    width: fit-content;
+  }
+</style>

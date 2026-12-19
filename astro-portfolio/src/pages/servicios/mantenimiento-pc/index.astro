@@ -1,13 +1,23 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 ---
-<Layout title="Reparación de Ordenadores a Domicilio | L'Hospitalet" description="Reparación y mantenimiento de PC y portátiles a domicilio en L'Hospitalet y Barcelona: diagnóstico, limpieza y componentes. Garantía de 15 días y presupuesto previo." canonical="/servicios/mantenimiento-pc/">
+<Layout
+  title="Reparación de PC y Portátiles a Domicilio | Jonathan Esteban"
+  description="Reparación de PC y portátiles a domicilio en L'Hospitalet y Barcelona: solución a PC lento, diagnóstico hardware, limpieza, RAM y SSD. Desde 40 € y garantía."
+  canonical="/servicios/mantenimiento-pc/"
+  preloadImage={{
+    href: '/assets/img/servicios/mantenimiento-pc-800.avif',
+    imagesrcset: '/assets/img/servicios/mantenimiento-pc-480.avif 480w, /assets/img/servicios/mantenimiento-pc-800.avif 800w',
+    imagesizes: '(max-width: 899px) 100vw, 480px',
+    type: 'image/avif',
+  }}
+>
   <style is:global>
     .service-detail ul { list-style: none; padding: 0; }
-    .service-detail li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 0.75rem; }
+    .service-detail li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 0.75rem; }
   </style>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <section class="hero-base">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2);">
@@ -17,22 +27,26 @@ import Layout from '../../../layouts/Layout.astro';
           <span class="sep">/</span>
           <span class="current">Mantenimiento PC</span>
         </nav>
-        <p class="hero-eyebrow">Servicio</p>
+        <p class="hero-eyebrow">Servicio · Limpieza desde 40 €</p>
         <div class="service-hero">
-        <div>
-        <h1 class="hero-title">Mantenimiento y Reparación de PC</h1>
-        <p class="hero-lead" style="margin-bottom: 0;">Limpieza, diagnóstico, montaje y cambio de componentes para ordenadores de sobremesa y portátiles en Barcelona.</p>
-        </div>
-        <figure class="service-hero-img">
-          <img src="/assets/img/servicios/mantenimiento-pc.jpg" alt="Manos sosteniendo un componente dentro de la torre de un PC" width="1000" height="750" fetchpriority="high" />
-        </figure>
+          <div>
+            <h1 class="hero-title">Mantenimiento y Reparación de PC</h1>
+            <p class="hero-lead" style="margin-bottom: 1.25rem;">Reparación de PC lento o averiado, diagnóstico de hardware, limpieza interna y cambio de componentes para ordenadores de sobremesa y portátiles en Barcelona.</p>
+            <a href="/servicios/" class="service-back-link">← Volver a Servicios</a>
+          </div>
+          <figure class="service-hero-img">
+            <picture>
+              <source type="image/avif" srcset="/assets/img/servicios/mantenimiento-pc-480.avif 480w, /assets/img/servicios/mantenimiento-pc-800.avif 800w" sizes="(max-width: 899px) 100vw, 480px" />
+              <source type="image/webp" srcset="/assets/img/servicios/mantenimiento-pc-480.webp 480w, /assets/img/servicios/mantenimiento-pc-800.webp 800w" sizes="(max-width: 899px) 100vw, 480px" />
+              <img src="/assets/img/servicios/mantenimiento-pc.jpg" alt="Manos sosteniendo un componente dentro de la torre de un PC" width="800" height="600" fetchpriority="high" decoding="async" />
+            </picture>
+          </figure>
         </div>
       </div>
     </section>
     <div class="container">
-
       <section class="service-summary" style="margin-block: 2rem 0;" aria-label="Resumen del servicio">
-        <p style="font-size: 1.05rem; line-height: 1.7; padding: 1.25rem 1.5rem; border-left: 4px solid var(--color-brand); background: var(--color-surface); border-radius: 0 0.5rem 0.5rem 0;"><strong>En resumen:</strong> La reparación y mantenimiento de ordenadores incluye diagnóstico, limpieza y cambio de componentes, a domicilio en L'Hospitalet y Barcelona. La limpieza y mantenimiento cuesta desde 40 €, el diagnóstico es gratuito si lo reparo conmigo (15 € si no) y toda reparación incluye 15 días de garantía.</p>
+        <p style="font-size: 1.05rem; line-height: 1.7; padding: 1.25rem 1.5rem; border-left: 4px solid var(--color-brand); background: var(--color-surface); border-radius: 0 0.5rem 0.5rem 0;"><strong>En resumen:</strong> La reparación y mantenimiento de ordenadores resuelve averías de hardware y problemas de PC lento con diagnóstico, limpieza interna y cambio de componentes a domicilio en L'Hospitalet y Barcelona. La limpieza y mantenimiento cuesta desde 40 €, el diagnóstico es gratuito si lo reparas conmigo (15 € si no) y toda reparación incluye 15 días de garantía.</p>
       </section>
 
       <section class="service-detail" style="margin-block: 2.5rem;">
@@ -40,8 +54,8 @@ import Layout from '../../../layouts/Layout.astro';
         <ul>
           <li>Diagnóstico hardware y software</li>
           <li>Limpieza física y mantenimiento preventivo</li>
-          <li>Cambio de piezas: discos duros, RAM, fuentes, pantallas</li>
-          <li>Optimización del sistema operativo</li>
+          <li>Cambio de piezas: discos duros SSD, RAM, fuentes, pantallas</li>
+          <li>Optimización del sistema operativo y solución a PC lento</li>
           <li>Eliminación de virus y malware</li>
           <li>Recuperación de datos básica</li>
           <li>Asesoramiento para compra de equipos</li>
@@ -50,24 +64,26 @@ import Layout from '../../../layouts/Layout.astro';
 
       <section class="service-detail" style="margin-block: 2.5rem;">
         <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 1rem;">Precios orientativos</h2>
-        <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.7;">Diagnóstico: gratuito si se repara conmigo (15 € si no). Limpieza y mantenimiento desde 40 €. Reparaciones con cambio de componente desde 50 € + coste de la pieza.</p>
+        <p style="color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.7;">Diagnóstico: gratuito si se repara conmigo (15 € si no). Limpieza y mantenimiento desde 40 €. Reparaciones con cambio de componente desde 50 € + coste de la pieza. Garantía de 15 días.</p>
       </section>
 
       <nav class="service-related" style="margin-block: 2.5rem;" aria-label="Artículos y servicios relacionados">
         <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 1rem;">Te puede interesar</h2>
         <ul style="list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.5rem;">
-          <li><a href="/blog/ordenador-lento/">Ordenador lento: causas y soluciones</a></li>
-          <li><a href="/blog/como-saber-si-el-disco-duro-esta-fallando/">Cómo saber si tu disco duro está fallando</a></li>
-          <li><a href="/blog/ordenador-no-enciende-soluciones/">Mi ordenador no enciende: qué revisar</a></li>
+          <li><a href="/blog/ordenador-lento/" style="color: var(--color-brand); text-decoration: underline;">PC lento: causas reales y cómo solucionarlo sin gastar de más</a></li>
+          <li><a href="/blog/como-saber-si-el-disco-duro-esta-fallando/" style="color: var(--color-brand); text-decoration: underline;">Cómo saber si tu disco duro está fallando</a></li>
+          <li><a href="/blog/ordenador-no-enciende-soluciones/" style="color: var(--color-brand); text-decoration: underline;">Mi ordenador no enciende: qué revisar</a></li>
+          <li><a href="/servicios/instalacion-sistemas/" style="color: var(--color-brand); text-decoration: underline;">Instalación y formateo de sistemas</a></li>
         </ul>
       </nav>
 
       <section class="cta-card">
-        <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.75rem;">¿Necesitas este servicio?</h2>
-        <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Contáctame sin compromiso y te preparo un presupuesto.</p>
+        <h2 style="font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.75rem;">¿Necesitas reparar tu ordenador?</h2>
+        <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">Contáctame sin compromiso y te preparo un presupuesto claro por escrito.</p>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
           <a href="/contacto/" class="btn-primary">Solicitar presupuesto</a>
-          <a href="https://wa.me/34614739345" class="btn-contact whatsapp-btn" target="_blank">WhatsApp</a>
+          <a href="https://wa.me/34614739345" class="btn-contact whatsapp-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="/servicios/" class="btn-secondary">← Volver a Servicios</a>
         </div>
       </section>
     </div>

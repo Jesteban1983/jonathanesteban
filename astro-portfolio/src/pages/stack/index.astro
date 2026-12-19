@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TechStackSection from '../../components/portfolio/TechStackSection.astro';
+
+const SITE = 'https://jonathanesteban.dev';
+const stackLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Matriz de Competencias y Stack Técnico',
+  description: 'Matriz de competencias técnicas de Jonathan Esteban: Windows 10/11, Ubuntu Server, redes TCP/IP, Tailscale, Cloudflare Zero Trust, hardware, Microsoft 365 y Docker.',
+  url: `${SITE}/stack/`,
+  inLanguage: 'es',
+  author: { '@id': `${SITE}/#person` },
+  mainEntityOfPage: `${SITE}/stack/`,
+};
+---
+
+<Layout
+  title="Stack Técnico y Competencias IT | Jonathan Esteban JEB"
+  description="Matriz de competencias técnicas de Jonathan Esteban: Windows 10/11, Ubuntu Server, redes TCP/IP, Tailscale, Cloudflare Zero Trust, hardware, Microsoft 365 y Docker."
+  canonical="/stack/"
+  jsonld={stackLd}
+>
+  <main id="main-content" tabindex="-1">
+    <section class="hero-base">
+      <div class="container-wide">
+        <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2);">
+          <a href="/">Inicio</a>
+          <span class="sep">/</span>
+          <span class="current">Stack Técnico</span>
+        </nav>
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>Capacidades Operativas</span>
+        </p>
+        <h1 class="hero-title">Matriz de Competencias y Stack Técnico</h1>
+        <p class="hero-lead">
+          Herramientas, sistemas operativos, redes y protocolos con los que trabajo en soporte microinformático, diagnóstico de hardware y administración de entornos híbridos.
+        </p>
+        <div class="hero-actions">
+          <a href="/homelab/" class="btn-primary">Explorar HomeLab →</a>
+          <a href="/bitacora/" class="btn-secondary">Ver Bitácora IT</a>
+          <a href="/CV_Jonathan_Esteban_Soporte_IT.pdf" download class="btn-secondary">Descargar CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <TechStackSection />
+
+    <section class="section">
+      <div class="container-wide">
+        <div class="home-cta">
+          <h2>¿Buscas apoyo técnico puntual o incorporación a tu equipo?</h2>
+          <p>Atiendo incidencias locales en L'Hospitalet y Barcelona (y en remoto), y estoy abierto a oportunidades de Helpdesk / Sistemas Junior.</p>
+          <div class="home-cta-contact">
+            <a href="/contacto/" class="btn-primary">Contactar →</a>
+            <a href="/contacto/#reclutadores" class="btn-secondary">Reclutadores IT</a>
+            <a href="/sobre-mi/" class="btn-secondary">Trayectoria y Formación</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

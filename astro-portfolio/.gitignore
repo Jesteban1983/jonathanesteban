@@ -4,11 +4,19 @@ dist/
 node_modules/
 .netlify/
 
-# ── Environment variables ──────────────────────────────────────────
+# ── Environment variables & secrets ────────────────────────────────
 .env
 .env.*
 *.env
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.npmrc
+credentials*.json
+*service-account*.json
 
 # ── Agent memory, plans, internal scripts & docs ───────────────────
 MEMORY.md

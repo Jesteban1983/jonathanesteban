@@ -1,0 +1,51 @@
+---
+export interface Props {
+  size?: 'header' | 'footer' | 'compact';
+  asLink?: boolean;
+  class?: string;
+}
+
+const { size = 'header', asLink = true, class: className = '' } = Astro.props;
+const iconDim = size === 'footer' ? 42 : size === 'compact' ? 44 : 40;
+const classes = ['brand-lockup', `brand-lockup--${size}`, className].filter(Boolean).join(' ');
+---
+
+{asLink ? (
+  <a
+    href="/"
+    class={classes}
+    aria-label="Jonathan Esteban — TI, IA y Soporte Informático. Ir al inicio"
+  >
+    <img
+      src="/assets/img/brand/logo-jeb-256.webp"
+      srcset="/assets/img/brand/logo-jeb-128.webp 128w, /assets/img/brand/logo-jeb-256.webp 256w"
+      sizes={`${iconDim}px`}
+      alt=""
+      width={iconDim}
+      height={iconDim}
+      class="brand-lockup-icon"
+      decoding="async"
+    />
+    <span class="brand-lockup-text">
+      <span class="brand-lockup-name">JONATHAN ESTEBAN</span>
+      <span class="brand-lockup-sub">TI · IA · SOPORTE</span>
+    </span>
+  </a>
+) : (
+  <div class={classes}>
+    <img
+      src="/assets/img/brand/logo-jeb-256.webp"
+      srcset="/assets/img/brand/logo-jeb-128.webp 128w, /assets/img/brand/logo-jeb-256.webp 256w"
+      sizes={`${iconDim}px`}
+      alt="Emblema hexagonal JEB de Jonathan Esteban"
+      width={iconDim}
+      height={iconDim}
+      class="brand-lockup-icon"
+      decoding="async"
+    />
+    <span class="brand-lockup-text">
+      <span class="brand-lockup-name">JONATHAN ESTEBAN</span>
+      <span class="brand-lockup-sub">TI · IA · SOPORTE</span>
+    </span>
+  </div>
+)}

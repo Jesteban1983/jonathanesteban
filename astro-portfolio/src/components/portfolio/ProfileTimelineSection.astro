@@ -1,0 +1,124 @@
+---
+import LucideIcon from './LucideIcon.astro';
+
+const differentials = [
+  {
+    icon: 'headphones' as const,
+    title: 'Comunicación Clara con Usuarios',
+    description:
+      'Más de una década en atención directa al público me permite traducir fallos técnicos complejos a explicaciones tranquilas y comprensibles, reduciendo la frustración del usuario.',
+  },
+  {
+    icon: 'activity' as const,
+    title: 'Resolución Bajo Presión',
+    description:
+      'Experiencia previa dirigiendo operaciones diarias donde cualquier fallo bloqueaba el servicio; mentalidad enfocada en diagnosticar rápido, restaurar la operatividad y documentar la solución.',
+  },
+  {
+    icon: 'map-pin' as const,
+    title: 'Disponibilidad Inmediata en Barcelona',
+    description:
+      "Residencia en L'Hospitalet de Llobregat (CP 08906), movilidad total en el Área Metropolitana de Barcelona y disponibilidad para convenio de prácticas (FCT) o contratación directa.",
+  },
+];
+
+const timeline = [
+  {
+    period: '2026 (En curso)',
+    title: 'Certificado de Profesionalidad Nivel 2 en Sistemas Microinformáticos',
+    org: 'FP Llefià, Badalona (Barcelona)',
+    active: true,
+  },
+  {
+    period: '2026',
+    title: 'Programa Full Stack & IA (Bases de programación, Python, APIs y automatización)',
+    org: '4Geeks Academy',
+    active: false,
+  },
+  {
+    period: 'Completado',
+    title: 'Ciberseguridad Básica y Protocolos de Seguridad IT',
+    org: 'EISIC Business & Marketing School',
+    active: false,
+  },
+  {
+    period: 'Completado',
+    title: 'Programa de Empleabilidad Digital',
+    org: "Fundación Adecco / Integra'T Barcelona",
+    active: false,
+  },
+  {
+    period: '2003 – 2006',
+    title: 'Técnico en Computación e Informática y Reparación de Computadoras',
+    org: 'Institutos CESCA y SISE (Perú)',
+    active: false,
+  },
+];
+---
+
+<section id="trayectoria" class="section border-t border-[var(--color-border)]">
+  <div class="container-wide">
+    <div class="mb-8">
+      <p class="section-label font-mono-tech">Trayectoria &amp; Formación</p>
+      <h2 class="section-title">Perfil Operativo y Formación</h2>
+      <p class="section-desc">
+        Combinación de criterio técnico en sistemas y redes con experiencia real gestionando usuarios, incidencias y continuidad operativa.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <!-- Columna Izquierda: El Factor Diferencial -->
+      <div class="space-y-4">
+        <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--color-brand)] mb-3">
+          El Factor Diferencial
+        </h3>
+        {differentials.map((item) => (
+          <article class="tech-card p-5 flex items-start gap-4">
+            <div class="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center bg-[color-mix(in_srgb,var(--color-accent)_14%,transparent)] text-[var(--color-brand)] border border-[color-mix(in_srgb,var(--color-accent)_30%,transparent)]">
+              <LucideIcon name={item.icon} size={20} />
+            </div>
+            <div>
+              <h4 class="text-base font-semibold text-[var(--color-text-main)] mb-1.5">{item.title}</h4>
+              <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Columna Derecha: Formación Oficial y Certificaciones -->
+      <div class="tech-card p-6">
+        <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-[var(--color-border)]">
+          <span class="text-[var(--color-brand)]">
+            <LucideIcon name="award" size={20} />
+          </span>
+          <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[var(--color-brand)]">
+            Formación Oficial y Certificaciones
+          </h3>
+        </div>
+
+        <ol class="relative border-s border-[var(--color-border)] ms-2.5 space-y-6">
+          {timeline.map((step) => (
+            <li class="ps-6 relative">
+              <span
+                class:list={[
+                  'absolute -start-[7px] top-1.5 w-3.5 h-3.5 rounded-full border-2',
+                  step.active
+                    ? 'bg-[var(--color-success)] border-[var(--color-bg)]'
+                    : 'bg-[var(--color-surface-2)] border-[var(--color-brand)]',
+                ]}
+                aria-hidden="true"
+              ></span>
+              <span class="inline-block font-mono-tech text-xs font-semibold text-[var(--color-brand)] mb-1">
+                {step.period}
+              </span>
+              <h4 class="text-sm font-semibold text-[var(--color-text-main)] leading-snug">
+                {step.title}
+              </h4>
+              <p class="text-xs text-[var(--color-text-secondary)] mt-1">{step.org}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

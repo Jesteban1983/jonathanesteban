@@ -1,94 +1,424 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import LucideIcon from '../../components/portfolio/LucideIcon.astro';
 ---
-<Layout title="Contacto y Presupuesto de Soporte Informático | Barcelona" description="Pide presupuesto sin compromiso para reparar tu ordenador, configurar tu red o instalar Windows. Respuesta en menos de 24 h laborables en L'Hospitalet y Barcelona." canonical="/contacto/">
-  <main id="main-content">
-    <section class="hero-base">
+<Layout
+  title="Contacto y Presupuesto Informático | Jonathan Esteban (BCN)"
+  description="Pide presupuesto sin compromiso para reparar tu PC, mejorar el Wi-Fi o soporte técnico en L'Hospitalet y Barcelona. Respuesta en menos de 24 horas laborables."
+  canonical="/contacto/"
+>
+  <main id="main-content" tabindex="-1">
+    <section class="hero-base" style="padding-bottom: 1.5rem;">
       <div class="container">
-        <div class="fade-in">
-          <p class="hero-eyebrow">Hablemos de tu incidencia</p>
-          <h1 class="hero-title">Contacto</h1>
-          <p class="hero-lead" style="margin-bottom: 0; white-space: nowrap; max-width: none;">Descríbeme tu problema o consulta. Respondo habitualmente en menos de 24 horas.</p>
-        </div>
+        <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2);">
+          <a href="/">Inicio</a>
+          <span class="sep">/</span>
+          <span class="current">Contacto</span>
+        </nav>
+        <p class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>Hablemos de tu incidencia o proyecto</span>
+        </p>
+        <h1 class="hero-title">Contacto y Presupuesto</h1>
+        <p class="hero-lead" style="margin-bottom: 0;">Canal unificado para soporte informático local/remoto en Barcelona y para procesos de selección IT. Respondo habitualmente en menos de 24 horas laborables.</p>
       </div>
     </section>
 
     <div class="container contact-grid">
-      <div class="contact-form-card fade-in">
+      <div class="contact-form-card" id="contacto-tabs">
+        <!-- Cabecera estilo shell (sin cortar título en móvil estrecho) -->
         <div class="form-shell-head">
           <div class="form-shell-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <span class="form-shell-title">./soporte.sh</span>
+          <span class="form-shell-title">contacto@jonathanesteban.dev — ./soporte.sh</span>
           <span class="form-shell-status">Respuesta &lt; 24h</span>
         </div>
-        <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="_gotcha" novalidate aria-describedby="formError">
-          <input type="hidden" name="form-name" value="contact" />
-          <input type="text" name="_gotcha" style="display:none;" aria-hidden="true" tabindex="-1">
-          <input type="text" name="company_site" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true" tabindex="-1" autocomplete="off">
 
-          <div class="form-row form-row-3">
-            <div class="form-group">
-              <label for="name">Nombre Completo <span class="label-accent">*</span></label>
-              <input type="text" id="name" name="name" class="form-control" placeholder="Tu nombre y apellidos" required autocomplete="name">
-            </div>
-
-            <div class="form-group">
-              <label for="email">Correo Electrónico <span class="label-accent">*</span></label>
-              <input type="email" id="email" name="email" class="form-control" placeholder="tu@email.com" required autocomplete="email" inputmode="email">
-            </div>
-
-            <div class="form-group">
-              <label for="subject">Asunto del Servicio</label>
-              <select id="subject" name="subject" class="form-control">
-                <option value="">Selecciona un servicio...</option>
-                <option value="Helpdesk N1">Soporte Helpdesk N1</option>
-                <option value="Mantenimiento PC">Mantenimiento y Reparación de PC</option>
-                <option value="Instalación Sistemas">Instalación de Sistemas</option>
-                <option value="Redes">Diagnóstico y Configuración de Redes</option>
-                <option value="Ofimática">Soporte Ofimático y Migración</option>
-                <option value="Licencias">Licencias Originales</option>
-                <option value="Otro">Otro / No lo sé</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Describe tu incidencia o consulta <span class="label-accent">*</span></label>
-            <textarea id="message" name="message" class="form-control" placeholder="¿Qué te está pasando? ¿Desde cuándo? ¿Qué equipo tienes? Cuanto más detalle, mejor." required></textarea>
-          </div>
-
-          <div class="form-checkbox-group">
-            <label class="form-checkbox">
-              <input type="checkbox" id="consentReply" required>
-              <span>He leído y acepto la <a href="/privacy-policy/" target="_blank">Política de Privacidad</a> <span class="label-accent">*</span></span>
-            </label>
-            <label class="form-checkbox">
-              <input type="checkbox" id="consentWhatsapp">
-              <span>Acepto que me contacten vía WhatsApp si es necesario</span>
-            </label>
-          </div>
-
-          <button type="submit" class="btn-primary form-submit">
-            Enviar mensaje
+        <!-- Pestañas accesibles unificadas -->
+        <div role="tablist" aria-label="Tipo de contacto" class="contact-tablist">
+          <button
+            type="button"
+            role="tab"
+            id="tab-soporte"
+            aria-controls="panel-soporte"
+            aria-selected="true"
+            data-tab-target="panel-soporte"
+            class="contact-tab-btn is-active"
+          >
+            <LucideIcon name="wrench" size={18} />
+            <span>Soporte Técnico (Particulares y Pymes)</span>
           </button>
 
-          <div id="formError" class="form-error" role="alert" aria-live="assertive"></div>
-          <div id="formSuccess" class="form-success" role="status" aria-live="polite">✓ ¡Mensaje enviado con éxito! Te responderé en breve.</div>
-        </form>
+          <button
+            type="button"
+            role="tab"
+            id="tab-reclutadores"
+            aria-controls="panel-reclutadores"
+            aria-selected="false"
+            data-tab-target="panel-reclutadores"
+            class="contact-tab-btn"
+          >
+            <LucideIcon name="briefcase" size={18} />
+            <span>Reclutadores y Empresas IT</span>
+          </button>
+        </div>
+
+        <!-- Tab 1 (default): Formulario único de contacto / soporte -->
+        <div id="panel-soporte" role="tabpanel" aria-labelledby="tab-soporte">
+          <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="_gotcha" novalidate aria-describedby="formError">
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="text" name="_gotcha" style="display:none;" aria-hidden="true" tabindex="-1" autocomplete="off">
+            <input type="text" name="company_site" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true" tabindex="-1" autocomplete="off">
+
+            <div class="form-row form-row-3">
+              <div class="form-group">
+                <label for="name">Nombre Completo <span class="label-accent" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Tu nombre y apellidos" required aria-required="true" autocomplete="name">
+              </div>
+
+              <div class="form-group">
+                <label for="email">Correo Electrónico <span class="label-accent" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="tu@email.com" required aria-required="true" autocomplete="email" inputmode="email">
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Asunto / Servicio</label>
+                <select id="subject" name="subject" class="form-control">
+                  <option value="">Selecciona un servicio...</option>
+                  <option value="Helpdesk N1">Soporte Helpdesk N1</option>
+                  <option value="Mantenimiento PC">Mantenimiento y Reparación de PC</option>
+                  <option value="Instalación Sistemas">Instalación de Sistemas</option>
+                  <option value="Redes">Diagnóstico y Configuración de Redes</option>
+                  <option value="Ofimática">Soporte Ofimático y Migración</option>
+                  <option value="Licencias">Licencias Originales</option>
+                  <option value="Selección IT / Reclutador">Selección IT / Entrevista</option>
+                  <option value="Otro">Otro / No lo sé</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row form-row-2">
+              <div class="form-group">
+                <label for="phone">Teléfono / WhatsApp <span class="form-optional">(opcional)</span></label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+34 600 000 000" autocomplete="tel" inputmode="tel">
+              </div>
+              <div class="form-group">
+                <label for="zone">Zona / Municipio <span class="form-optional">(opcional)</span></label>
+                <input type="text" id="zone" name="zone" class="form-control" placeholder="Ej. L'Hospitalet, Barcelona, Remoto">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Describe tu incidencia o consulta <span class="label-accent" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" class="form-control" placeholder="¿Qué te está pasando? ¿Desde cuándo? ¿Qué equipo tienes? Cuanto más detalle, mejor." required aria-required="true"></textarea>
+            </div>
+
+            <div class="form-checkbox-group">
+              <label class="form-checkbox" for="consentReply">
+                <input type="checkbox" id="consentReply" required aria-required="true">
+                <span>He leído y acepto la <a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Política de Privacidad</a> <span class="label-accent" aria-hidden="true">*</span></span>
+              </label>
+              <label class="form-checkbox" for="consentWhatsapp">
+                <input type="checkbox" id="consentWhatsapp">
+                <span>Acepto que me contacten vía WhatsApp si es necesario</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary form-submit">
+              Enviar mensaje
+            </button>
+
+            <div id="formError" class="form-error" role="alert" aria-live="assertive"></div>
+            <div id="formSuccess" class="form-success" role="status" aria-live="polite">✓ ¡Mensaje enviado con éxito! Te responderé en breve.</div>
+          </form>
+        </div>
+
+        <!-- Tab 2: Reclutadores y Empresas IT (ancla #reclutadores) -->
+        <div id="panel-reclutadores" role="tabpanel" aria-labelledby="tab-reclutadores" hidden class="recruiter-panel">
+          <div class="recruiter-intro">
+            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Reclutadores y Equipos IT</h2>
+            <p style="font-size: 0.98rem; color: var(--color-text-secondary); margin: 0;">
+              ¿Buscas un técnico resolutivo para tu equipo de Helpdesk, Soporte Microinformático o Sistemas Junior en Barcelona?
+            </p>
+            <p class="font-mono-tech" style="font-size: 0.78rem; color: var(--color-text-muted); margin-top: 0.6rem;">
+              L'Hospitalet de Llobregat (08906) · Disponibilidad inmediata / Convenio FCT · Presencial, Híbrido o Remoto
+            </p>
+          </div>
+
+          <div class="recruiter-actions-grid">
+            <button
+              type="button"
+              id="copyEmailBtn"
+              data-copy-email="contacto@jonathanesteban.dev"
+              class="tech-btn-outline recruiter-action-btn"
+            >
+              <LucideIcon name="copy" size={18} class="text-[var(--color-brand)] shrink-0" />
+              <span class="recruiter-action-text">
+                <strong id="copyEmailLabel">Copiar Email</strong>
+                <span>contacto@jonathanesteban.dev</span>
+              </span>
+            </button>
+
+            <a
+              href="https://www.linkedin.com/in/jonathanesteban/"
+              target="_blank"
+              rel="me noopener noreferrer"
+              class="tech-btn-outline recruiter-action-btn"
+            >
+              <LucideIcon name="linkedin" size={18} class="text-[var(--color-brand)] shrink-0" />
+              <span class="recruiter-action-text">
+                <strong>Abrir LinkedIn</strong>
+                <span>/in/jonathanesteban</span>
+              </span>
+            </a>
+
+            <a
+              href="https://wa.me/34614739345"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tech-btn-outline recruiter-action-btn"
+            >
+              <LucideIcon name="phone" size={18} class="text-[var(--color-success)] shrink-0" />
+              <span class="recruiter-action-text">
+                <strong>Llamar / WhatsApp</strong>
+                <span>+34 614 739 345</span>
+              </span>
+            </a>
+
+            <a
+              href="/CV_Jonathan_Esteban_Soporte_IT.pdf"
+              download
+              class="tech-btn-primary recruiter-action-btn"
+            >
+              <LucideIcon name="download" size={18} class="shrink-0" />
+              <span class="recruiter-action-text">
+                <strong>Descargar CV en PDF</strong>
+                <span>Formato ATS / Técnico</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="recruiter-links">
+            <p class="recruiter-links-title">Documentación técnica destacada:</p>
+            <div class="recruiter-links-list">
+              <a href="/homelab/">HomeLab Zero Trust →</a>
+              <a href="/bitacora/">Bitácora de Incidencias →</a>
+              <a href="/stack/">Stack y Competencias →</a>
+              <a href="/sobre-mi/">Trayectoria y Formación →</a>
+            </div>
+          </div>
+
+          <button type="button" id="switchToContactForm" class="btn-secondary" style="margin-top: 1.25rem; width: 100%;">
+            ¿Prefieres escribirme un mensaje? Usar formulario →
+          </button>
+        </div>
       </div>
+
+      <!-- Otros canales directos y redes sociales -->
+      <section class="contact-channels-card" aria-labelledby="direct-channels-title">
+        <div class="contact-channels-top">
+          <div style="min-width: 0;">
+            <h2 id="direct-channels-title" style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem;">Otros canales directos</h2>
+            <p style="font-size: 0.92rem; color: var(--color-text-secondary); margin: 0;">Servicio a domicilio en L'Hospitalet y Barcelona, y soporte remoto en toda España. Garantía de 15 días.</p>
+          </div>
+          <div class="contact-channels-btns">
+            <a href="https://wa.me/34614739345?text=Hola%20Jonathan%2C%20necesito%20soporte%20inform%C3%A1tico." target="_blank" rel="noopener noreferrer" class="btn-contact whatsapp-btn">WhatsApp (+34 614 739 345)</a>
+            <a href="mailto:contacto@jonathanesteban.dev" class="btn-contact email-btn">contacto@jonathanesteban.dev</a>
+          </div>
+        </div>
+        <div class="contact-channels-socials">
+          <p style="font-size: 0.8rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.65rem;">Redes sociales</p>
+          <SocialLinks variant="pills" />
+        </div>
+        <p style="margin: 1rem 0 0; font-size: 0.9rem; color: var(--color-text-secondary);">
+          ¿Quieres revisar precios orientativos o dudas comunes? Consulta <a href="/servicios/" class="contact-inline-link">los 6 servicios</a> o las <a href="/faq/" class="contact-inline-link">preguntas frecuentes (FAQ)</a>.
+        </p>
+      </section>
     </div>
-    <div style="height: 3rem;"></div>
+    <div style="height: 4rem;"></div>
   </main>
 
   <style>
-    /* En la página de contacto acercamos el form al hero para un
-       espacio de interlineado cómodo (el resto del sitio usa 3rem). */
-    .hero-base { padding-bottom: 1.5rem; }
+    .contact-tablist {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-surface-2);
+    }
+    @media (min-width: 640px) {
+      .contact-tablist { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-tab-btn {
+      padding: 0.95rem 1.25rem;
+      min-height: 52px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid transparent;
+      color: var(--color-text-secondary);
+      background: transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+      min-width: 0;
+    }
+    .contact-tab-btn svg { flex-shrink: 0; }
+    .contact-tab-btn:hover { color: var(--color-text-main); }
+    .contact-tab-btn.is-active {
+      border-bottom-color: var(--color-brand);
+      color: var(--color-text-main);
+      background: var(--color-surface);
+    }
+    .form-row-2 { grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
+    .form-optional { font-weight: 400; font-size: 0.78rem; color: var(--color-text-muted); }
+
+    .recruiter-panel { padding: 1.5rem 1.25rem; }
+    @media (min-width: 768px) { .recruiter-panel { padding: 2rem 2.25rem; } }
+    .recruiter-intro { max-width: 62ch; margin-bottom: 1.5rem; }
+    .recruiter-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 0.75rem;
+    }
+    .recruiter-action-btn {
+      justify-content: flex-start;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      min-width: 0;
+    }
+    .recruiter-action-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .recruiter-action-text strong { font-size: 0.88rem; font-weight: 700; }
+    .recruiter-action-text span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.88;
+      overflow-wrap: anywhere;
+    }
+    .recruiter-links {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--color-border);
+    }
+    .recruiter-links-title { font-size: 0.82rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.65rem; }
+    .recruiter-links-list { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+    .recruiter-links-list a,
+    .contact-inline-link {
+      color: var(--color-brand);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+    }
+
+    .contact-channels-card {
+      margin-top: 1.75rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      min-width: 0;
+    }
+    @media (max-width: 360px) { .contact-channels-card { padding: 1.15rem; } }
+    .contact-channels-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .contact-channels-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .contact-channels-socials { padding-top: 1.25rem; }
   </style>
 
-  <!-- Formspree incluye protección anti-bots automática (reCAPTCHA v3 del lado servidor) -->
-  <script>
-    // Contact form handling
+  <script is:inline>
     document.addEventListener('DOMContentLoaded', () => {
+      // ── Tabs accesibles con deep-link #reclutadores / ?tab=reclutadores ──
+      const tabBtns = Array.from(document.querySelectorAll('[data-tab-target]'));
+      const panels = ['panel-soporte', 'panel-reclutadores'].map((id) => document.getElementById(id));
+
+      function activateTab(targetId, updateHash = false) {
+        tabBtns.forEach((btn) => {
+          const isActive = btn.getAttribute('data-tab-target') === targetId;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.classList.toggle('is-active', isActive);
+        });
+        panels.forEach((panel) => {
+          if (!panel) return;
+          panel.hidden = panel.id !== targetId;
+        });
+        if (updateHash && window.history && window.history.replaceState) {
+          const nextHash = targetId === 'panel-reclutadores' ? '#reclutadores' : '#soporte';
+          window.history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+        }
+      }
+
+      function syncTabFromUrl() {
+        const hash = (window.location.hash || '').toLowerCase();
+        const tabParam = (new URLSearchParams(window.location.search).get('tab') || '').toLowerCase();
+        if (hash === '#reclutadores' || tabParam === 'reclutadores') {
+          activateTab('panel-reclutadores', false);
+          document.getElementById('contacto-tabs')?.scrollIntoView({ block: 'start' });
+        } else if (hash === '#soporte' || tabParam === 'soporte') {
+          activateTab('panel-soporte', false);
+        }
+      }
+
+      tabBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab-target');
+          if (target) activateTab(target, true);
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = tabBtns[(idx + 1) % tabBtns.length];
+            next.focus();
+            const target = next.getAttribute('data-tab-target');
+            if (target) activateTab(target, true);
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', syncTabFromUrl);
+      syncTabFromUrl();
+
+      // Botón dentro de reclutadores -> ir al formulario unificado
+      document.getElementById('switchToContactForm')?.addEventListener('click', () => {
+        activateTab('panel-soporte', true);
+        const subj = document.getElementById('subject');
+        if (subj) subj.value = 'Selección IT / Reclutador';
+        document.getElementById('name')?.focus();
+      });
+
+      // Botón Copiar Email
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const copyLabel = document.getElementById('copyEmailLabel');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.getAttribute('data-copy-email') || 'contacto@jonathanesteban.dev';
+          try {
+            await navigator.clipboard.writeText(email);
+            copyLabel.textContent = '¡Copiado!';
+            setTimeout(() => { copyLabel.textContent = 'Copiar Email'; }, 2200);
+          } catch (_err) {
+            window.location.href = 'mailto:' + email;
+          }
+        });
+      }
+
+      // ── Formulario unificado -> /.netlify/functions/contact-recepcionista ──
       const form = document.getElementById('contactForm');
       if (!form) return;
 
@@ -96,31 +426,63 @@ import Layout from '../../layouts/Layout.astro';
       const successDiv = document.getElementById('formSuccess');
       const submitBtn = form.querySelector('button[type="submit"]');
 
+      const clearError = (input) => {
+        input.classList.remove('error');
+        input.removeAttribute('aria-invalid');
+      };
+
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         errorDiv.style.display = 'none';
         successDiv.style.display = 'none';
 
-        // Validate required fields
-        const name = form.querySelector('#name').value.trim();
-        const email = form.querySelector('#email').value.trim();
-        const message = form.querySelector('#message').value.trim();
-        const consent = form.querySelector('#consentReply').checked;
+        const nameEl = form.querySelector('#name');
+        const emailEl = form.querySelector('#email');
+        const phoneEl = form.querySelector('#phone');
+        const zoneEl = form.querySelector('#zone');
+        const msgEl = form.querySelector('#message');
+        const consentEl = form.querySelector('#consentReply');
 
-        if (!name || !email || !message || !consent) {
-          errorDiv.textContent = 'Completa todos los campos obligatorios (*).';
+        let firstInvalid = null;
+        [nameEl, emailEl, msgEl].forEach((el) => {
+          if (!el || !el.value.trim()) {
+            el?.classList.add('error');
+            el?.setAttribute('aria-invalid', 'true');
+            if (!firstInvalid) firstInvalid = el;
+          }
+        });
+        if (!consentEl?.checked) {
+          consentEl?.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) firstInvalid = consentEl;
+        }
+
+        if (firstInvalid) {
+          errorDiv.textContent = 'Completa todos los campos obligatorios (*) y acepta la Política de Privacidad.';
           errorDiv.style.display = 'block';
+          firstInvalid.focus();
           return;
         }
 
-        // Email validation
+        const email = emailEl.value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailEl.classList.add('error');
+          emailEl.setAttribute('aria-invalid', 'true');
           errorDiv.textContent = 'Introduce un correo electrónico válido.';
           errorDiv.style.display = 'block';
+          emailEl.focus();
           return;
         }
 
-        // Loading state
+        const name = nameEl.value.trim();
+        const phone = (phoneEl?.value || '').trim();
+        const zone = (zoneEl?.value || '').trim();
+        const rawMsg = msgEl.value.trim();
+        const metaPrefix = [
+          phone ? `[Tel/WhatsApp: ${phone}]` : '',
+          zone ? `[Zona: ${zone}]` : '',
+        ].filter(Boolean).join(' ');
+        const message = metaPrefix ? `${metaPrefix}\n\n${rawMsg}` : rawMsg;
+
         submitBtn.classList.add('loading');
         submitBtn.textContent = 'Enviando...';
 
@@ -131,59 +493,44 @@ import Layout from '../../layouts/Layout.astro';
           message,
           consentWhatsapp: form.querySelector('#consentWhatsapp')?.checked || false,
           _gotcha: form.querySelector('input[name="_gotcha"]')?.value || '',
-          company_site: form.querySelector('input[name="company_site"]')?.value || ''
+          company_site: form.querySelector('input[name="company_site"]')?.value || '',
         };
 
-        let res = await proxyFetch(payload);
+        const res = await proxyFetch(payload);
 
         if (res && res.ok) {
           form.reset();
-          const targetUrl = '/gracias/?email=' + encodeURIComponent(email) + '&name=' + encodeURIComponent(name);
-          window.location.href = targetUrl;
+          window.location.href = '/gracias/?email=' + encodeURIComponent(email) + '&name=' + encodeURIComponent(name);
           return;
         } else {
-          errorDiv.textContent = res?.error || 'Error al enviar el mensaje. Inténtalo de nuevo.';
+          errorDiv.textContent = res?.error || 'Error al enviar el mensaje. Inténtalo de nuevo o escríbeme por WhatsApp.';
           errorDiv.style.display = 'block';
           submitBtn.classList.remove('loading');
           submitBtn.textContent = 'Enviar mensaje';
         }
       });
 
-      // Intenta enviar como JSON al endpoint del recepcionista; si falla, fallback urlencoded
       async function proxyFetch(data) {
-        // 1. Endpoint principal: JSON a contact-recepcionista
         try {
           const p = await fetch('/.netlify/functions/contact-recepcionista', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(data)
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data),
           });
           const resData = await p.json().catch(() => ({}));
-          if (p.ok && resData.ok) {
-            return { ok: true, source: 'recepcionista' };
-          }
-          if (!p.ok && resData.error) {
-            console.warn('[Form] Error devuelto por recepcionista:', resData.error);
-            return { ok: false, error: resData.error };
-          }
+          if (p.ok && resData.ok) return { ok: true, source: 'recepcionista' };
+          if (!p.ok && resData.error) return { ok: false, error: resData.error };
         } catch (err) {
           console.warn('[Form] Endpoint recepcionista error de conexión:', err);
         }
 
-        // 2. Fallback urlencoded hacia la función
         try {
           const bodyParams = new URLSearchParams();
-          for (const [key, val] of Object.entries(data)) {
-            bodyParams.append(key, String(val));
-          }
-
+          for (const [key, val] of Object.entries(data)) bodyParams.append(key, String(val));
           const f = await fetch('/.netlify/functions/contact-recepcionista', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: bodyParams.toString()
+            body: bodyParams.toString(),
           });
           if (f.ok) {
             const data2 = await f.json().catch(() => ({}));
@@ -193,31 +540,28 @@ import Layout from '../../layouts/Layout.astro';
           console.warn('[Form] Fallback urlencoded no disponible:', err);
         }
 
-        // 3. Entorno local de desarrollo o Tailscale sin serverless
         const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname) ||
                            window.location.hostname.startsWith('100.') ||
                            window.location.port === '4321';
         if (isLocalDev) {
-          console.info('🧪 [Dev local] Envío simulado con éxito para pruebas:', data);
+          console.info('[Dev local] Envío simulado con éxito:', data);
           return { ok: true, source: 'dev' };
         }
-
         return { ok: false };
       }
 
-      // Field focus/blur effects for validation feedback
-      form.querySelectorAll('.form-control').forEach(input => {
+      form.querySelectorAll('.form-control').forEach((input) => {
         input.addEventListener('blur', () => {
           if (input.hasAttribute('required') && !input.value.trim()) {
             input.classList.add('error');
             input.setAttribute('aria-invalid', 'true');
           } else {
-            input.classList.remove('error');
-            input.removeAttribute('aria-invalid');
+            clearError(input);
           }
         });
-        input.addEventListener('input', () => { input.classList.remove('error'); input.removeAttribute('aria-invalid'); });
+        input.addEventListener('input', () => clearError(input));
       });
+      form.querySelector('#consentReply')?.addEventListener('change', (e) => clearError(e.target));
     });
   </script>
 </Layout>

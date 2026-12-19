@@ -1,456 +1,115 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
----
-<Layout title="Servicios de Soporte Informático a Domicilio | Barcelona" description="Reparación de PC, redes, instalación de Windows y soporte ofimático a domicilio y en remoto en L'Hospitalet y Barcelona. Presupuesto gratis y 15 días de garantía." canonical="/servicios/">
-  <link rel="stylesheet" href="/leaflet/leaflet.css" />
-  <style is:global>
-    .serv-hero {
-      position: relative;
-    }
-    .serv-hero-inner {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      gap: 4rem;
-      align-items: center;
-    }
-    .serv-hero h1 {
-      font-family: var(--font-display);
-      font-size: var(--fs-h1);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: var(--space-3);
-    }
-    .serv-hero h1 em {
-      font-style: italic;
-      color: var(--color-brand);
-    }
-    .serv-hero .hero-lead {
-      margin-bottom: var(--space-4);
-    }
-    .serv-hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .serv-index-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-    }
-    .serv-index-card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 1.25rem;
-      padding: 1.5rem;
-      transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
-      display: flex;
-      flex-direction: column;
-    }
-    .serv-index-card:hover {
-      border-color: var(--color-brand);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
-    .serv-index-card .card-icon {
-      margin-bottom: 0.6rem;
-    }
-    .serv-index-card h3 {
-      font-size: var(--fs-h3);
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-    .serv-index-card p {
-      color: var(--color-text-muted);
-      font-size: var(--fs-sm);
-      line-height: 1.55;
-      margin-bottom: 0.85rem;
-      flex: 1;
-    }
-    .serv-index-card .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--color-brand);
-      text-decoration: none;
-      transition: gap var(--transition-fast);
-    }
-    .serv-index-card .btn-ghost:hover {
-      gap: 0.55rem;
-    }
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-    .guide-card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      position: relative;
-      transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
-    }
-    .guide-card:hover {
-      border-color: var(--color-brand);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-    }
-    .guide-card .card-icon {
-      margin-bottom: 0.5rem;
-    }
-    .guide-card h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      line-height: 1.3;
-    }
-    .guide-card p {
-      color: var(--color-text-muted);
-      font-size: 0.85rem;
-      line-height: 1.5;
-      margin-bottom: 0.5rem;
-      flex: 1;
-    }
-    .guide-card .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--color-brand);
-      text-decoration: none;
-      transition: gap var(--transition-fast);
-    }
-    .guide-card .btn-ghost:hover {
-      gap: 0.55rem;
-    }
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-    .process-step {
-      text-align: center;
-      padding: 1.5rem 0.75rem;
-    }
-    .process-step-num {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--color-primary) 15%, transparent);
-      color: var(--color-brand);
-      font-weight: 700;
-      font-size: 1.25rem;
-      margin: 0 auto 1rem;
-    }
-    .process-step h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-    }
-    .process-step p {
-      font-size: 0.9rem;
-      color: var(--color-text-muted);
-    }
-    .zones-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
-    }
-    .zones-item {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 1rem;
-      padding: 1.25rem;
-      text-align: center;
-    }
-    .zones-item .icon {
-      margin: 0 auto 0.75rem;
-    }
-    .zones-item strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--color-text-main);
-    }
-    .zones-item span {
-      font-size: 0.8rem;
-      color: var(--color-text-muted);
-    }
-    .hero-card--map {
-      min-width: 320px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 1.25rem;
-      padding: 1.25rem;
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
-      position: relative;
-    }
-    .hero-card--map .hero-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.75rem;
-    }
-    .hero-card--map .hero-card-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--color-text-main);
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .coverage-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #10b981;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 0.2rem 0.6rem;
-      border-radius: 9999px;
-    }
-    .coverage-status-badge .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: statusPulse 2s infinite;
-    }
-    @keyframes statusPulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-    .map-frame-container {
-      position: relative;
-      border-radius: 0.9rem;
-      overflow: hidden;
-      border: 1px solid var(--color-border);
-      box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.08);
-    }
-    #coverage-map {
-      height: 300px;
-      width: 100%;
-      background: var(--color-surface-2);
-    }
-    /* Transición suave para el mapa al cambiar de tema */
-    #coverage-map .leaflet-tile-pane {
-      transition: filter 0.3s ease;
-    }
-    /* En modo oscuro: convierte las teselas en un mapa dark de alto contraste donde las calles y los nombres se leen con claridad */
-    html[data-theme="dark"] #coverage-map .leaflet-tile-pane {
-      filter: brightness(0.85) invert(1) contrast(1.25) hue-rotate(185deg) saturate(0.8);
-    }
-    .leaflet-tooltip {
-      background: var(--color-surface) !important;
-      color: var(--color-text-main) !important;
-      border: 1px solid var(--color-border) !important;
-      border-radius: 0.5rem !important;
-      font-size: 0.75rem !important;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
-      padding: 0.4rem 0.65rem !important;
-    }
-    .leaflet-tooltip-top:before {
-      border-top-color: var(--color-surface) !important;
-    }
-    .leaflet-tooltip-bottom:before {
-      border-bottom-color: var(--color-surface) !important;
-    }
-    .map-circle-tooltip {
-      background: rgba(13, 60, 70, 0.9) !important;
-      color: #F1F5F9 !important;
-      border: 1px solid rgba(63, 169, 189, 0.4) !important;
-      font-size: 0.72rem !important;
-      font-weight: 500 !important;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-    .leaflet-bar {
-      border: none !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
-      border-radius: 8px !important;
-      overflow: hidden;
-    }
-    .leaflet-bar a {
-      background-color: var(--color-surface) !important;
-      color: var(--color-text-main) !important;
-      border-bottom: 1px solid var(--color-border) !important;
-      width: 28px !important;
-      height: 28px !important;
-      line-height: 28px !important;
-      transition: background var(--transition-fast);
-    }
-    .leaflet-bar a:hover {
-      background-color: var(--color-surface-offset) !important;
-      color: var(--color-brand) !important;
-    }
-    /* Floating map badges */
-    .map-overlay-badge--top {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 1000;
-      pointer-events: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      background: rgba(13, 60, 70, 0.88);
-      color: #F1F5F9;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 0.5rem;
-      border: 1px solid rgba(63, 169, 189, 0.4);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .map-overlay-badge--bottom {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
-      z-index: 1000;
-      pointer-events: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      background: rgba(13, 60, 70, 0.88);
-      color: #F1F5F9;
-      font-size: 0.72rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 0.5rem;
-      border: 1px solid rgba(63, 169, 189, 0.3);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-    /* Coverage chips */
-    .coverage-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.65rem;
-    }
-    .coverage-chip {
-      font-size: 0.72rem;
-      font-weight: 500;
-      background: var(--color-surface-2);
-      border: 1px solid var(--color-border);
-      color: var(--color-text-secondary);
-      padding: 0.2rem 0.55rem;
-      border-radius: 0.4rem;
-    }
-    .coverage-chip.highlight {
-      border-color: var(--color-brand);
-      color: var(--color-brand);
-      background: color-mix(in srgb, var(--color-brand) 10%, transparent);
-      font-weight: 600;
-    }
-    /* Animated Radar Beacon */
-    .beacon-wrapper {
-      position: relative;
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .beacon-ripple {
-      position: absolute;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(63, 169, 189, 0.35);
-      animation: beaconRipple 2.2s infinite cubic-bezier(0, 0.2, 0.8, 1);
-    }
-    .beacon-center {
-      position: relative;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #3FA9BD;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-    }
-    @keyframes beaconRipple {
-      0% { transform: scale(0.4); opacity: 0.95; }
-      100% { transform: scale(2.6); opacity: 0; }
-    }
-    .beacon-city-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #0D3C46;
-      border: 2px solid #3FA9BD;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-    }
-    html[data-theme="dark"] .beacon-city-dot {
-      background: #F1F5F9;
-      border-color: #3FA9BD;
-    }
-    .cta-final {
-      text-align: center;
-      padding: 2.25rem 1.75rem;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 1.5rem;
-    }
-    .cta-final h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3vw, 2.8rem);
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-    .cta-final p {
-      color: var(--color-text-muted);
-      max-width: 45ch;
-      margin: 0 auto 1.5rem;
-    }
-    @media (max-width: 900px) {
-      .serv-hero-inner { grid-template-columns: 1fr; gap: var(--space-4); }
-      .process-grid { grid-template-columns: 1fr; }
-    }
-  </style>
 
-  <script is:inline type="application/ld+json">
+const services = [
   {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": "Soporte Informático",
-    "provider": {
-      "@type": "Person",
-      "name": "Jonathan Esteban",
-      "url": "https://jonathanesteban.dev"
-    },
-    "offers": [
-      {"@type": "Offer", "name": "Helpdesk N1", "price": "30", "priceCurrency": "EUR"},
-      {"@type": "Offer", "name": "Mantenimiento de PC", "price": "50", "priceCurrency": "EUR"},
-      {"@type": "Offer", "name": "Instalación de Sistemas", "price": "40", "priceCurrency": "EUR"}
-    ]
-  }
-  </script>
+    slug: 'helpdesk-n1',
+    icon: 'headphones',
+    title: 'Soporte Helpdesk N1',
+    benefit: 'Resolución rápida de incidencias del día a día: correo, impresoras, accesos, software, apps y dudas técnicas.',
+    audience: 'Particulares, autónomos y pymes',
+    price: 'Desde 30 €/h',
+    note: 'Presupuesto cerrado para tareas concretas',
+  },
+  {
+    slug: 'mantenimiento-pc',
+    icon: 'wrench',
+    title: 'Mantenimiento y Reparación de PC',
+    benefit: 'Diagnóstico de hardware y software, solución a PC lento, limpieza interna, pasta térmica, cambio de SSD/RAM y optimización.',
+    audience: 'Sobremesa y portátiles lentos o averiados',
+    price: 'Limpieza desde 40 €',
+    note: 'Diagnóstico gratis si reparas (15 € si no) · Pieza desde 50 € + coste',
+  },
+  {
+    slug: 'instalacion-sistemas',
+    icon: 'monitor',
+    title: 'Instalación y Configuración de Sistemas',
+    benefit: 'Formateo limpio de Windows 10/11 o Linux, drivers, aplicaciones (apps) esenciales y migración con copia previa de datos.',
+    audience: 'Equipos nuevos, lentos o para renovar',
+    price: 'Desde 40 €',
+    note: 'Configuración completa con migración desde 60 €',
+  },
+  {
+    slug: 'redes',
+    icon: 'globe',
+    title: 'Diagnóstico y Configuración de Redes',
+    benefit: 'Elimina cortes y zonas muertas: routers, Wi-Fi, cableado Cat6, switches, DNS/DHCP y VPN segura.',
+    audience: 'Hogares, teletrabajo y pequeñas oficinas',
+    price: 'Diagnóstico desde 35 €',
+    note: 'Configuración de router y Wi-Fi desde 50 €',
+  },
+  {
+    slug: 'ofimatica',
+    icon: 'file',
+    title: 'Soporte Ofimático y Nube',
+    benefit: 'Puesta en marcha de Microsoft 365, Google Workspace, correo con dominio propio, calendarios y migración.',
+    audience: 'Autónomos, despachos y pymes',
+    price: 'Desde 40 €',
+    note: 'Migración completa a la nube desde 80 €',
+  },
+  {
+    slug: 'licencias',
+    icon: 'key',
+    title: 'Licencias Originales Low-Cost',
+    benefit: 'Asesoramiento para conseguir licencias legales de Windows y Office sin pagar de más, con activación oficial.',
+    audience: 'Cualquier equipo Windows u Office',
+    price: 'Desde 20 € + licencia',
+    note: 'Asesoría gratuita con cualquier otro servicio',
+  },
+];
 
-  <main id="main-content">
-    <!-- ===== HERO ===== -->
-    <section class="serv-hero hero-base">
+const quickGuide = [
+  { href: '/servicios/mantenimiento-pc/', icon: 'wrench', title: 'Mi PC va muy lento o se calienta', cta: 'Ver Mantenimiento PC →' },
+  { href: '/servicios/helpdesk-n1/', icon: 'headphones', title: 'Falla el correo, impresora o una app/programa', cta: 'Ver Helpdesk N1 →' },
+  { href: '/servicios/redes/', icon: 'globe', title: 'El Wi-Fi se corta o no llega bien', cta: 'Ver Redes y Wi-Fi →' },
+  { href: '/servicios/instalacion-sistemas/', icon: 'monitor', title: 'Necesito formatear o instalar Windows/Linux', cta: 'Ver Sistemas →' },
+  { href: '/servicios/ofimatica/', icon: 'file', title: 'Configurar correo profesional o nube', cta: 'Ver Ofimática →' },
+  { href: '/servicios/licencias/', icon: 'key', title: 'Windows o Office pide activación', cta: 'Ver Licencias →' },
+];
+
+const steps = [
+  { num: '1', title: 'Me cuentas el problema', desc: 'Escríbeme por formulario, WhatsApp o correo con los síntomas y tu zona.' },
+  { num: '2', title: 'Diagnóstico y presupuesto', desc: 'Te indico opciones reales y precio cerrado por escrito antes de tocar nada.' },
+  { num: '3', title: 'Intervención ágil', desc: 'Trabajo a domicilio en el área de Barcelona o por asistencia remota segura.' },
+  { num: '4', title: 'Entrega y garantía', desc: 'Te explico qué se hizo y cómo cuidarlo. 15 días de garantía incluidos.' },
+];
+
+const miniFaq = [
+  {
+    q: '¿Cuánto cuesta pedir presupuesto?',
+    a: 'Nada. La orientación inicial por WhatsApp, correo o formulario es gratuita y sin compromiso. Si hace falta diagnóstico físico profundo, te aviso antes (gratuito si reparas conmigo; 15 € si decides no reparar).',
+  },
+  {
+    q: '¿Qué cubre la garantía de 15 días?',
+    a: 'Desde la entrega o cierre de la incidencia, tienes 15 días naturales sobre la mano de obra y la configuración realizada. Si el mismo fallo vuelve a aparecer, lo reviso sin coste adicional.',
+  },
+  {
+    q: '¿Atiendes a domicilio y también en remoto?',
+    a: 'Sí. Me desplazo a tu casa u oficina en L\'Hospitalet, Barcelona y Área Metropolitana (~15–20 km). Para problemas de software, correo o licencias también atiendo en remoto a toda España.',
+  },
+  {
+    q: '¿Mis archivos y fotos están seguros al formatear?',
+    a: 'Sí. Antes de cualquier formateo o reinstalación confirmo contigo qué carpetas y documentos conservar y realizo copia de seguridad previa.',
+  },
+];
+
+const relatedGuides = [
+  { href: '/blog/ordenador-lento/', title: 'PC lento: causas reales y cómo solucionarlo' },
+  { href: '/blog/ordenador-no-enciende-soluciones/', title: 'Qué hacer si el ordenador no enciende' },
+  { href: '/blog/como-saber-si-el-disco-duro-esta-fallando/', title: 'Cómo saber si el disco duro está fallando' },
+  { href: '/blog/wifi-lento/', title: 'Wi-Fi lento: causas frecuentes y cómo mejorarlo' },
+];
+---
+
+<Layout
+  title="Servicios de Soporte Informático | Jonathan Esteban (BCN)"
+  description="Reparación de PC, Helpdesk N1, Windows y Linux, redes Wi-Fi, ofimática y licencias en Barcelona y L'Hospitalet. Presupuesto sin compromiso y 15 días garantía."
+  canonical="/servicios/"
+>
+  <main id="main-content" tabindex="-1">
+    <!-- ===== HERO COMERCIAL ===== -->
+    <section class="hero-base serv-hero">
       <div class="container serv-hero-inner">
         <div>
           <nav class="breadcrumbs" aria-label="Miga de pan" style="margin-bottom: var(--space-2);">
@@ -458,37 +117,39 @@ import Icon from '../../components/Icon.astro';
             <span class="sep">/</span>
             <span class="current">Servicios</span>
           </nav>
-          <p class="hero-eyebrow">Para particulares, pymes y autónomos</p>
-          <h1>Soporte informático <em>sin complicaciones</em></h1>
-          <p class="hero-lead">Helpdesk, reparación de PC, instalación de sistemas, redes, ofimática y licencias low-cost. Servicio en Barcelona con presupuesto claro y garantía de 15 días.</p>
-          <div class="serv-hero-actions">
-            <a href="#servicios" class="btn-primary">Ver servicios</a>
-            <a href="/contacto/" class="btn-secondary">Solicitar presupuesto</a>
+          <p class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>Particulares, autónomos y pymes · Barcelona</span>
+          </p>
+          <h1>Servicios de soporte informático <em>a domicilio y en remoto</em></h1>
+          <p class="hero-lead">
+            Hardware, software, aplicaciones (apps), reparación de PC lento o averiado, redes Wi-Fi, ofimática y licencias originales. Te explico el problema sin tecnicismos, con presupuesto cerrado antes de empezar y 15 días de garantía.
+          </p>
+          <div class="hero-actions">
+            <a href="/contacto/" class="btn-primary">Solicitar presupuesto →</a>
+            <a
+              href="https://wa.me/34614739345?text=Hola%20Jonathan%2C%20necesito%20informaci%C3%B3n%20sobre%20un%20servicio%20inform%C3%A1tico."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-contact whatsapp-btn"
+            >
+              WhatsApp directo
+            </a>
           </div>
         </div>
-        <aside class="hero-card hero-card--map" aria-label="Mapa de cobertura">
-          <div class="hero-card-header">
-            <p class="hero-card-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--color-brand);"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-              Área de Cobertura
-            </p>
-            <span class="coverage-status-badge">
-              <span class="pulse-dot"></span> Servicio Activo
-            </span>
-          </div>
 
-          <div class="map-frame-container">
-            <div id="coverage-map" role="region" aria-label="Mapa de la zona de cobertura: L'Hospitalet de Llobregat, Barcelona y Baix Llobregat. La lista de municipios está debajo del mapa."></div>
-            <div class="map-overlay-badge--top">
-              <span>📍</span> <strong>Base:</strong> L'Hospitalet de Llobregat
-            </div>
-            <div class="map-overlay-badge--bottom">
-              <span>🚗 <strong>Radio presencial:</strong> ~15-20 km</span>
-              <span>⚡ <strong>Remoto:</strong> Toda España</span>
-            </div>
+        <aside class="serv-trust-panel" aria-label="Resumen de cobertura y garantías">
+          <div class="serv-trust-panel-head">
+            <p class="serv-trust-panel-title">Cobertura y garantías</p>
+            <span class="badge-status badge-active">Servicio activo</span>
           </div>
-
-          <div class="coverage-chips">
+          <ul class="serv-trust-panel-list">
+            <li><Icon name="shield" size={18} /> <span><strong>15 días de garantía</strong> en cada reparación y configuración</span></li>
+            <li><Icon name="file" size={18} /> <span><strong>Presupuesto sin compromiso</strong> antes de intervenir</span></li>
+            <li><Icon name="pin" size={18} /> <span><strong>A domicilio</strong> en L'Hospitalet, Barcelona y Baix Llobregat</span></li>
+            <li><Icon name="laptop" size={18} /> <span><strong>Asistencia remota</strong> en toda España · respuesta &lt; 24 h laborables</span></li>
+          </ul>
+          <div class="coverage-chips" aria-label="Municipios principales">
             <span class="coverage-chip highlight">L'Hospitalet</span>
             <span class="coverage-chip">Barcelona</span>
             <span class="coverage-chip">Cornellà</span>
@@ -496,313 +157,356 @@ import Icon from '../../components/Icon.astro';
             <span class="coverage-chip">El Prat</span>
             <span class="coverage-chip">Sant Boi</span>
             <span class="coverage-chip">Badalona</span>
-            <span class="coverage-chip">+ Alrededores</span>
-          </div>
-
-          <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 0.65rem; line-height: 1.45;">
-            <p style="margin: 0;">
-              ✨ <strong style="color: var(--color-text-main);">Servicio a domicilio y en remoto:</strong> Me desplazo directamente a tu ubicación para que no tengas que desconectar ni cargar con tu equipo.
-            </p>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ===== QUICK GUIDE: ¿Qué te está pasando? ===== -->
-    <section class="section" style="background: var(--color-surface-2);">
-      <div class="container">
-        <div class="fade-in" style="text-align: center;">
-          <p class="section-label">Guía rápida</p>
-          <h2 class="section-title">¿Qué te está <em>pasando?</em></h2>
-          <p class="section-desc" style="margin-inline: auto;">Elige lo que más se parezca a tu situación y te llevo directo al servicio que necesitas.</p>
-        </div>
-        <div class="guide-grid">
-          <a href="/servicios/mantenimiento-pc/" class="guide-card">
-            <div class="card-icon icon-box"><Icon name="wrench" /></div>
-            <h3>Mi PC va muy lento</h3>
-            <p>Se tarda una eternidad en arrancar, las ventanas se congelan o no sé ni por dónde empezar.</p>
-            <span class="btn-ghost">Ver Mantenimiento de PC →</span>
-          </a>
-          <a href="/servicios/helpdesk-n1/" class="guide-card">
-            <div class="card-icon icon-box"><Icon name="headphones" /></div>
-            <h3>No me funciona el correo / impresora / programa</h3>
-            <p>Una incidencia concreta del día a día que me impide trabajar o estudiar.</p>
-            <span class="btn-ghost">Ver Helpdesk N1 →</span>
-          </a>
-          <a href="/servicios/redes/" class="guide-card">
-            <div class="card-icon icon-box"><Icon name="globe" /></div>
-            <h3>El Wi-Fi no llega o va muy mal</h3>
-            <p>Internet va lento, se corta, o hay zonas de la casa/oficina sin cobertura.</p>
-            <span class="btn-ghost">Ver Diagnóstico de Redes →</span>
-          </a>
-          <a href="/servicios/instalacion-sistemas/" class="guide-card">
-            <div class="card-icon icon-box"><Icon name="monitor" /></div>
-            <h3>Necesito formatear / instalar Windows/Linux</h3>
-            <p>Me han dicho que formatee, quiero cambiar de sistema o estreno equipo y quiero dejarlo listo.</p>
-            <span class="btn-ghost">Ver Instalación de Sistemas →</span>
-          </a>
-          <a href="/servicios/ofimatica/" class="guide-card">
-            <div class="card-icon icon-box"><Icon name="file" /></div>
-            <h3>Quiero pasar mis cosas a la nube / configurar el correo</h3>
-            <p>Migrar datos, configurar el email profesional o poner en orden las herramientas de oficina.</p>
-            <span class="btn-ghost">Ver Soporte Ofimático →</span>
-          </a>
-          <a href="/servicios/licencias/" class="guide-card">
-            <div class="card-icon icon-box"><Icon name="key" /></div>
-            <h3>Necesito una licencia de Windows/Office sin pagar un pastón</h3>
-            <p>Me pide activación, no sé dónde conseguirla legal y barata, o quiero cambiar a alternativas gratuitas.</p>
-            <span class="btn-ghost">Ver Licencias Low-Cost →</span>
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- ===== BARRA DE CONFIANZA ===== -->
+    <div class="container" style="margin-top: -1rem; margin-bottom: 2rem;">
+      <ul class="trust-strip" aria-label="Ventajas del servicio">
+        <li class="trust-item"><span class="trust-item-icon" aria-hidden="true"><Icon name="shield" size={18} /></span><span>15 días de garantía real</span></li>
+        <li class="trust-item"><span class="trust-item-icon" aria-hidden="true"><Icon name="file" size={18} /></span><span>Presupuesto cerrado por escrito</span></li>
+        <li class="trust-item"><span class="trust-item-icon" aria-hidden="true"><Icon name="pin" size={18} /></span><span>Domicilio y soporte remoto</span></li>
+        <li class="trust-item"><span class="trust-item-icon" aria-hidden="true"><Icon name="chat" size={18} /></span><span>Respuesta &lt; 24 h laborables</span></li>
+      </ul>
+    </div>
 
-    <!-- ===== SERVICES GRID ===== -->
+    <!-- ===== 6 CATEGORÍAS COMERCIALES ===== -->
     <section class="section" id="servicios">
       <div class="container">
-        <div class="fade-in">
-          <p class="section-label">Qué ofrezco</p>
-          <h2 class="section-title">Servicios de <em>soporte informático</em></h2>
-          <p class="section-desc">Cada servicio tiene un alcance definido. Si no estás seguro de lo que necesitas, háblame y te aconsejo sin compromiso.</p>
-        </div>
+        <p class="section-label">Catálogo completo</p>
+        <h2 class="section-title">Los 6 servicios de soporte informático</h2>
+        <p class="section-desc">Precios orientativos («desde») que se confirman siempre por escrito antes de comenzar. Haz clic en cada servicio para ver todo lo que incluye.</p>
 
-        <div class="serv-index-grid fade-in">
-          <a href="/servicios/helpdesk-n1/" class="serv-index-card" style="text-decoration:none;color:inherit;">
-            <div class="card-icon icon-box"><Icon name="headphones" /></div>
-            <h3>Soporte Helpdesk N1</h3>
-            <p>Atención a usuarios, gestión de incidencias, asistencia remota y presencial. Resolución de problemas informáticos del día a día: correo, impresoras, sistemas, cuentas y accesos.</p>
-            <span class="btn-ghost">Ver servicio →</span>
-          </a>
-
-          <a href="/servicios/mantenimiento-pc/" class="serv-index-card" style="text-decoration:none;color:inherit;">
-            <div class="card-icon icon-box"><Icon name="wrench" /></div>
-            <h3>Mantenimiento y Reparación de PC</h3>
-            <p>Montaje, mantenimiento preventivo y correctivo, diagnóstico hardware y software. Limpieza física, cambio de piezas, actualización de componentes y optimización del sistema.</p>
-            <span class="btn-ghost">Ver servicio →</span>
-          </a>
-
-          <a href="/servicios/instalacion-sistemas/" class="serv-index-card" style="text-decoration:none;color:inherit;">
-            <div class="card-icon icon-box"><Icon name="monitor" /></div>
-            <h3>Instalación y Configuración de Sistemas</h3>
-            <p>Windows, Linux, formateos limpios, instalación de controladores, programas esenciales y configuración completa. Deja tu equipo listo para usar desde el primer día.</p>
-            <span class="btn-ghost">Ver servicio →</span>
-          </a>
-
-          <a href="/servicios/redes/" class="serv-index-card" style="text-decoration:none;color:inherit;">
-            <div class="card-icon icon-box"><Icon name="globe" /></div>
-            <h3>Diagnóstico y Configuración de Redes</h3>
-            <p>Problemas de conexión, configuración de routers y switches, cableado, wifi lento, protocolos TCP/IP. Pongo tu red doméstica o de oficina a punto.</p>
-            <span class="btn-ghost">Ver servicio →</span>
-          </a>
-
-          <a href="/servicios/ofimatica/" class="serv-index-card" style="text-decoration:none;color:inherit;">
-            <div class="card-icon icon-box"><Icon name="file" /></div>
-            <h3>Soporte Ofimático y Migración a la Nube</h3>
-            <p>Microsoft 365, Google Workspace, configuración de correo empresarial, calendarios compartidos, almacenamiento en la nube y migración de datos.</p>
-            <span class="btn-ghost">Ver servicio →</span>
-          </a>
-
-          <a href="/servicios/licencias/" class="serv-index-card" style="text-decoration:none;color:inherit;border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);">
-            <div class="card-icon icon-box"><Icon name="key" /></div>
-            <h3>Licencias Originales Low-Cost</h3>
-            <p>Te asesoro para encontrar la licencia más económica para Windows, Office y software esencial. Instalación y activación incluidas. Sin claves falsas, sin riesgo.</p>
-            <span class="btn-ghost">Ver servicio →</span>
-          </a>
+        <div class="serv-index-grid">
+          {services.map((s) => (
+            <article class="serv-index-card">
+              <div class="serv-card-top">
+                <div class="icon-box" aria-hidden="true"><Icon name={s.icon} /></div>
+                <span class="serv-price-badge">{s.price}</span>
+              </div>
+              <h3>{s.title}</h3>
+              <p class="serv-card-benefit">{s.benefit}</p>
+              <p class="serv-card-meta"><strong>Para quién:</strong> {s.audience}</p>
+              <p class="serv-card-note">{s.note}</p>
+              <a href={`/servicios/${s.slug}/`} class="serv-card-link" aria-label={`Ver detalles de ${s.title}`}>
+                Ver detalle del servicio →
+              </a>
+            </article>
+          ))}
         </div>
       </div>
     </section>
 
-    <!-- ===== ZONAS + METODOLOGÍA ===== -->
-    <section class="section-split section-alt">
+    <!-- ===== GUÍA RÁPIDA ===== -->
+    <section class="section section-alt">
       <div class="container">
-        <div class="fade-in" style="text-align: center;">
-          <p class="section-label">Cobertura</p>
-          <h2 class="section-title">Zonas de <em>servicio</em></h2>
-          <p class="section-desc" style="margin-inline: auto;">Servicio técnico cómodo y sin complicaciones: me desplazo directamente a tu domicilio o empresa en Hospitalet de Llobregat, Barcelona y área metropolitana, o te atiendo al instante en remoto.</p>
+        <div style="text-align: center;">
+          <p class="section-label">Guía rápida</p>
+          <h2 class="section-title">¿Qué problema quieres resolver hoy?</h2>
+          <p class="section-desc" style="margin-inline: auto;">Elige tu síntoma y ve directo al servicio adecuado.</p>
         </div>
-
-        <div class="zones-grid fade-in">
-          <div class="zones-item">
-            <div class="icon icon-box"><Icon name="pin" /></div>
-            <strong>L'Hospitalet</strong>
-            <span>Presencial sin desplazamiento</span>
-          </div>
-          <div class="zones-item">
-            <div class="icon icon-box"><Icon name="building" /></div>
-            <strong>Barcelona</strong>
-            <span>Desplazamiento incluido</span>
-          </div>
-          <div class="zones-item">
-            <div class="icon icon-box"><Icon name="car" /></div>
-            <strong>Alrededores</strong>
-            <span>Cornellà, Esplugues, El Prat, Sant Boi, Santa Coloma, Badalona, Sant Adrià, Montcada, Cerdanyola, Ripollet, Sant Just, Sant Feliu, Sant Joan Despí y más</span>
-          </div>
-          <div class="zones-item">
-            <div class="icon icon-box"><Icon name="laptop" /></div>
-            <strong>Soporte remoto</strong>
-            <span>Para incidencias leves</span>
-          </div>
-        </div>
-      </div>
-      <div class="container" style="text-align: center;">
-        <div class="fade-in">
-          <p class="section-label">Metodología</p>
-          <h2 class="section-title">Cómo <em>trabajo</em></h2>
-          <p class="section-desc" style="margin-inline: auto;">Un proceso simple y transparente. Sin sorpresas, sin compromiso.</p>
-        </div>
-
-        <div class="process-grid fade-in">
-          <div class="process-step">
-            <div class="process-step-num">1</div>
-            <h3>Escucho & Diagnóstico</h3>
-            <p>Me cuentas el problema, reviso el equipo o la incidencia y te explico las opciones disponibles antes de actuar.</p>
-          </div>
-          <div class="process-step">
-            <div class="process-step-num">2</div>
-            <h3>Presupuesto Claro</h3>
-            <p>Recibes el alcance, el precio y el plazo por escrito. Si hay algo que no incluye, lo sabrás antes de aceptar.</p>
-          </div>
-          <div class="process-step">
-            <div class="process-step-num">3</div>
-            <h3>Reparación & Garantía</h3>
-            <p>Ejecuto el trabajo y te explico qué se hizo. 15 días de garantía: si algo falla, lo reviso sin coste adicional.</p>
-          </div>
+        <div class="guide-grid">
+          {quickGuide.map((item) => (
+            <a href={item.href} class="guide-card">
+              <div class="icon-box icon-box-sm" aria-hidden="true"><Icon name={item.icon} size={18} /></div>
+              <h3>{item.title}</h3>
+              <span class="guide-card-cta">{item.cta}</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
 
-    <!-- ===== FINAL CTA ===== -->
+    <!-- ===== PROCESO EN 4 PASOS ===== -->
     <section class="section">
       <div class="container">
-        <div class="cta-final fade-in">
-          <h2>¿Tienes una <em>incidencia</em> que resolver?</h2>
-          <p>Cuéntame qué te pasa y te responderé con un presupuesto claro y sin compromiso en menos de 24 horas.</p>
-          <a href="/contacto/" class="btn-primary" style="font-size: 1rem; padding: 1rem 2.5rem;">Solicitar Presupuesto →</a>
-          <div class="home-cta-contact" style="margin-top: 1rem;">
-            <a href="mailto:contacto@jonathanesteban.dev" class="btn-contact email-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
-              Enviar email
-            </a>
-            <a href="https://wa.me/34614739345" target="_blank" rel="noopener noreferrer" class="btn-contact whatsapp-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.507 14.107l-3.112-1.328a.63.63 0 0 0-.69.11l-.82.82a.63.63 0 0 1-.78.07l-1.8-1.2a2.54 2.54 0 0 1-.9-1.2.63.63 0 0 1 .08-.8l.82-.82a.63.63 0 0 0 .11-.69l-1.33-3.11a.63.63 0 0 0-.96-.1L7.45 7.35a4.41 4.41 0 0 0 1.04 4.88l2.75 2.75a4.41 4.41 0 0 0 4.88 1.04l1.59-1.59a.63.63 0 0 0-.1-.96l.005.007z"/><path d="M21 12a9 9 0 1 1-5.21-8.22"/></svg>
-              WhatsApp
-            </a>
+        <div style="text-align: center;">
+          <p class="section-label">Cómo trabajo</p>
+          <h2 class="section-title">Proceso claro en 4 pasos</h2>
+          <p class="section-desc" style="margin-inline: auto;">Sin sorpresas, sin jerga innecesaria y con garantía desde la entrega.</p>
+        </div>
+        <ol class="process-grid">
+          {steps.map((st) => (
+            <li class="process-step">
+              <div class="process-step-num" aria-hidden="true">{st.num}</div>
+              <h3>{st.title}</h3>
+              <p>{st.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== ZONAS DE COBERTURA (accesible, sin Leaflet) ===== -->
+    <section class="section section-alt" id="cobertura">
+      <div class="container">
+        <div style="text-align: center;">
+          <p class="section-label">Área de actuación</p>
+          <h2 class="section-title">Zonas de cobertura</h2>
+          <p class="section-desc" style="margin-inline: auto;">Servicio a domicilio y en remoto para que no tengas que desconectar ni cargar con tu equipo.</p>
+        </div>
+        <div class="zones-grid">
+          <div class="zones-item">
+            <div class="icon-box" aria-hidden="true"><Icon name="pin" /></div>
+            <h3>L'Hospitalet</h3>
+            <p>Base de operaciones. Asistencia presencial a domicilio y oficina sin desplazamiento.</p>
+          </div>
+          <div class="zones-item">
+            <div class="icon-box" aria-hidden="true"><Icon name="building" /></div>
+            <h3>Barcelona ciudad</h3>
+            <p>Atención presencial en todos los distritos con desplazamiento incluido en presupuesto.</p>
+          </div>
+          <div class="zones-item">
+            <div class="icon-box" aria-hidden="true"><Icon name="car" /></div>
+            <h3>Área Metropolitana (~15–20 km)</h3>
+            <p>Cornellà, Esplugues, El Prat, Sant Boi, Sant Just, Sant Joan Despí, Sant Feliu, Badalona, Santa Coloma, Sant Adrià, Montcada, Cerdanyola y Ripollet.</p>
+          </div>
+          <div class="zones-item">
+            <div class="icon-box" aria-hidden="true"><Icon name="laptop" /></div>
+            <h3>Asistencia remota</h3>
+            <p>Toda España para incidencias de software, correo, lentitud, impresoras, Microsoft 365 y licencias.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MINI-FAQ + GUÍAS DEL BLOG ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="serv-faq-grid">
+          <div>
+            <p class="section-label">Dudas frecuentes</p>
+            <h2 class="section-title">Mini-FAQ antes de contratar</h2>
+            <div class="mini-faq-list">
+              {miniFaq.map((f, i) => (
+                <details class="mini-faq-item" open={i === 0}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <p style="margin-top: 1rem;">
+              <a href="/faq/" class="serv-card-link">Ver las 16 preguntas frecuentes →</a>
+            </p>
+          </div>
+
+          <aside class="serv-blog-box" aria-label="Guías prácticas relacionadas">
+            <p class="section-label">Aprende antes de llamar</p>
+            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem;">Guías del blog</h2>
+            <p style="font-size: 0.92rem; color: var(--color-text-secondary); margin-bottom: 1rem;">Comprobaciones sencillas que puedes hacer tú mismo antes de solicitar intervención:</p>
+            <ul class="serv-blog-list">
+              {relatedGuides.map((g) => (
+                <li><a href={g.href}>{g.title} →</a></li>
+              ))}
+            </ul>
+            <a href="/blog/" class="btn-secondary" style="margin-top: 1.25rem; width: 100%;">Ir al Blog completo</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA FINAL ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="home-cta">
+          <h2>¿Tienes una incidencia o quieres mejorar tu equipo?</h2>
+          <p>Cuéntame qué ocurre y te enviaré un presupuesto claro y sin compromiso en menos de 24 horas laborables.</p>
+          <div class="home-cta-contact">
+            <a href="/contacto/" class="btn-primary">Solicitar Presupuesto →</a>
+            <a href="https://wa.me/34614739345?text=Hola%20Jonathan%2C%20necesito%20presupuesto%20de%20soporte%20inform%C3%A1tico." target="_blank" rel="noopener noreferrer" class="btn-contact whatsapp-btn">WhatsApp directo</a>
+            <a href="mailto:contacto@jonathanesteban.dev" class="btn-contact email-btn">Enviar email</a>
           </div>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-(function(){
-  var mapDiv = document.getElementById('coverage-map');
-  if (!mapDiv) return;
-
-  // Load Leaflet.js from local path (Astro strips <script src> tags)
-  var s = document.createElement('script');
-  s.src = '/leaflet/leaflet.js';
-  document.head.appendChild(s);
-
-  var waited = 0;
-  function poll() {
-    if (typeof L !== 'undefined') {
-      try { doMap(); }
-      catch(e) { console.log('Map init error:', e); }
-      return;
-    }
-    if (++waited > 60) return;
-    setTimeout(poll, 250);
-  }
-  setTimeout(poll, 600);
-
-  function doMap() {
-    var getTheme = function() {
-      return document.documentElement.getAttribute('data-theme') || 'light';
-    };
-    var currentTheme = getTheme();
-
-    var map = L.map(mapDiv, {
-      center: [41.370, 2.125],
-      zoom: 11,
-      zoomControl: true,
-      attributionControl: true,
-      scrollWheelZoom: false
-    });
-
-    if (map.zoomControl) {
-      map.zoomControl.setPosition('topright');
-    }
-
-    // High quality, 100% keyless street map from Esri ArcGIS (full detail, readable names in light & dark mode)
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 18,
-      attribution: 'Tiles &copy; Esri'
-    }).addTo(map);
-
-    // 1. Dual-layered coverage radius (displacement zone)
-    // Outer subtle boundary (~15.5 km)
-    L.circle([41.368, 2.120], {
-      radius: 15500,
-      color: '#3FA9BD',
-      weight: 1,
-      fillColor: '#3FA9BD',
-      fillOpacity: 0.04,
-      dashArray: '3, 6',
-      interactive: false
-    }).addTo(map);
-
-    // Core displacement zone (~12.5 km)
-    var coverageCircle = L.circle([41.368, 2.120], {
-      radius: 12500,
-      color: '#3FA9BD',
-      weight: 2,
-      fillColor: '#3FA9BD',
-      fillOpacity: 0.12,
-      dashArray: '6, 6'
-    }).addTo(map);
-
-    coverageCircle.bindTooltip("Área metropolitana · Desplazamiento presencial incluido", {
-      direction: 'center',
-      className: 'map-circle-tooltip'
-    });
-
-    // 2. Animated Radar Beacon at Base (L'Hospitalet de Llobregat)
-    var beaconIcon = L.divIcon({
-      html: '<div class="beacon-wrapper"><div class="beacon-ripple"></div><div class="beacon-center"></div></div>',
-      iconSize: [24, 24],
-      iconAnchor: [12, 12],
-      className: ''
-    });
-
-    var baseMarker = L.marker([41.360, 2.100], { icon: beaconIcon }).addTo(map);
-    baseMarker.bindTooltip("<strong>Centro de Operaciones</strong><br>L'Hospitalet de Llobregat · Soporte a domicilio y remoto", {
-      direction: 'top',
-      offset: [0, -10]
-    });
-
-    // 3. Key Metropolitan Hubs
-    var createCityDot = function(coords, name, desc) {
-      var dotIcon = L.divIcon({
-        html: '<div class="beacon-city-dot"></div>',
-        iconSize: [10, 10],
-        iconAnchor: [5, 5],
-        className: ''
-      });
-      var marker = L.marker(coords, { icon: dotIcon }).addTo(map);
-      marker.bindTooltip("<strong>" + name + "</strong><br>" + desc, {
-        direction: 'top',
-        offset: [0, -6]
-      });
-      return marker;
-    };
-
-    createCityDot([41.388, 2.170], "Barcelona", "Desplazamiento presencial incluido");
-    createCityDot([41.356, 2.072], "Cornellà / Baix Llobregat", "Desplazamiento presencial incluido");
-    createCityDot([41.442, 2.235], "Badalona / Barcelonès Nord", "Desplazamiento presencial incluido");
-
-    // Fit view comfortably
-    map.fitBounds(coverageCircle.getBounds(), { padding: [18, 18] });
-  }
-})();
-</script>
 </Layout>
+
+<style>
+  .serv-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .serv-hero h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin-bottom: 1rem;
+  }
+  .serv-hero h1 em { font-style: normal; color: var(--color-brand); }
+  .serv-hero-inner > * { min-width: 0; }
+  .serv-trust-panel {
+    background: var(--color-surface);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 35%, var(--color-border));
+    border-radius: 1.25rem;
+    padding: 1.35rem;
+    box-shadow: var(--shadow-hover);
+    min-width: 0;
+  }
+  .serv-trust-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+  }
+  .serv-trust-panel-title { font-size: 0.95rem; font-weight: 700; color: var(--color-text-main); margin: 0; }
+  .serv-trust-panel-list { list-style: none; display: grid; gap: 0.85rem; margin: 0 0 1.25rem; padding: 0; }
+  .serv-trust-panel-list li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.45; }
+  .serv-trust-panel-list li strong { color: var(--color-text-main); }
+  .serv-trust-panel-list :global(svg) { color: var(--color-brand); flex-shrink: 0; margin-top: 0.15rem; }
+  .coverage-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .coverage-chip {
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+  }
+  .coverage-chip.highlight {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    background: color-mix(in srgb, var(--color-brand) 12%, var(--color-surface));
+  }
+  .serv-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 1.25rem;
+  }
+  .serv-index-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1.125rem;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .serv-index-card:hover { border-color: var(--color-brand); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .serv-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.25rem; }
+  .serv-price-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.28rem 0.7rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-brand) 14%, var(--color-surface));
+    color: var(--color-brand);
+    border: 1px solid color-mix(in srgb, var(--color-brand) 38%, transparent);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .serv-index-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0; }
+  .serv-card-benefit { font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.55; margin: 0; flex: 1; }
+  .serv-card-meta { font-size: 0.85rem; color: var(--color-text-main); margin: 0; padding-top: 0.5rem; border-top: 1px dashed var(--color-border); }
+  .serv-card-note { font-size: 0.8rem; color: var(--color-text-muted); margin: 0; }
+  .serv-card-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-top: 0.25rem;
+    width: fit-content;
+  }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-top: 1.75rem; }
+  .guide-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+  .guide-card:hover { border-color: var(--color-brand); transform: translateY(-2px); }
+  .guide-card h3 { font-size: 1rem; font-weight: 700; margin: 0; line-height: 1.35; }
+  .guide-card-cta { font-size: 0.85rem; font-weight: 700; color: var(--color-brand); margin-top: auto; }
+  .process-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+    padding: 0;
+  }
+  .process-step {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .process-step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.85rem;
+  }
+  .process-step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .process-step p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0; line-height: 1.55; }
+  .zones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
+  .zones-item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .zones-item h3 { font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0 0; }
+  .zones-item p { font-size: 0.88rem; color: var(--color-text-secondary); margin: 0; line-height: 1.55; }
+  .serv-faq-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 2rem; align-items: start; }
+  .serv-faq-grid > * { min-width: 0; }
+  .mini-faq-list { display: grid; gap: 0.75rem; margin-top: 1rem; }
+  .mini-faq-item { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 0.85rem; padding: 1rem 1.25rem; }
+  .mini-faq-item summary { font-weight: 700; font-size: 0.98rem; color: var(--color-text-main); cursor: pointer; list-style: none; min-height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .mini-faq-item summary::-webkit-details-marker { display: none; }
+  .mini-faq-item summary::after { content: '+'; font-family: var(--font-mono); font-weight: 700; color: var(--color-brand); font-size: 1.2rem; }
+  .mini-faq-item[open] summary::after { content: '−'; }
+  .mini-faq-item p { margin: 0.75rem 0 0; font-size: 0.92rem; color: var(--color-text-secondary); line-height: 1.65; }
+  .serv-blog-box { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 1.125rem; padding: 1.5rem; }
+  .serv-blog-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+  .serv-blog-list a { display: inline-flex; align-items: center; min-height: 38px; padding-block: 0.3rem; font-size: 0.92rem; font-weight: 600; color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) {
+    .serv-hero-inner, .serv-faq-grid { grid-template-columns: 1fr; }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .serv-hero-inner { gap: 1.25rem; }
+    .serv-hero h1 { font-size: var(--fs-h1); margin-bottom: 0.6rem; }
+    .serv-trust-panel { padding: 1rem; }
+    .serv-trust-panel-list { gap: 0.55rem; margin-bottom: 0.85rem; }
+  }
+  @media (orientation: landscape) and (max-height: 520px) and (min-width: 700px) {
+    .serv-hero-inner { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); align-items: start; }
+  }
+</style>
