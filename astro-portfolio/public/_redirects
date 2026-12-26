@@ -2,39 +2,45 @@
 # Redirecciones de la etapa anterior
 # ─────────────────────────────────────────────────────────────────────────────
 
-# 1) Servicios y proyectos RETIRADOS (desarrollo web, automatización, IA, portfolio)
-#    410 Gone = "eliminado para siempre": Google y los auditores SEO los
-#    desindexan antes que con un 301. Se muestra la página 404 propia.
-/servicios/desarrollo-web/*      /404.html  410!
-/servicios/desarrollo-web        /404.html  410!
-/servicios/automatizacion/*      /404.html  410!
-/servicios/automatizacion        /404.html  410!
-/servicios/automatizaciones/*    /404.html  410!
-/servicios/automatizaciones      /404.html  410!
-/proyectos/*                     /404.html  410!
-/proyectos                       /404.html  410!
+# 1) Rutas retiradas de desarrollo web / IA / automatización / proyectos -> .es
 
-# 2) URLs antiguas de soporte IT → página equivalente actual (301 permanente)
-/servicios/soporte-it/*                          /servicios/helpdesk-n1/        301!
-/servicios/soporte-it                            /servicios/helpdesk-n1/        301!
-/soporte-it/*                                    /servicios/                    301!
-/soporte-it                                      /servicios/                    301!
-/servicios/formateo-limpieza-optimizacion/*      /servicios/instalacion-sistemas/ 301!
-/servicios/formateo-limpieza-optimizacion        /servicios/instalacion-sistemas/ 301!
-/servicios/mantenimiento-preventivo-pc/*         /servicios/mantenimiento-pc/   301!
-/servicios/mantenimiento-preventivo-pc           /servicios/mantenimiento-pc/   301!
-/servicios/reparacion-ordenadores-portatiles/*   /servicios/mantenimiento-pc/   301!
-/servicios/reparacion-ordenadores-portatiles     /servicios/mantenimiento-pc/   301!
-/legal/privacidad/*                              /privacy-policy/               301!
-/legal/privacidad                                /privacy-policy/               301!
+/servicios/desarrollo-web/*      https://jonathanesteban.es/ia-automatizacion  301!
+/servicios/desarrollo-web        https://jonathanesteban.es/ia-automatizacion  301!
+/servicios/automatizacion/*      https://jonathanesteban.es/ia-automatizacion  301!
+/servicios/automatizacion        https://jonathanesteban.es/ia-automatizacion  301!
+/servicios/automatizaciones/*    https://jonathanesteban.es/ia-automatizacion  301!
+/servicios/automatizaciones      https://jonathanesteban.es/ia-automatizacion  301!
+/ia-automatizacion/*             https://jonathanesteban.es/ia-automatizacion  301!
+/ia-automatizacion               https://jonathanesteban.es/ia-automatizacion  301!
+/desarrollo-web/*                https://jonathanesteban.es/ia-automatizacion  301!
+/desarrollo-web                  https://jonathanesteban.es/ia-automatizacion  301!
+/automatizacion/*                https://jonathanesteban.es/ia-automatizacion  301!
+/automatizacion                  https://jonathanesteban.es/ia-automatizacion  301!
+/proyectos/*                     https://jonathanesteban.es/ia-automatizacion  301!
+/proyectos                       https://jonathanesteban.es/ia-automatizacion  301!
 
-# 3) Sitemap antiguo → sitemap actual
+# 2) Rutas locales de soporte retiradas -> .es
+
+/soporte-it/*                                  https://jonathanesteban.es/soporte-informatico-barcelona  301!
+/soporte-it                                    https://jonathanesteban.es/soporte-informatico-barcelona  301!
+/servicios/soporte-it/*                        https://jonathanesteban.es/soporte-informatico-barcelona  301!
+/servicios/soporte-it                          https://jonathanesteban.es/soporte-informatico-barcelona  301!
+/servicios/formateo-limpieza-optimizacion/*    https://jonathanesteban.es/particulares  301!
+/servicios/formateo-limpieza-optimizacion      https://jonathanesteban.es/particulares  301!
+/servicios/mantenimiento-preventivo-pc/*       https://jonathanesteban.es/empresas  301!
+/servicios/mantenimiento-preventivo-pc         https://jonathanesteban.es/empresas  301!
+/servicios/reparacion-ordenadores-portatiles/* https://jonathanesteban.es/particulares  301!
+/servicios/reparacion-ordenadores-portatiles   https://jonathanesteban.es/particulares  301!
+
+# 3) Otras rutas retiradas
+
+/recursos/*                      https://jonathanesteban.es/  301!
+/recursos                        https://jonathanesteban.es/  301!
+/certificaciones/*               https://jonathanesteban.es/  301!
+/certificaciones                 https://jonathanesteban.es/  301!
+/legal/privacidad/*              https://jonathanesteban.es/politica-privacidad  301!
+/legal/privacidad                https://jonathanesteban.es/politica-privacidad  301!
+
+# 4) Sitemap antiguo
+
 /sitemap.xml  /sitemap-index.xml  301!
-
-# 4) Sección Recursos retirada → Servicios (301 permanente)
-/recursos/*  /servicios/  301!
-/recursos    /servicios/  301!
-
-# 5) Certificaciones → Sobre mí (301 permanente real)
-/certificaciones/  /sobre-mi/  301!
-/certificaciones   /sobre-mi/  301!
