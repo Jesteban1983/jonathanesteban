@@ -24,7 +24,6 @@ export interface Props {
   modifiedTime?: string;
   preloadImage?: PreloadImage;
   noindex?: boolean;
-  jsonld?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -32,13 +31,12 @@ const {
   description,
   canonical,
   image,
-  imageAlt = 'Jonathan Esteban (JEB) — Soporte informático a domicilio y en remoto en L\'Hospitalet y Barcelona',
+  imageAlt = 'Jonathan Esteban (JEB) — AI & Full-Stack Engineer · Linux, Docker y automatización',
   ogType = 'website',
   publishedTime,
   modifiedTime,
   preloadImage,
   noindex = false,
-  jsonld,
 } = Astro.props;
 
 const SITE = 'https://jonathanesteban.dev';
@@ -47,29 +45,13 @@ const ogImage = abs(image || '/assets/img/og/og-default.jpg');
 const isErrorPath = /^\/404(?:\.html|\/)?$/.test(Astro.url.pathname);
 const ogUrl = abs(canonical || (isErrorPath ? '/' : Astro.url.pathname));
 
+const OFFICIAL_SITE = 'https://jonathanesteban.es';
 const SAME_AS = [
+  OFFICIAL_SITE,
   'https://www.linkedin.com/in/jonathanesteban/',
   'https://www.instagram.com/soporteit.jonathan/',
-  'https://www.tiktok.com/@soporte.jonathan',
+  'https://www.tiktok.com/@soporteit.jonathan',
   'https://www.youtube.com/@soporteit.jonathan',
-];
-
-const SERVICE_PRICES: Record<string, string> = {
-  'helpdesk-n1': '30',
-  'mantenimiento-pc': '40',
-  'instalacion-sistemas': '40',
-  redes: '35',
-  ofimatica: '40',
-  licencias: '20',
-};
-
-const SERVICE_CATALOG = [
-  { name: 'Soporte Helpdesk N1', url: `${SITE}/servicios/helpdesk-n1/`, price: '30' },
-  { name: 'Mantenimiento y Reparación de PC', url: `${SITE}/servicios/mantenimiento-pc/`, price: '40' },
-  { name: 'Instalación y Configuración de Sistemas', url: `${SITE}/servicios/instalacion-sistemas/`, price: '40' },
-  { name: 'Diagnóstico y Configuración de Redes', url: `${SITE}/servicios/redes/`, price: '35' },
-  { name: 'Soporte Ofimático y Migración a la Nube', url: `${SITE}/servicios/ofimatica/`, price: '40' },
-  { name: 'Licencias Originales Low-Cost', url: `${SITE}/servicios/licencias/`, price: '20' },
 ];
 
 const personLd = {
@@ -80,203 +62,42 @@ const personLd = {
   givenName: 'Jonathan',
   familyName: 'Esteban Barona',
   alternateName: ['Jonathan Esteban', 'Jonathan', 'JEB'],
-  description: "Jonathan Esteban Barona (JEB) es técnico de soporte informático en L'Hospitalet de Llobregat y Barcelona, especializado en reparación de PC, hardware, software, redes Wi-Fi y Helpdesk N1.",
-  slogan: 'TI · IA · Soporte Informático',
-  jobTitle: 'Técnico de Soporte Informático y Sistemas Microinformáticos',
-  url: SITE,
+  description:
+    'AI & Full-Stack Engineer con enfoque en ingeniería de software, automatización, sistemas Linux/Docker, infraestructura self-hosted y demos técnicas.',
+  slogan: 'TI · IA · Ingeniería',
+  jobTitle: 'AI & Full-Stack Engineer',
+  url: OFFICIAL_SITE,
   image: `${SITE}/assets/img/profile/jonathan-esteban.webp`,
   email: 'contacto@jonathanesteban.dev',
-  telephone: '+34614739345',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: "L'Hospitalet de Llobregat",
-    addressRegion: 'Barcelona',
-    postalCode: '08906',
-    addressCountry: 'ES',
-  },
-  hasOccupation: {
-    '@type': 'Occupation',
-    name: 'Técnico de soporte informático (Helpdesk y Microinformática)',
-    occupationLocation: { '@type': 'City', name: 'Barcelona' },
-  },
   sameAs: SAME_AS,
   knowsAbout: [
-    'Soporte informático y Helpdesk N1/N2',
-    'Reparación y mantenimiento de PC y ordenadores',
-    'Solución a PC lento y optimización de rendimiento',
-    'Hardware y diagnóstico de componentes',
-    'Software, aplicaciones (apps) y sistemas Windows 10/11 y Linux',
-    'Redes Wi-Fi, routers, switches y TCP/IP',
-    'Ofimática Microsoft 365 y Google Workspace',
-    'Licencias originales Windows y Office',
-    'Ubuntu Server LTS, Docker y Tailscale VPN',
-    'Cloudflare Zero Trust y Firewall UFW',
+    'AI Engineering y agentes de IA',
+    'Desarrollo Full-Stack',
+    'Automatización de procesos',
+    'Linux y Ubuntu Server LTS',
+    'Docker y Docker Compose',
+    'Redes TCP/IP, VPN y Tailscale',
+    'Cloudflare Zero Trust y Tunnels',
+    'TypeScript, Python y APIs REST',
+    'Pipelines CI/CD y despliegues',
+    'Demos técnicas y prototipos',
   ],
   knowsLanguage: ['es'],
 };
 
-const businessLd = {
+const profilePageLd = {
   '@context': 'https://schema.org',
-  '@type': 'ComputerRepair',
-  '@id': `${SITE}/#business`,
-  name: 'Jonathan Esteban (JEB) — Soporte Informático',
-  alternateName: 'JEB TI · IA · Soporte',
-  url: SITE,
-  logo: {
-    '@type': 'ImageObject',
-    url: `${SITE}/assets/img/brand/logo-jeb-512.png`,
-    width: 512,
-    height: 512,
-  },
-  image: `${SITE}/assets/img/og/og-default.jpg`,
-  email: 'contacto@jonathanesteban.dev',
-  telephone: '+34614739345',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: "L'Hospitalet de Llobregat",
-    addressRegion: 'Barcelona',
-    postalCode: '08906',
-    addressCountry: 'ES',
-  },
-  priceRange: '€€',
-  inLanguage: 'es',
-  founder: { '@id': `${SITE}/#person` },
-  sameAs: SAME_AS,
-  areaServed: [
-    { '@type': 'City', name: "L'Hospitalet de Llobregat" },
-    { '@type': 'City', name: 'Barcelona' },
-    { '@type': 'AdministrativeArea', name: 'Baix Llobregat' },
-    { '@type': 'AdministrativeArea', name: 'Cataluña' },
-    { '@type': 'Country', name: 'España' },
-  ],
+  '@type': 'ProfilePage',
+  '@id': `${SITE}/#profilepage`,
+  url: `${SITE}/`,
+  name: 'Jonathan Esteban — AI & Full-Stack Engineer',
   description:
-    "Soporte informático y reparación de ordenadores a domicilio y en remoto en L'Hospitalet y Barcelona: PC lento, hardware, software y aplicaciones (apps), Helpdesk N1, instalación de sistemas, redes Wi-Fi, ofimática y licencias originales. Presupuesto sin compromiso y 15 días de garantía.",
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Servicios de Soporte Informático',
-    itemListElement: SERVICE_CATALOG.map((svc) => ({
-      '@type': 'Offer',
-      priceCurrency: 'EUR',
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        minPrice: svc.price,
-        priceCurrency: 'EUR',
-      },
-      itemOffered: {
-        '@type': 'Service',
-        name: svc.name,
-        url: svc.url,
-      },
-    })),
-  },
-};
-
-const websiteLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': `${SITE}/#website`,
-  url: SITE,
-  name: 'Jonathan Esteban (JEB) — Soporte Informático',
-  alternateName: ['Jonathan Esteban', 'JEB TI · IA · Soporte'],
+    'Perfil técnico de ingeniería de Jonathan Esteban: AI & Full-Stack Engineering, sistemas Linux/Docker, automatización y demos.',
   inLanguage: 'es',
-  author: { '@id': `${SITE}/#person` },
-  publisher: { '@id': `${SITE}/#business` },
+  mainEntity: { '@id': `${SITE}/#person` },
 };
 
-const baseSchemas = [personLd, businessLd, websiteLd];
-
-// ── BreadcrumbList automático (a partir de la URL) ──
-const BC_NAMES: Record<string, string> = {
-  servicios: 'Servicios',
-  homelab: 'HomeLab',
-  bitacora: 'Bitácora IT',
-  stack: 'Stack Técnico',
-  'helpdesk-n1': 'Helpdesk N1',
-  'mantenimiento-pc': 'Mantenimiento y Reparación de PC',
-  'instalacion-sistemas': 'Instalación y Configuración de Sistemas',
-  redes: 'Redes y Wi-Fi',
-  ofimatica: 'Ofimática y Nube',
-  licencias: 'Licencias Originales',
-  'sobre-mi': 'Sobre mí',
-  blog: 'Blog',
-  faq: 'Preguntas frecuentes',
-  contacto: 'Contacto',
-  legal: 'Legal',
-  'aviso-legal': 'Aviso Legal',
-  accesibilidad: 'Declaración de Accesibilidad',
-  cookies: 'Cookies',
-  'privacy-policy': 'Política de Privacidad',
-  'terms-of-service': 'Términos del Servicio',
-  'data-deletion': 'Eliminación de Datos',
-};
-const segments = Astro.url.pathname.split('/').filter(Boolean);
-const crumbs = [{ name: 'Inicio', url: SITE + '/' }];
-segments.forEach((seg, i) => {
-  const isLast = i === segments.length - 1;
-  crumbs.push({
-    name: isLast ? title.split(' | ')[0].split(' — ')[0] : (BC_NAMES[seg] || seg),
-    url: SITE + '/' + segments.slice(0, i + 1).join('/') + '/',
-  });
-});
-const breadcrumbLd =
-  !noindex && segments.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: crumbs.map((c, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: c.name,
-          item: c.url,
-        })),
-      }
-    : null;
-
-// ── Service JSON-LD automático en /servicios/<slug>/ ──
-const isServicePage = segments[0] === 'servicios' && segments.length === 2;
-const serviceSlug = isServicePage ? segments[1] : '';
-const servicePrice = SERVICE_PRICES[serviceSlug];
-const serviceLd = isServicePage
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: title.split(' | ')[0],
-      description,
-      url: ogUrl,
-      serviceType: title.split(' | ')[0],
-      provider: { '@id': `${SITE}/#business` },
-      areaServed: [
-        { '@type': 'City', name: "L'Hospitalet de Llobregat" },
-        { '@type': 'City', name: 'Barcelona' },
-        { '@type': 'AdministrativeArea', name: 'Baix Llobregat' },
-      ],
-      availableChannel: {
-        '@type': 'ServiceChannel',
-        serviceType: 'A domicilio y en remoto',
-      },
-      ...(servicePrice
-        ? {
-            offers: {
-              '@type': 'Offer',
-              priceCurrency: 'EUR',
-              priceSpecification: {
-                '@type': 'PriceSpecification',
-                minPrice: servicePrice,
-                priceCurrency: 'EUR',
-              },
-              availability: 'https://schema.org/InStock',
-              url: ogUrl,
-            },
-          }
-        : {}),
-    }
-  : null;
-
-const extraLd = [
-  breadcrumbLd,
-  serviceLd,
-  ...(Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []),
-].filter(Boolean);
+const baseSchemas = [personLd, profilePageLd];
 ---
 
 <!DOCTYPE html>
@@ -325,7 +146,7 @@ const extraLd = [
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <meta name="keywords" content="Jonathan Esteban, Jonathan Esteban Barona, Jonathan, JEB, soporte informático Barcelona, reparación de PC, PC lento, mantenimiento de ordenadores, hardware, software, aplicaciones, apps, redes Wi-Fi, Helpdesk N1, L'Hospitalet de Llobregat, instalación Windows y Linux, licencias originales">
+  <meta name="keywords" content="Jonathan Esteban, Jonathan Esteban Barona, JEB, AI Engineer, Full-Stack Engineer, Linux, Docker, automatización, agentes de IA, Cloudflare Zero Trust, Tailscale, demos técnicas">
   <meta name="author" content="Jonathan Esteban Barona">
   <meta name="google-site-verification" content="4X5EHR07LS1m-ztkeOfLFWCgLNJDI1OTZKUYmpSfRl0">
   <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
@@ -373,12 +194,17 @@ const extraLd = [
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/brand/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/brand/apple-touch-icon.png">
 
-  <!-- JSON-LD principal (Person + ComputerRepair + WebSite vinculados por @id) -->
+  <!-- JSON-LD principal (Person + ProfilePage) -->
   {baseSchemas.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
-  {extraLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <div class="official-bridge" role="note">
+    <div class="official-bridge-inner">
+      <span>¿Buscas contratar soporte técnico, servicios para pymes o proyectos de IA?</span>
+      <a href="https://jonathanesteban.es" target="_blank" rel="noopener noreferrer">Web oficial: jonathanesteban.es →</a>
+    </div>
+  </div>
   <Header />
 
   <slot />

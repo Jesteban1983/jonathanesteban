@@ -2,24 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import IncidentLogSection from '../../components/portfolio/IncidentLogSection.astro';
 
-const SITE = 'https://jonathanesteban.dev';
-const bitacoraLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Bitácora de Incidencias y Casos Resueltos',
-  description: 'Casos reales de soporte informático N1/N2 resueltos por Jonathan Esteban: diagnóstico hardware BSOD/RAM, redes Wi-Fi y Cat6, e inventario y ticketing IT.',
-  url: `${SITE}/bitacora/`,
-  inLanguage: 'es',
-  author: { '@id': `${SITE}/#person` },
-  mainEntityOfPage: `${SITE}/bitacora/`,
-};
 ---
 
 <Layout
-  title="Bitácora de Incidencias y Casos IT | Jonathan Esteban"
-  description="Casos reales de soporte informático N1/N2 resueltos por Jonathan Esteban: diagnóstico hardware BSOD/RAM, redes Wi-Fi y Cat6, e inventario y ticketing IT."
+  title="Bitácora Técnica y Casos de Ingeniería | Jonathan Esteban"
+  description="Casos documentados de sistemas Linux/Docker, diagnóstico hardware, redes y automatización por Jonathan Esteban."
   canonical="/bitacora/"
-  jsonld={bitacoraLd}
 >
   <main id="main-content" tabindex="-1">
     <section class="hero-base">
@@ -33,7 +21,7 @@ const bitacoraLd = {
           <span class="hero-eyebrow-dot" aria-hidden="true"></span>
           <span>Soporte N1/N2 · Diagnóstico Documentado</span>
         </p>
-        <h1 class="hero-title">Bitácora de Incidencias y Casos Resueltos</h1>
+        <h1 class="hero-title">Bitácora de Incidencias y Casos Técnicos</h1>
         <p class="hero-lead">
           Metodología estructurada de soporte técnico: aislamiento del síntoma, diagnóstico con pruebas reales, resolución verificada y documentación clara para evitar que el fallo se repita.
         </p>

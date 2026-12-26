@@ -2,147 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Vale la pena sustituir el disco duro por un SSD y ampliar la memoria RAM en mi ordenador?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En la inmensa mayoría de los casos, sí. Si tu equipo tiene un procesador decente pero tarda varios minutos en arrancar o abrir programas, cambiar el viejo disco mecánico (HDD) por una unidad de estado sólido (SSD) y ampliar la memoria RAM multiplica la velocidad por 5 o 10 veces, dejándolo prácticamente como nuevo a una fracción del coste de comprar un ordenador nuevo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Por qué mi ordenador o portátil se sobrecalienta, hace ruido excesivo o se apaga solo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Con el tiempo, el polvo y las pelusas obstruyen los disipadores y ventiladores, y la pasta térmica original del procesador se reseca y cristaliza perdiendo su capacidad conductora. Una limpieza interna exhaustiva y la aplicación de pasta térmica de alto rendimiento reduce drásticamente las temperaturas de trabajo, elimina el ruido molesto y previene fallos graves en la placa base."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué hacéis si mi PC no enciende, emite pitidos o la pantalla se queda en negro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Realizo un diagnóstico paso a paso de los componentes críticos: comprobación de tensiones en la fuente de alimentación, tests a los módulos de memoria RAM, inspección de la placa base, tarjeta gráfica y estado de los discos. Te indico con exactitud qué pieza está fallando y el coste cerrado de repararla o sustituirla antes de hacer cualquier intervención."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Puedo actualizar mi ordenador a Windows 11 si dice que no cumple los requisitos mínimos?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. Muchos equipos con hardware potente son descartados por Microsoft debido a requisitos artificiales (como la versión del chip TPM o la generación del procesador). Analizo tu equipo y configuro una instalación limpia y optimizada de Windows 11 sin riesgos ni bloqueos, asegurando total fluidez y la recepción periódica de actualizaciones de seguridad oficiales."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cómo elimináis virus, malware o publicidad invasiva sin perder mis datos personales?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Efectúo un escaneo y desinfección profunda fuera del arranque del sistema operativo para erradicar troyanos, ransomware, malware espía, mineros y adware publicitario. Recupero archivos de sistema dañados y desactivo programas sospechosos del inicio, conservando siempre intactos tus documentos, fotos y archivos de trabajo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Instaláis y dais soporte a sistemas Linux (Ubuntu, Mint, Debian) o Dual Boot con Windows?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. Domino tanto distribuciones enfocadas al usuario final (como Linux Mint o Ubuntu, perfectas para revitalizar equipos antiguos) como entornos profesionales (Debian, Fedora). Puedo instalar Linux como sistema principal o configurar un arranque dual (Dual Boot) para que elijas entre Windows o Linux al encender el equipo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Mi conexión Wi-Fi es inestable o no llega a ciertas habitaciones u oficinas, ¿cómo lo solucionáis?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Los repetidores Wi-Fi convencionales suelen saturar la señal y recortar la velocidad a la mitad. Tras analizar la distribución física del espacio y las interferencias de canales, propongo e instalo soluciones profesionales: redes Wi-Fi Mesh con roaming continuo inteligente, cableado Ethernet estructurado de categoría superior o dispositivos PLC de alta velocidad para cobertura total y sin cortes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Me ayudáis a configurar el correo profesional de mi empresa con dominio propio en Outlook o el móvil?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Por supuesto. Configuro cuentas de correo corporativo con tu propio dominio (@tuempresa.com) en Microsoft 365, Google Workspace o servidores de hosting estándar. Sincronizo bandejas de entrada, contactos y calendarios en ordenadores, teléfonos móviles y tablets, y configuro registros DNS (SPF, DKIM, DMARC) para garantizar que tus correos no acaben en la carpeta de spam."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cobras por dar un presupuesto o por la primera consulta?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Cuéntame tu problema por WhatsApp, correo o mediante el formulario y te daré una orientación inicial sin coste. Si el equipo requiere un diagnóstico técnico profundo (desmontaje o pruebas avanzadas de hardware) para localizar la avería, te informaré antes de cualquier coste de revisión. Siempre tendrás un presupuesto por escrito antes de autorizar la reparación."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué cubre exactamente la garantía de 15 días?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Desde el momento en que te entrego el equipo o doy por resuelta la incidencia, tienes 15 días naturales de garantía sobre la mano de obra y la configuración realizada. Si el mismo fallo vuelve a aparecer durante ese periodo, lo reviso y soluciono sin cobrarte nada adicional. (En caso de piezas físicas nuevas, estas cuentan además con la garantía oficial del fabricante)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué pasa si mi ordenador no tiene arreglo o no compensa repararlo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Mi prioridad es la honestidad. Si tras revisar tu equipo veo que el coste de las piezas supera el valor del ordenador o que no te va a ofrecer un rendimiento duradero, te lo diré claramente para que no tires el dinero, y te asesoraré sobre cómo recuperar tus datos o qué equipo nuevo/reacondicionado te conviene."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿En qué zonas ofreces soporte presencial a domicilio u oficina?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Me desplazo de forma presencial por el Área Metropolitana de Barcelona (Cataluña), incluyendo Barcelona capital, L'Hospitalet, Cornellà, Esplugues, El Prat, Sant Boi, Sant Just, Sant Joan Despí, Badalona, Santa Coloma y municipios cercanos."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cómo funciona el soporte informático remoto y es seguro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Para problemas de software (configuración de correo, impresoras, lentitud, instalación de programas o activación de licencias) no necesitas esperar a una visita presencial. Utilizo herramientas seguras de asistencia remota donde tú mismo me das acceso temporal con un código de un solo uso, ves en todo momento en tu pantalla lo que estoy haciendo y, al terminar, la conexión se cierra por completo sin que nadie pueda volver a entrar sin tu permiso."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuánto tardas en responder y en acudir a una urgencia?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Respondo a todas las solicitudes en menos de 24 horas (habitualmente en el mismo día si me escribes por WhatsApp en horario laboral). Las asistencias remotas suelen resolverse en el mismo día, y las visitas presenciales se agendan en el hueco más cercano que te venga bien."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Mis archivos y fotos están seguros si tienes que formatear o reparar mi PC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Totalmente. Antes de realizar cualquier formateo o reinstalación de sistema (Windows o Linux), te consulto qué carpetas, documentos o fotografías necesitas conservar para hacer una copia de seguridad previa (backup) y devolverte el ordenador con tu información intacta. Además, cumplo estrictamente con el secreto profesional y la normativa de protección de datos."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Las licencias Low-Cost de Windows y Office son 100% legales y originales?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. No utilizo cracks, activadores piratas ni programas ilegales que ponen en riesgo tu ordenador con virus o dejan de funcionar al cabo de un mes. Te asesoro para adquirir licencias originales verificadas (OEM/Retail o canal de reutilización legal europea) a una fracción del precio habitual, dejándolas activadas oficialmente en los servidores de Microsoft."
-      }
-    }
-  ]
-};
 ---
 
 <Layout
-  title="Preguntas Frecuentes (FAQ) | Soporte IT Jonathan Esteban"
-  description="Resuelve tus dudas sobre soporte informático en Barcelona: reparación de PC, ampliación SSD/RAM, redes Wi-Fi, licencias, soporte remoto y garantía de 15 días."
+  title="Preguntas Frecuentes Técnicas (FAQ) | Jonathan Esteban"
+  description="Respuestas sobre ingeniería, automatización, sistemas Linux/Docker, desarrollo Full-Stack, demos técnicas y colaboración."
   canonical="/faq/"
-  jsonld={faqJsonLd}
 >
   <style is:global>
     /* Estilos de la cabecera y buscador */
@@ -365,7 +230,7 @@ const faqJsonLd = {
             <span class="hero-eyebrow-dot" aria-hidden="true"></span>
             DUDAS HABITUALES
           </p>
-          <h1 class="hero-title">Preguntas Frecuentes</h1>
+          <h1 class="hero-title">Preguntas Frecuentes Técnicas</h1>
           <p class="hero-lead">
             Todo lo que necesitas saber sobre mis servicios, reparaciones, hardware, redes, garantías y asistencia remota antes de contratar.
           </p>

@@ -1363,3 +1363,31 @@ select.form-control {
     align-items: start;
   }
 }
+
+/* Puente comercial hacia la web oficial jonathanesteban.es */
+.official-bridge {
+  background: color-mix(in srgb, var(--color-surface, #0b1220) 92%, var(--color-brand, #22d3ee) 8%);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border, #334155) 70%, transparent);
+  color: var(--color-text-muted, #cbd5e1);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.official-bridge-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  text-align: center;
+}
+.official-bridge a {
+  color: var(--color-brand, #22d3ee);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.official-bridge a:hover { text-decoration-thickness: 2px; }

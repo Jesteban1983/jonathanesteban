@@ -2,25 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import HomeLabSection from '../../components/portfolio/HomeLabSection.astro';
 
-const SITE = 'https://jonathanesteban.dev';
-const homelabLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TechArticle',
-  headline: 'Infraestructura y Laboratorio Técnico (HomeLab Zero Trust)',
-  description: 'Laboratorio técnico autoalojado de Jonathan Esteban: Ubuntu Server LTS, Docker Compose, Tailscale VPN, Cloudflare Zero Trust y hardening UFW sin puertos abiertos.',
-  url: `${SITE}/homelab/`,
-  inLanguage: 'es',
-  author: { '@id': `${SITE}/#person` },
-  publisher: { '@id': `${SITE}/#person` },
-  mainEntityOfPage: `${SITE}/homelab/`,
-};
 ---
 
 <Layout
   title="HomeLab e Infraestructura Linux | Jonathan Esteban JEB"
   description="Laboratorio técnico autoalojado de Jonathan Esteban: Ubuntu Server LTS, Docker Compose, Tailscale VPN, Cloudflare Zero Trust y hardening UFW sin puertos abiertos."
   canonical="/homelab/"
-  jsonld={homelabLd}
 >
   <main id="main-content" tabindex="-1">
     <section class="hero-base">

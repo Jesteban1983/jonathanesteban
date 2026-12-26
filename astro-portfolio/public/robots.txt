@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /gracias/
-Disallow: /auth/
 
 # Motores generativos (GEO): permitidos para citar el contenido
 User-agent: GPTBot

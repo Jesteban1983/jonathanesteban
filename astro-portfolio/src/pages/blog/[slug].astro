@@ -30,38 +30,6 @@ const ogPath = hasDedicatedOg
   : (post.data.heroImage || '/assets/img/og/og-default.jpg');
 const heroAbs = ogPath.startsWith('http') ? ogPath : SITE + ogPath;
 
-const blogPostingLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: post.data.title,
-  description: post.data.description,
-  image: heroAbs,
-  datePublished: post.data.pubDate.toISOString(),
-  dateModified: (post.data.updatedDate || post.data.pubDate).toISOString(),
-  inLanguage: 'es',
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': `${SITE}/blog/${post.id}/`,
-  },
-  author: {
-    '@type': 'Person',
-    '@id': `${SITE}/#person`,
-    name: 'Jonathan Esteban Barona',
-    url: `${SITE}/sobre-mi/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Jonathan Esteban (JEB) — Soporte Informático',
-    url: SITE,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${SITE}/assets/img/brand/logo-jeb-512.png`,
-      width: 512,
-      height: 512,
-    },
-  },
-};
-
 const RELATED: Record<string, { href: string; label: string }[]> = {
   'ordenador-lento': [
     { href: '/servicios/mantenimiento-pc/', label: 'Mantenimiento y reparación de PC' },
@@ -99,7 +67,6 @@ const relatedServices = RELATED[post.id] || [
   publishedTime={post.data.pubDate.toISOString()}
   modifiedTime={(post.data.updatedDate || post.data.pubDate).toISOString()}
   canonical={`/blog/${post.id}/`}
-  jsonld={blogPostingLd}
   preloadImage={
     responsiveBase
       ? {
@@ -181,7 +148,7 @@ const relatedServices = RELATED[post.id] || [
             decoding="async"
           />
           <div>
-            <strong>Jonathan Esteban Barona (JEB)</strong> — técnico de soporte informático en L'Hospitalet y Barcelona.
+            <strong>Jonathan Esteban Barona (JEB)</strong> — AI &amp; Full-Stack Engineer · Linux/Docker · Automatización.
             Experiencia desde 2006 atendiendo a particulares, autónomos y pymes de forma directa, sin intermediarios ni call centers.
             <a href="/sobre-mi/">Más sobre mí →</a>
           </div>

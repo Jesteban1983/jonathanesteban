@@ -53,8 +53,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // Páginas sin valor SEO (gracias, OAuth callbacks)
-      filter: (page) => !/\/(gracias|auth)\//.test(page),
+      // Páginas sin valor SEO (gracias)
+      filter: (page) => !/\/gracias\//.test(page),
       serialize(item) {
         const pathname = new URL(item.url).pathname;
 

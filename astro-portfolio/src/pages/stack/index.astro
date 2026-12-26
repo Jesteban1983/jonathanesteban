@@ -2,24 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import TechStackSection from '../../components/portfolio/TechStackSection.astro';
 
-const SITE = 'https://jonathanesteban.dev';
-const stackLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Matriz de Competencias y Stack Técnico',
-  description: 'Matriz de competencias técnicas de Jonathan Esteban: Windows 10/11, Ubuntu Server, redes TCP/IP, Tailscale, Cloudflare Zero Trust, hardware, Microsoft 365 y Docker.',
-  url: `${SITE}/stack/`,
-  inLanguage: 'es',
-  author: { '@id': `${SITE}/#person` },
-  mainEntityOfPage: `${SITE}/stack/`,
-};
 ---
 
 <Layout
   title="Stack Técnico y Competencias IT | Jonathan Esteban JEB"
   description="Matriz de competencias técnicas de Jonathan Esteban: Windows 10/11, Ubuntu Server, redes TCP/IP, Tailscale, Cloudflare Zero Trust, hardware, Microsoft 365 y Docker."
   canonical="/stack/"
-  jsonld={stackLd}
 >
   <main id="main-content" tabindex="-1">
     <section class="hero-base">
